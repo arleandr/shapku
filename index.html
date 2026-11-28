@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шапку надел?</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@1,500;1,600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm, gently funny
+   IDEA a watercolour sketchbook page: weather painted, people sketched
+   PICTURE two painted faces (forecast vs feels-like) and the morning podium
+   COLOUR warm paper, sepia ink, hat red, cold grey-blue and sunny ochre washes
+   TYPE Cormorant italic for numbers and titles, Golos Text for everything else
+   LAYOUT one phone column; tabs pinned at the bottom */
+:root{--bg:#f6f1e8;--paper:#fffcf6;--ink:#3b2a22;--muted:#6f6156;--red:#c9392b;--cold:#cfdbe6;--warm:#f3d98f;--line:#d8cbbb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:14px 18px calc(92px + env(safe-area-inset-bottom))}
+.scr{display:none}.scr.on{display:block}
+h1,h2,.num{font-family:'Cormorant',serif;font-style:italic;font-weight:600;margin:0;line-height:1}
+h1{font-size:34px}h2{font-size:30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.city{font:inherit;font-weight:600;font-size:17px;color:var(--ink);background:none;border:0;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.date{color:var(--muted);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--paper);border-radius:18px;padding:12px 10px 14px;text-align:center;position:relative;overflow:hidden}
+.card .lab{font-size:14px;color:var(--muted)}
+.card svg{width:112px;height:112px;display:block;margin:2px auto 0}
+.num{font-size:64px}
+.sub{font-size:14px;color:var(--muted);margin-top:2px}
+.verdict{margin:16px 0 4px;font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:27px;line-height:1.15;text-align:center}
+.verdict span{color:var(--red)}
+.hint{text-align:center;color:var(--muted);font-size:14px}
+.sec{margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sec small{color:var(--muted);font-size:14px}
+.podium{position:relative;margin-top:8px;background:var(--paper);border-radius:18px;padding:14px 8px 10px;overflow-x:auto}
+.row{display:flex;gap:4px;align-items:flex-end;min-width:min-content}
+.look{flex:0 0 76px;text-align:center}
+.look svg{width:68px;height:146px;display:block;margin:0 auto}
+.look p{margin:2px 0 0;font-size:12px;line-height:1.25;color:var(--muted)}
+.look.me p{color:var(--red);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:3px 8px 4px 7px;background:var(--ink);color:var(--paper);font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:24px;letter-spacing:.01em;cursor:pointer;margin-top:18px}
+.btn::before{content:'';width:26px;height:24px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Ccircle cx='12' cy='4' r='3.4' fill='%23d6463a'/%3E%3Cpath d='M4.5 15 Q4.5 6.5 12 6.5 Q19.5 6.5 19.5 15 Z' fill='%23d6463a'/%3E%3Crect x='3' y='13.5' width='18' height='5.5' rx='1.6' fill='%23ad3326'/%3E%3Cpath d='M6.5 14.5v3.5 M9.5 14.5v3.5 M12.5 14.5v3.5 M15.5 14.5v3.5' stroke='%23f0a497' stroke-width='.9'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn.ghost{background:transparent;color:var(--ink);border:1.2px solid var(--ink)}.btn.ghost::before{display:none}
+.stage{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+.stage .fig{background:var(--paper);border-radius:18px;padding:8px 0;position:sticky;top:10px}
+.stage .fig svg{width:100%;height:auto;display:block}
+.grp{margin-bottom:12px}
+.grp b{display:block;font-size:14px;color:var(--muted);font-weight:500;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:0 13px;min-height:40px;cursor:pointer}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.cap{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.post{background:var(--paper);border-radius:6px;padding:18px 18px 14px;transform:rotate(-1.2deg);box-shadow:0 10px 24px rgba(59,42,34,.12);margin:18px 4px 6px}
+.post .head{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.post .wx{display:flex;align-items:center;gap:12px;margin-top:8px}
+.post .wx svg{width:70px;height:70px;flex:none}
+.post .msg{font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:31px;line-height:1.08;margin:12px 0 6px;min-height:68px;overflow-wrap:anywhere}
+label.f{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+input.t{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+input.t:focus,.opt:focus-visible,.btn:focus-visible,.city:focus-visible,.tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+.tabs div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tab{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border-radius:12px}
+.tab svg{width:24px;height:24px}
+.tab[aria-selected=true]{color:var(--ink);font-weight:600;background:var(--paper)}
+.sheet{position:fixed;inset:0;background:rgba(59,42,34,.35);display:none;align-items:flex-end;z-index:5}
+.sheet.on{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:480px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.res button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:0;border-radius:12px;padding:12px 14px;margin-top:6px;min-height:48px;cursor:pointer}
+.res small{color:var(--muted)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<filter id="w1"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
+<filter id="w2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<filter id="r"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter>
+</defs></svg>
+
+<main class="app">
+
+<section class="scr on" id="s-weather" aria-label="Погода">
+<div class="top">
+<button class="city" id="cityBtn" aria-label="Сменить город"><span id="cityName">Москва</span>
+<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 Q8 11 13 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<span class="date" id="date"></span>
+</div>
+<div class="two">
+<div class="card" style="background:linear-gradient(180deg,var(--paper),#f7f2ea)"><div class="lab">по прогнозу</div><svg id="faceA" viewBox="0 0 140 140" role="img" aria-label="Лицо по прогнозу"></svg><div class="num" id="tA">…</div><div class="sub" id="cond">загружаем погоду</div></div>
+<div class="card" style="background:linear-gradient(180deg,var(--paper),#eef2f6)"><div class="lab">по ощущениям</div><svg id="faceB" viewBox="0 0 140 140" role="img" aria-label="Лицо по ощущениям"></svg><div class="num" id="tB" style="color:#2e5f94">…</div><div class="sub" id="wind"></div></div>
+</div>
+<p class="verdict" id="verdict"></p>
+<p class="hint" id="podHint"></p>
+<div class="sec"><h2>Утренний подиум</h2><small>с 7 до 10</small></div>
+<div class="podium"><div class="row" id="podium"></div></div>
+<p class="note" id="podNote">Пока на подиуме примеры. Когда подключим сервер, тут будут настоящие луки твоего района.</p>
+<button class="btn" data-go="look">Показать свой лук</button>
+<p class="note" id="wxNote"></p>
+</section>
+
+<section class="scr" id="s-look" aria-label="Мой лук">
+<h1>В чём ты сегодня?</h1>
+<div class="stage">
+<div class="fig"><svg id="myFig" viewBox="0 -10 80 172" role="img" aria-label="Твой лук"></svg><div class="cap" id="myCap"></div></div>
+<div id="builder"></div>
+</div>
+<button class="btn" id="saveLook">Выйти на подиум</button>
+<p class="note">Скоро здесь можно будет просто сфотографироваться в зеркале, а рисунок соберётся сам.</p>
+</section>
+
+<section class="scr" id="s-post" aria-label="Открытка">
+<h1>Открытка недоодетым</h1>
+<div class="post" aria-live="polite">
+<div class="head"><span id="pCity">Москва</span><span>Шапку надел?</span></div>
+<div class="wx"><svg id="faceP" viewBox="0 0 140 140" aria-hidden="true"></svg><div id="pWx" style="font-size:17px;line-height:1.35"></div></div>
+<div class="msg" id="pMsg"></div>
+</div>
+<label class="f" for="msg">Твоя надпись</label>
+<input class="t" id="msg" maxlength="90" value="Мам, надень рейтузы. Это не обсуждается.">
+<div class="chips" id="chips"></div>
+<button class="btn" id="send">Отправить открытку</button>
+<p class="note">Получатель увидит погоду и твою надпись и сможет открыть подиум.</p>
+</section>
+
+</main>
+
+<nav class="tabs" aria-label="Разделы"><div role="tablist">
+<button class="tab" role="tab" data-go="weather" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.4A3.3 3.3 0 0 0 7 17z"/></svg>Погода</button>
+<button class="tab" role="tab" data-go="look" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M5.5 15c0-5.2 2.9-8 6.5-8s6.5 2.8 6.5 8"/><rect x="4" y="15" width="16" height="4.5" rx="1.2"/><path d="M8 15.5v3.5M12 15.5v3.5M16 15.5v3.5" stroke-width="1.1"/></svg>Мой лук</button>
+<button class="tab" role="tab" data-go="post" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Открытка</button>
+</div></nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div>
+<h2 id="sheetT">Твой город</h2>
+<label class="f" for="q">Начни вводить название</label>
+<input class="t" id="q" placeholder="Например, Казань" autocomplete="off">
+<div class="res" id="res"></div>
+<button class="btn ghost" id="geo">Определить по геолокации</button>
+<button class="btn ghost" id="closeSheet" style="margin-top:8px">Закрыть</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#f6f1e8'); tg.setBackgroundColor('#f6f1e8'); } catch (e) {} }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sn_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sn_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); };
+const fmt = n => (n < 0 ? '−' : '') + Math.abs(n) + '°';
+
+/* ---------- faces ---------- */
+function face(m, cold) {
+  const ctrl = 108 - 22 * m, br = 6 * m, sq = m > 0.75;
+  const eyes = sq ? '<path d="M48 70 l7 4 l-7 4 M92 70 l-7 4 l7 4"/>' : '<circle cx="54" cy="74" r="2.4" fill="#3b2a22" stroke="none"/><circle cx="86" cy="74" r="2.4" fill="#3b2a22" stroke="none"/>';
+  const hat = cold ? '<g filter="url(#w1)" opacity=".75"><path d="M32 60 Q34 14 70 12 Q106 14 108 60 Z" fill="#c9392b"/><circle cx="70" cy="12" r="11" fill="#c9392b"/></g><g filter="url(#w2)" opacity=".7"><path d="M28 56 Q70 46 112 56 L112 68 Q70 58 28 68 Z" fill="#a52a20"/></g>' : '<g filter="url(#w2)" opacity=".55"><path d="M34 62 Q32 24 70 24 Q108 24 106 62 Q92 40 70 44 Q48 40 34 62 Z" fill="#8a5d40"/></g>';
+  const shiv = m > 0.55 ? '<path d="M20 70 l-8 -2 M20 84 l-8 2 M120 70 l8 -2 M120 84 l8 2"/>' : '';
+  return `<g filter="url(#w1)" opacity=".85"><path d="M38 60 Q34 112 70 120 Q106 112 102 60 Q70 50 38 60 Z" fill="${m > 0.5 ? '#e6eef5' : '#f3dccb'}"/></g>${hat}
+  <rect x="42" y="86" width="15" height="10" fill="#c9392b" opacity="${(0.25 + 0.55 * m).toFixed(2)}" filter="url(#w2)"/><rect x="83" y="86" width="15" height="10" fill="#c9392b" opacity="${(0.25 + 0.55 * m).toFixed(2)}" filter="url(#w2)"/>
+  <g fill="none" stroke="#3b2a22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)">
+  <path d="M38 64 Q36 108 70 118 M102 64 Q104 108 70 118"/>
+  <path d="M46 ${64 - br * 0.3} L60 ${64 - br} M80 ${64 - br} L94 ${64 - br * 0.3}"/>${eyes}
+  <path d="M70 78 L67 91 L73 91"/><path d="M58 101 Q70 ${ctrl} 82 101"/>${shiv}</g>`;
+}
+
+/* ---------- wardrobe ---------- */
+const W = {
+  hat: { label: 'Голова', items: { none: 'без шапки', beanie: 'шапка', hood: 'капюшон' } },
+  scarf: { label: 'Шея', items: { none: 'без шарфа', scarf: 'шарф' } },
+  top: { label: 'Верх', items: { hoodie: 'худи', jacket: 'куртка', coat: 'пальто', puffer: 'пуховик', fur: 'шуба' } },
+  bottom: { label: 'Низ', items: { jeans: 'джинсы', trousers: 'брюки', skirt: 'юбка' } },
+  tights: { label: 'Тайное', items: { none: 'ничего', tights: 'рейтузы' } },
+  shoes: { label: 'Обувь', items: { sneakers: 'кроссовки', boots: 'ботинки', tall: 'сапоги' } }
+};
+/* ---------- wardrobe v2: exaggerated, iconic silhouettes. Coordinate box: x 0..80, y -8..162 ---------- */
+const INK = 'fill="none" stroke="#3b2a22" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)"';
+const wash = (d, c, op = 0.9) => `<g filter="url(#w2)" opacity="${op}"><path d="${d}" fill="${c}"/></g>`;
+const both = (d, c, op) => wash(d, c, op) + `<path d="${d}" ${INK}/>`;
+const mirror = s => `<g transform="translate(80 0) scale(-1 1)">${s}</g>`;
+const rolls = (x1, x2, ys) => ys.map(([y, h]) => `M${x1} ${y} Q40 ${y - 3} ${x2} ${y} Q${x2 + 4} ${y + h / 2} ${x2} ${y + h} Q40 ${y + h + 3} ${x1} ${y + h} Q${x1 - 4} ${y + h / 2} ${x1} ${y} Z`).join(' ');
+function scallop(pts, r) { // bumpy fur outline through points
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / (r * 2)));
+    for (let k = 1; k <= n; k++) {
+      const xa = x0 + (x1 - x0) * (k - 1) / n, ya = y0 + (y1 - y0) * (k - 1) / n, xb = x0 + (x1 - x0) * k / n, yb = y0 + (y1 - y0) * k / n;
+      const mx = (xa + xb) / 2, my = (ya + yb) / 2, len = Math.hypot(xb - xa, yb - ya) || 1, nx = (yb - ya) / len, ny = -(xb - xa) / len;
+      d += ` Q${(mx - nx * r).toFixed(1)} ${(my - ny * r).toFixed(1)} ${xb.toFixed(1)} ${yb.toFixed(1)}`;
+    }
+  }
+  return d + ' Z';
+}
+const TOPS = {
+  hoodie: { c: '#9cbf8a', hem: 100, len: 'short',
+    body: 'M21 42 Q40 36 59 42 L60 100 L20 100 Z',
+    sleeve: 'M22 44 Q12 66 15 92 L22 92 Q21 68 28 52 Z',
+    extra: 'M20 94 H60 M28 76 L52 76 L55 92 L25 92 Z' },
+  jacket: { c: '#7fa3cc', hem: 102, len: 'short',
+    body: 'M20 42 Q40 36 60 42 L62 102 L18 102 Z',
+    sleeve: 'M21 44 Q11 66 14 94 L21 94 Q20 68 27 52 Z',
+    extra: 'M40 44 V102 M23 82 h12 M45 82 h12 M23 82 v6 M57 82 v6',
+    collar: 'M29 36 L40 46 L51 36 L53 42 L40 50 L27 42 Z' },
+  coat: { c: '#c9a06a', hem: 138, len: 'long',
+    body: 'M22 42 Q40 36 58 42 L66 138 L14 138 Z',
+    sleeve: 'M23 44 Q13 68 16 98 L23 98 Q22 70 29 52 Z',
+    extra: 'M31 40 L40 66 L49 40 M17 96 H63 M36 92 h8 v8 h-8 Z',
+    buttons: [[35, 74], [45, 74], [35, 86], [45, 86], [35, 108], [45, 108]] },
+  puffer: { c: '#e3b04f', hem: 112, len: 'mid',
+    body: rolls(18, 62, [[42, 17], [59, 17], [76, 17], [93, 17]]),
+    sleeve: rolls(10, 20, [[46, 15], [61, 15], [76, 15]]),
+    collar: 'M29 32 Q40 28 51 32 L52 44 Q40 48 28 44 Z' },
+  fur: { c: '#8a5d40', hem: 146, len: 'long',
+    body: scallop([[22, 42], [12, 146], [68, 146], [58, 42], [22, 42]], 2.6),
+    sleeve: scallop([[22, 46], [10, 98], [20, 100], [28, 56]], 2.2),
+    collar: scallop([[24, 38], [26, 50], [40, 56], [54, 50], [56, 38], [40, 34], [24, 38]], 2.4), collarC: '#e9dcc6',
+    extra: 'M30 70 l2 4 M46 86 l2 4 M24 104 l2 4 M52 112 l2 4 M34 124 l2 4 M44 64 l2 4' }
+};
+function shoe(kind) { // right foot, ankle near x=47
+  if (kind === 'sneakers') return both('M42 146 L52 146 Q61 148 63 154 L42 155 Z', '#fffcf6', 1) + wash('M41 155 L64 155 L64 158 L41 158 Z', '#c9392b', 1) + `<path d="M46 148 l3 2 M49 147 l3 2 M41 155 H64 V158 H41 Z" ${INK}/>`;
+  if (kind === 'boots') return both('M42 136 L53 136 L53 147 Q61 149 63 155 L42 156 Z', '#6a4430', 1) + `<path d="M41 156 H64 V159 H41 Z" fill="#3b2a22"/><path d="M45 139 l6 3 M45 143 l6 3" stroke="#e9dcc6" stroke-width="1" fill="none"/>`;
+  return both('M41 118 L54 118 L54 147 Q62 149 64 155 L41 156 Z', '#4a2e22', 1) + `<path d="M41 156 H52 V160 H45 Z M41 120 H54" fill="#3b2a22" stroke="#3b2a22" stroke-width="1"/>`;
+}
+function figure(o) {
+  const t = TOPS[o.top] || TOPS.jacket;
+  let s = '';
+  // hood behind head (down) for hoodie
+  if (o.top === 'hoodie' && o.hat !== 'hood') s += both('M26 44 Q24 32 40 32 Q56 32 54 44 Q40 52 26 44 Z', t.c);
+  if (o.hat === 'hood') s += both('M21 32 Q19 7 40 1 Q61 7 59 32 Q59 45 50 48 L30 48 Q21 45 21 32 Z', t.c, 1) + `<path d="M40 2 Q41.5 7 40 11" ${INK} stroke-width=".9"/>`;
+  // legs
+  if (o.bottom === 'skirt') {
+    const leg = o.tights === 'tights' ? '#7a3f5c' : '#efcdb6';
+    s += `<path d="M33 120 L33 150 M47 120 L47 150" stroke="${leg}" stroke-width="6" stroke-linecap="round"/>`;
+    if (t.hem < 122) s += both('M24 96 L56 96 L64 124 L16 124 Z', '#7a6a8c');
+  } else {
+    const c = o.bottom === 'jeans' ? '#5f80ab' : '#56514c';
+    s += both('M26 96 L28 150 L38 150 L40 110 L42 150 L52 150 L54 96 Z', c);
+    if (o.bottom === 'jeans') s += `<path d="M33 106 L33 148 M47 106 L47 148" stroke="#c9d6e6" stroke-width=".8" stroke-dasharray="2 2" fill="none"/>`;
+    if (o.tights === 'tights') s += `<path d="M28 147 H38 M42 147 H52" stroke="#7a3f5c" stroke-width="4"/>`;
+  }
+  // shoes: right foot and mirrored left foot
+  s += shoe(o.shoes) + mirror(shoe(o.shoes));
+  // sleeves, body, details
+  s += both(t.sleeve, t.c, 1) + mirror(both(t.sleeve, t.c, 1));
+  s += `<circle cx="${o.top === 'puffer' ? 15 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 94 : 96}" r="3.4" fill="#efcdb6"/>` + mirror(`<circle cx="${o.top === 'puffer' ? 15 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 94 : 96}" r="3.4" fill="#efcdb6"/>`);
+  s += both(t.body, t.c, 1);
+  if (t.extra) s += `<path d="${t.extra}" ${INK} stroke-width="1"/>`;
+  if (t.buttons) s += t.buttons.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#3b2a22"/>`).join('');
+  if (o.top === 'hoodie' && o.hat !== 'hood') s += `<path d="M37 42 L36 56 M43 42 L44 56" ${INK} stroke-width="1"/><circle cx="36" cy="57" r="1.4" fill="#3b2a22"/><circle cx="44" cy="57" r="1.4" fill="#3b2a22"/>`;
+  if (t.collar) s += both(t.collar, t.collarC || t.c);
+  // neck + face
+  s += `<path d="M36 34 v6 M44 34 v6" stroke="#efcdb6" stroke-width="4"/>`;
+  s += both('M28 24 Q28 37 40 37 Q52 37 52 24 Q52 11 40 11 Q28 11 28 24 Z', '#f3d6c2', 1);
+  s += `<circle cx="35.5" cy="25" r="1.4" fill="#3b2a22"/><circle cx="44.5" cy="25" r="1.4" fill="#3b2a22"/><rect x="30" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><rect x="45" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><path d="M38 31 Q40 32.5 42 31" ${INK} stroke-width="1"/>`;
+  // scarf over chin
+  if (o.scarf === 'scarf') s += both('M28 34 Q40 42 52 34 L54 42 Q40 51 26 42 Z', '#d08a2c') + both('M44 44 L49 68 L42 68 L39 46 Z', '#d08a2c') + `<path d="M42 68 v3 M44.5 68 v3 M47 68 v3" ${INK} stroke-width=".9"/>`;
+  // head wear
+  if (o.hat === 'none') s += both('M27 24 Q26 9 40 9 Q54 9 53 24 Q50 15 40 16 Q30 15 27 24 Z', '#5a3a28') + both('M35 6 Q40 -2 45 6 Q40 10 35 6 Z', '#5a3a28');
+  if (o.hat === 'beanie') s += both('M27 19 Q28 3 40 3 Q52 3 53 19 Z', '#c9392b') + both('M25 16 Q40 12 55 16 L55 22 Q40 18 25 22 Z', '#a52a20') + both('M35 -1 Q40 -8 45 -1 Q46 4 40 5 Q34 4 35 -1 Z', '#c9392b');
+  if (o.hat === 'hood') s += `<path d="M28.5 21 Q40 11 51.5 21 Q40 16.5 28.5 21 Z" fill="#3b2a22" opacity=".28"/>`
+    + `<ellipse cx="40" cy="25" rx="13.2" ry="14.6" fill="none" stroke="${t.c}" stroke-width="3.4"/><ellipse cx="40" cy="25" rx="13.2" ry="14.6" fill="none" stroke="#3b2a22" stroke-opacity=".25" stroke-width="3.4" stroke-dasharray="1 2.2"/>`
+    + `<ellipse cx="40" cy="25" rx="11.4" ry="12.8" ${INK} stroke-width="1.1"/><ellipse cx="40" cy="25" rx="15" ry="16.4" ${INK} stroke-width="1.1"/>`
+    + `<path d="M35 39 Q34 46 33 53 M45 39 Q46 46 47 53" ${INK} stroke-width="1"/><rect x="31.6" y="52" width="2.6" height="4" rx="1" fill="#3b2a22"/><rect x="45.8" y="52" width="2.6" height="4" rx="1" fill="#3b2a22"/>`;
+  return s;
+}
+
+const caption = o => [W.top.items[o.top], o.hat !== 'none' ? W.hat.items[o.hat] : '', o.scarf === 'scarf' ? 'шарф' : ''].filter(Boolean).join(' + ');
+const SAMPLE = [
+  { top: 'puffer', hat: 'beanie', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'boots' },
+  { top: 'coat', hat: 'none', scarf: 'scarf', bottom: 'trousers', tights: 'none', shoes: 'sneakers' },
+  { top: 'fur', hat: 'beanie', scarf: 'none', bottom: 'skirt', tights: 'tights', shoes: 'tall' },
+  { top: 'hoodie', hat: 'hood', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'sneakers' },
+  { top: 'jacket', hat: 'beanie', scarf: 'scarf', bottom: 'trousers', tights: 'tights', shoes: 'boots' }
+];
+
+/* ---------- weather ---------- */
+const WMO = { 0: 'ясно', 1: 'почти ясно', 2: 'переменная облачность', 3: 'пасмурно', 45: 'туман', 48: 'изморозь', 51: 'морось', 53: 'морось', 55: 'морось', 61: 'небольшой дождь', 63: 'дождь', 65: 'ливень', 66: 'ледяной дождь', 67: 'ледяной дождь', 71: 'снежок', 73: 'снег', 75: 'снегопад', 77: 'снежная крупа', 80: 'ливень', 81: 'ливень', 82: 'сильный ливень', 85: 'снегопад', 86: 'снегопад', 95: 'гроза', 96: 'гроза с градом', 99: 'гроза с градом' };
+let place = store.get('place', { name: 'Москва', lat: 55.7558, lon: 37.6173 });
+let wx = { t: -3, f: -8, wind: 4, code: 71, sample: true };
+function words(f) { if (f > 15) return 'Шапку <span>снял!</span>'; if (f > 8) return 'можно нараспашку'; if (f > 2) return 'куртка и шарф'; if (f > -4) return 'шапка обязательна'; if (f > -12) return 'рейтузы, без вариантов'; if (f > -22) return 'одевайся как капуста'; return 'лучше остаться дома'; }
+function renderWx() {
+  $('cityName').textContent = place.name; $('pCity').textContent = place.name;
+  $('tA').textContent = fmt(wx.t); $('tB').textContent = fmt(wx.f);
+  $('cond').textContent = WMO[wx.code] || ''; $('wind').textContent = 'ветер ' + wx.wind + ' м/с';
+  const mA = Math.min(0.3, Math.max(0, (5 - wx.t) / 40)), mB = Math.max(0, Math.min(1, (wx.t - wx.f) / 7 + (wx.f < -10 ? 0.25 : 0)));
+  $('faceA').innerHTML = face(mA, wx.t < 3); $('faceB').innerHTML = face(mB, wx.f < 3);
+  $('faceP').innerHTML = face(mB, wx.f < 3);
+  const v = words(wx.f), V = v.charAt(0).toUpperCase() + v.slice(1); $('verdict').innerHTML = (wx.f < wx.t - 2 ? fmt(wx.t) + ' звучит бодро, но это ' + fmt(wx.f) + '. ' : '') + V;
+  $('pWx').innerHTML = esc(fmt(wx.t)) + ' на градуснике,<br>а ощущается как <b style="color:#2e5f94">' + esc(fmt(wx.f)) + '</b>';
+  $('wxNote').textContent = wx.sample ? 'Погода — пример: в этом просмотре нет доступа к сети. В Telegram здесь будет прогноз Open-Meteo.' : 'Прогноз: Open-Meteo';
+}
+async function loadWx() {
+  try {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&wind_speed_unit=ms&timezone=auto`;
+    const r = await fetch(u); if (!r.ok) throw 0; const j = await r.json(), c = j.current;
+    wx = { t: Math.round(c.temperature_2m), f: Math.round(c.apparent_temperature), wind: Math.round(c.wind_speed_10m), code: c.weather_code, sample: false };
+  } catch (e) { wx.sample = true; }
+  renderWx();
+}
+
+/* ---------- podium ---------- */
+let mine = store.get('mine', null);
+let draft = mine ? { ...mine } : { top: 'puffer', hat: 'beanie', scarf: 'scarf', bottom: 'jeans', tights: 'none', shoes: 'boots' };
+function renderPodium() {
+  const looks = (mine ? [{ ...mine, me: true }] : []).concat(SAMPLE);
+  $('podium').innerHTML = looks.map(o => `<div class="look${o.me ? ' me' : ''}"><svg viewBox="0 -10 80 172" role="img" aria-label="${esc(caption(o))}">${figure(o)}</svg><p>${o.me ? 'это ты' : esc(caption(o))}</p></div>`).join('');
+  const hats = looks.filter(o => o.hat !== 'none').length;
+  $('podHint').textContent = `На подиуме ${hats} из ${looks.length} в шапках или капюшонах.`;
+}
+
+/* ---------- builder ---------- */
+function renderBuilder() {
+  $('builder').innerHTML = Object.entries(W).map(([k, g]) => `<div class="grp"><b>${g.label}</b><div class="opts">${Object.entries(g.items).map(([v, l]) => `<button class="opt" data-k="${k}" data-v="${v}" aria-pressed="${draft[k] === v}">${l}</button>`).join('')}</div></div>`).join('');
+  $('myFig').innerHTML = figure(draft);
+  $('myCap').textContent = caption(draft) + (draft.tights === 'tights' ? ' (и рейтузы, тсс)' : '');
+}
+$('builder').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; draft[b.dataset.k] = b.dataset.v; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderBuilder(); });
+$('saveLook').addEventListener('click', () => { mine = { ...draft }; store.set('mine', mine); renderPodium(); go('weather'); toast('Ты на подиуме!'); });
+
+/* ---------- postcard ---------- */
+const TPL = ['Шапку надел?', 'Без шарфа не выпущу', 'Там ' + '−8, я проверила', 'Куртка — не аксессуар'];
+$('chips').innerHTML = TPL.map((t, i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join('');
+$('chips').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; $('msg').value = +b.dataset.i === 2 ? 'Там ' + fmt(wx.f) + ', я проверила' : TPL[+b.dataset.i]; showMsg(); });
+const showMsg = () => { $('pMsg').textContent = $('msg').value || '…'; };
+$('msg').addEventListener('input', showMsg);
+$('send').addEventListener('click', () => {
+  const text = `${$('msg').value}\n${place.name}: ${fmt(wx.t)}, ощущается как ${fmt(wx.f)}.`;
+  const url = 'https://t.me/shapku_nadel_bot';
+  const share = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(share); else toast('В Telegram откроется выбор, кому отправить');
+});
+
+/* ---------- city ---------- */
+const sheet = $('sheet');
+$('cityBtn').addEventListener('click', () => { sheet.classList.add('on'); $('q').focus(); });
+$('closeSheet').addEventListener('click', () => sheet.classList.remove('on'));
+let qh;
+$('q').addEventListener('input', () => {
+  clearTimeout(qh); const q = $('q').value.trim(); if (q.length < 2) { $('res').innerHTML = ''; return; }
+  qh = setTimeout(async () => {
+    try {
+      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=ru`);
+      const j = await r.json();
+      $('res').innerHTML = (j.results || []).map((c, i) => `<button data-i="${i}">${esc(c.name)} <small>${esc([c.admin1, c.country].filter(Boolean).join(', '))}</small></button>`).join('') || '<p class="note">Ничего не нашли</p>';
+      $('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = j.results[+b.dataset.i]; setPlace({ name: c.name, lat: c.latitude, lon: c.longitude }); };
+    } catch (e) { $('res').innerHTML = '<p class="note">Поиск городов недоступен в этом просмотре</p>'; }
+  }, 300);
+});
+$('geo').addEventListener('click', () => {
+  if (!navigator.geolocation) { toast('Геолокация недоступна'); return; }
+  navigator.geolocation.getCurrentPosition(p => setPlace({ name: 'Рядом с тобой', lat: p.coords.latitude, lon: p.coords.longitude }), () => toast('Не получилось определить место'));
+});
+function setPlace(p) { place = p; store.set('place', p); sheet.classList.remove('on'); $('q').value = ''; $('res').innerHTML = ''; loadWx(); }
+
+/* ---------- tabs ---------- */
+function go(name) {
+  document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.go === name));
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+$('date').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
+renderWx(); renderPodium(); renderBuilder(); showMsg(); loadWx();
+}
+</script>
+</body>
+</html>
