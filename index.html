@@ -174,6 +174,7 @@ textarea.t{resize:none;line-height:1.4}
 <p class="or" data-t="orReady"></p>
 <div class="chips" id="chips"></div>
 <button class="btn" id="send" data-t="send"></button>
+<button class="btn ghost" id="saveCard" data-t="saveCard" style="margin-top:8px"></button>
 <p class="note" data-t="sendNote"></p>
 </section>
 
@@ -209,7 +210,8 @@ textarea.t{resize:none;line-height:1.4}
 <h2 id="prevT" data-t="prevTitle"></h2>
 <p class="hint" style="text-align:left;margin:6px 0 12px" data-t="prevHint"></p>
 <div class="prev"><img id="prevImg" alt=""></div>
-<button class="btn" id="sendText" data-t="sendText"></button>
+<button class="btn" id="saveCard2" data-t="saveCard"></button>
+<button class="btn ghost" id="sendText" data-t="sendText" style="margin-top:8px"></button>
 <button class="btn ghost" id="closePrev" style="margin-top:8px" data-t="close"></button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -226,10 +228,35 @@ const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#f6f1e8'); tg.setBackgroundColor('#f6f1e8'); } catch (e) {} }
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Settings live on the device AND in Telegram's cloud storage (tied to the Telegram account),
+// so the look, "about you", city and history are the same on phone, iPad and computer.
+const cloud = (() => { try { return tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') && tg.initData ? tg.CloudStorage : null; } catch (e) { return null; } })();
+const SYNC = ['lang', 'kind', 'place', 'mine', 'learn', 'hist', 'notify', 'eveOff'];
+const cloudVal = (k, v) => {
+  if (k !== 'hist') return JSON.stringify(v);
+  let h = (v || []).slice(-30), j = JSON.stringify(h);
+  while (j.length > 4000 && h.length) { h = h.slice(1); j = JSON.stringify(h); }
+  return j;
+};
 const store = {
   get(k, d) { try { const v = localStorage.getItem('sn_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('sn_' + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) {
+    try { localStorage.setItem('sn_' + k, JSON.stringify(v)); } catch (e) {}
+    if (cloud && SYNC.includes(k)) { try { cloud.setItem('sn_' + k, cloudVal(k, v)); } catch (e) {} }
+  }
 };
+const cloudLoad = () => new Promise(res => {
+  if (!cloud) return res(null);
+  const done = setTimeout(() => res(null), 2500);
+  try {
+    cloud.getItems(SYNC.map(k => 'sn_' + k), (err, vals) => {
+      clearTimeout(done); if (err || !vals) return res(null);
+      const out = {};
+      SYNC.forEach(k => { const v = vals['sn_' + k]; if (v) { try { out[k] = JSON.parse(v); } catch (e) {} } });
+      res(out);
+    });
+  } catch (e) { clearTimeout(done); res(null); }
+});
 const toast = m => { const el = $('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2400); };
 const fmt = n => (n < 0 ? '−' : '') + Math.abs(n) + '°';
 
@@ -270,12 +297,12 @@ ru: {
   wTitle: 'Сначала про тебя', wLead: 'Все чувствуют холод по-разному. Подскажи, какой ты, и мы подстроим «ощущается как» и подиум под тебя.', wGo: 'Показать мой подиум', wNote: 'Это можно поменять в любой момент, кнопка сверху.',
   kinds: { cold: ['Вечно мёрзну', 'Одеваюсь как капуста, и всё равно холодно'], normal: ['Как все', 'Обычно мне нормально'], warm: ['Морж', 'Шорты в декабре? Легко'] },
   pill: { cold: 'мерзляк', normal: 'как все', warm: 'морж' },
-  prevTitle: 'Твоя открытка', prevHint: 'Нажми на картинку и подержи, чтобы сохранить её или переслать. Или отправь текстом.', sendText: 'Отправить текстом',
+  prevTitle: 'Твоя открытка', prevHint: 'Сохрани картинку и отправь её из галереи. Или отправь текстом.', sendText: 'Отправить текстом', saveCard: 'Сохранить картинку', savedOk: 'Картинка сохранена', saveFail: 'Не получилось сохранить. Нажми на картинку и подержи.',
   shareText: (m, c, a, b) => `${m}\n${c}: ${a}, ощущается как ${b}.`,
   W: {
     hat: ['Голова', { none: 'без шапки', beanie: 'шапка', hood: 'капюшон' }],
     scarf: ['Шея', { none: 'без шарфа', scarf: 'шарф' }],
-    top: ['Верх', { hoodie: 'худи', jacket: 'куртка', coat: 'пальто', puffer: 'пуховик', fur: 'шуба' }],
+    top: ['Верх', { tshirt: 'футболка', hoodie: 'худи', vest: 'жилетка', jacket: 'куртка', coat: 'пальто', puffer: 'пуховик', fur: 'шуба' }],
     bottom: ['Низ', { jeans: 'джинсы', trousers: 'брюки', skirt: 'юбка' }],
     tights: ['Тайное', { none: 'ничего', tights: 'рейтузы' }],
     shoes: ['Обувь', { sneakers: 'кроссовки', boots: 'ботинки', tall: 'сапоги' }]
@@ -317,12 +344,12 @@ en: {
   wTitle: 'First, about you', wLead: 'Everyone feels the cold differently. Tell us which one you are, and we’ll tune “feels like” and the runway to you.', wGo: 'Show my runway', wNote: 'You can change this any time with the button at the top.',
   kinds: { cold: ['Always cold', 'I dress like a cabbage and still freeze'], normal: ['Average', 'Usually I’m fine'], warm: ['Polar bear', 'Shorts in December? Sure'] },
   pill: { cold: 'always cold', normal: 'average', warm: 'polar bear' },
-  prevTitle: 'Your postcard', prevHint: 'Press and hold the picture to save or forward it. Or send it as text.', sendText: 'Send as text',
+  prevTitle: 'Your postcard', prevHint: 'Save the picture and send it from your gallery. Or send it as text.', sendText: 'Send as text', saveCard: 'Save picture', savedOk: 'Picture saved', saveFail: 'Couldn’t save it. Press and hold the picture.',
   shareText: (m, c, a, b) => `${m}\n${c}: ${a}, feels like ${b}.`,
   W: {
     hat: ['Head', { none: 'no hat', beanie: 'beanie', hood: 'hood' }],
     scarf: ['Neck', { none: 'no scarf', scarf: 'scarf' }],
-    top: ['Top', { hoodie: 'hoodie', jacket: 'jacket', coat: 'coat', puffer: 'puffer', fur: 'fur coat' }],
+    top: ['Top', { tshirt: 't-shirt', hoodie: 'hoodie', vest: 'vest', jacket: 'jacket', coat: 'coat', puffer: 'puffer', fur: 'fur coat' }],
     bottom: ['Bottom', { jeans: 'jeans', trousers: 'trousers', skirt: 'skirt' }],
     tights: ['Secret layer', { none: 'nothing', tights: 'thermals' }],
     shoes: ['Shoes', { sneakers: 'sneakers', boots: 'boots', tall: 'tall boots' }]
@@ -367,35 +394,62 @@ function scallop(pts, r) { // bumpy fur outline through points
   }
   return d + ' Z';
 }
+function puffTop(ys, l = 21, rr = 59) { // long quilted down coat: puffy sides, curved quilt lines, zip
+  const hem = ys[ys.length - 1];
+  let d = `M${l + 2} 40 Q40 35 ${rr - 2} 40 L${rr} ` + ys[0];
+  for (let i = 0; i < ys.length - 1; i++) d += ` Q${rr + 4} ${(ys[i] + ys[i + 1]) / 2} ${rr} ${ys[i + 1]}`;
+  d += ` Q40 ${hem + 4} ${l} ${hem}`;
+  for (let i = ys.length - 1; i > 0; i--) d += ` Q${l - 4} ${(ys[i] + ys[i - 1]) / 2} ${l} ${ys[i - 1]}`;
+  d += ' Z';
+  const lines = ys.slice(1, -1).map(y => `M${l - 0.5} ${y} Q40 ${y + 4} ${rr + 0.5} ${y}`).join(' ');
+  return { body: d, extra: lines + ` M40 41 V${hem + 2} M38.6 47 h2.8 v5 h-2.8 Z` };
+}
 const TOPS = {
-  hoodie: { c: '#9cbf8a', hem: 100, len: 'short',
+  tshirt: { c: '#fbf8f2', hem: 100, len: 'short', arms: true,
+    body: 'M22 42 Q40 37 58 42 L59 100 L21 100 Z',
+    sleeve: 'M23 42 Q14 46 12.5 58 L20.5 61 Q22 53 27 49 Z',
+    extra: 'M34 39 Q40 44 46 39',
+    print: '<g transform="translate(40 63)"><path d="M-6 2 Q-6 -6 0 -6 Q6 -6 6 2 Z" fill="#e23b4e"/><circle cy="-7.5" r="2.2" fill="#e23b4e"/><rect x="-7" y="1" width="14" height="3.4" rx="1" fill="#b8293a"/></g>' },
+  hoodie: { c: '#ff8fc8', hem: 100, len: 'short',
     body: 'M21 42 Q40 36 59 42 L60 100 L20 100 Z',
     sleeve: 'M22 44 Q12 66 15 92 L22 92 Q21 68 28 52 Z',
     extra: 'M20 94 H60 M28 76 L52 76 L55 92 L25 92 Z' },
-  jacket: { c: '#7fa3cc', hem: 102, len: 'short',
+  jacket: { c: '#5ec4f0', hem: 102, len: 'short',
     body: 'M20 42 Q40 36 60 42 L62 102 L18 102 Z',
     sleeve: 'M21 44 Q11 66 14 94 L21 94 Q20 68 27 52 Z',
     extra: 'M40 44 V102 M23 82 h12 M45 82 h12 M23 82 v6 M57 82 v6',
     collar: 'M29 36 L40 46 L51 36 L53 42 L40 50 L27 42 Z' },
-  coat: { c: '#c9a06a', hem: 138, len: 'long',
+  coat: { c: '#2fb5a3', hem: 138, len: 'long',
     body: 'M22 42 Q40 36 58 42 L66 138 L14 138 Z',
     sleeve: 'M23 44 Q13 68 16 98 L23 98 Q22 70 29 52 Z',
     extra: 'M31 40 L40 66 L49 40 M17 96 H63 M36 92 h8 v8 h-8 Z',
     buttons: [[35, 74], [45, 74], [35, 86], [45, 86], [35, 108], [45, 108]] },
-  puffer: { c: '#e3b04f', hem: 112, len: 'mid',
-    body: rolls(18, 62, [[42, 17], [59, 17], [76, 17], [93, 17]]),
-    sleeve: rolls(10, 20, [[46, 15], [61, 15], [76, 15]]),
-    collar: 'M29 32 Q40 28 51 32 L52 44 Q40 48 28 44 Z' },
-  fur: { c: '#8a5d40', hem: 146, len: 'long',
-    body: scallop([[22, 42], [12, 146], [68, 146], [58, 42], [22, 42]], 2.6),
+  puffer: { c: '#ffc83d', hem: 136, len: 'long', ...puffTop([42, 61, 80, 99, 118, 136]),
+    sleeve: 'M24 42 Q9 45 9.5 59 Q4.5 68 8 78 Q4.5 88 8.5 97 L18.5 97 Q17 86 18.5 76 Q17.5 64 22 52 Z',
+    extra2: 'M6.5 60 Q13 62.5 19 60 M6 79 Q12 81.5 18 79',
+    collar: 'M29.5 31 Q40 27.5 50.5 31 L51.5 43 Q40 46.5 28.5 43 Z' },
+  vest: { c: '#bdb8b2', hem: 104, len: 'short', ...puffTop([42, 57, 72, 88, 104], 23, 57),
+    sleeve: 'M23 42 Q13 62 15 94 L22 94 Q21 70 28 52 Z', sleeveC: '#fff3d6',
+    stripes: 'M15.6 68 L24 69.5 M15.2 76 L23 77 M15 84 L22.4 84.6',
+    collar: 'M32 33 Q40 37.5 48 33 L48.5 39 Q40 43 31.5 39 Z', collarC: '#fff3d6' },
+  fur: { c: '#f3efe9', hem: 114, len: 'mid',
+    body: scallop([[22, 42], [15, 114], [65, 114], [58, 42], [22, 42]], 2.6),
     sleeve: scallop([[22, 46], [10, 98], [20, 100], [28, 56]], 2.2),
     collar: scallop([[24, 38], [26, 50], [40, 56], [54, 50], [56, 38], [40, 34], [24, 38]], 2.4), collarC: '#e9dcc6',
-    extra: 'M30 70 l2 4 M46 86 l2 4 M24 104 l2 4 M52 112 l2 4 M34 124 l2 4 M44 64 l2 4' }
+    extra: 'M30 70 l2 4 M46 84 l2 4 M26 100 l2 4 M52 100 l2 4 M44 62 l2 4' }
 };
-function shoe(kind) { // right foot, ankle near x=47
-  if (kind === 'sneakers') return both('M42 146 L52 146 Q61 148 63 154 L42 155 Z', '#fffcf6', 1) + wash('M41 155 L64 155 L64 158 L41 158 Z', '#c9392b', 1) + `<path d="M46 148 l3 2 M49 147 l3 2 M41 155 H64 V158 H41 Z" ${INK}/>`;
-  if (kind === 'boots') return both('M42 136 L53 136 L53 147 Q61 149 63 155 L42 156 Z', '#6a4430', 1) + `<path d="M41 156 H64 V159 H41 Z" fill="#3b2a22"/><path d="M45 139 l6 3 M45 143 l6 3" stroke="#e9dcc6" stroke-width="1" fill="none"/>`;
-  return both('M41 118 L54 118 L54 147 Q62 149 64 155 L41 156 Z', '#4a2e22', 1) + `<path d="M41 156 H52 V160 H45 Z M41 120 H54" fill="#3b2a22" stroke="#3b2a22" stroke-width="1"/>`;
+function shoe(kind) { // right foot, ankle near x=47; chunky cream soles keep the two feet apart
+  const sole = (y, h) => `<path d="M40.5 ${y} H64.5 Q66 ${y + h / 2} 64.5 ${y + h} H40.5 Z" fill="#fff3d6"/><path d="M40.5 ${y} H64.5 Q66 ${y + h / 2} 64.5 ${y + h} H40.5 Z" ${ink(1.1)}/><path d="M44 ${y + h} v-1.6 M48 ${y + h} v-1.6 M52 ${y + h} v-1.6 M56 ${y + h} v-1.6 M60 ${y + h} v-1.6" ${ink(.9)}/>`;
+  if (kind === 'sneakers') return both('M42 145 L52 145 Q61 147 63 153 L42 154 Z', '#fffcf6', 1)
+    + `<path d="M45 151 Q52 146 60 150" stroke="#4f8ee8" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M46 147 l3 2 M49 146 l3 2" ${ink(1)}/>`
+    + `<path d="M41 154 H64 V158.5 H41 Z" fill="#ff5ea8"/><path d="M41 154 H64 V158.5 H41 Z" ${ink(1)}/>`;
+  if (kind === 'boots') return both('M42 134 L53 134 L53 146 Q61 148 63 153 L42 154 Z', '#f4b630', 1)
+    + `<path d="M45 137 l6 3 M51 137 l-6 3 M45 141 l6 3 M51 141 l-6 3" stroke="#e23b4e" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M41.5 133 H53.5 V136 H41.5 Z" fill="#e23b4e"/>`
+    + sole(153.5, 5.5);
+  return both('M42.5 135 L54 135 L54 146 Q62 148 64 153 L42.5 154 Z', '#e23b4e', 1)
+    + `<path d="M45.5 139 V146" stroke="#fffcf6" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>`
+    + `<path d="M41.5 131 H55 V136.5 H41.5 Z" fill="#ff9ec4"/><path d="M41.5 131 H55 V136.5 H41.5 Z" ${ink(1)}/>`
+    + sole(153.5, 6.5);
 }
 function figure(o) {
   const t = TOPS[o.top] || TOPS.jacket;
@@ -405,22 +459,27 @@ function figure(o) {
   if (o.hat === 'hood') s += both('M21 32 Q19 7 40 1 Q61 7 59 32 Q59 45 50 48 L30 48 Q21 45 21 32 Z', t.c, 1) + `<path d="M40 2 Q41.5 7 40 11" ${ink(.9)}/>`;
   // legs
   if (o.bottom === 'skirt') {
-    const leg = o.tights === 'tights' ? '#7a3f5c' : '#efcdb6';
+    const leg = o.tights === 'tights' ? '#2fb5a3' : '#efcdb6';
     s += `<path d="M33 120 L33 150 M47 120 L47 150" stroke="${leg}" stroke-width="6" stroke-linecap="round"/>`;
-    if (t.hem < 122) s += both('M24 96 L56 96 L64 124 L16 124 Z', '#7a6a8c');
+    if (o.tights === 'tights') s += `<path d="M30 126 h6 M30 132 h6 M30 138 h6 M30 144 h6 M44 126 h6 M44 132 h6 M44 138 h6 M44 144 h6" stroke="#ffd166" stroke-width="2.2"/>`;
   } else {
-    const c = o.bottom === 'jeans' ? '#5f80ab' : '#56514c';
-    s += both('M26 96 L28 150 L38 150 L40 110 L42 150 L52 150 L54 96 Z', c);
-    if (o.bottom === 'jeans') s += `<path d="M33 106 L33 148 M47 106 L47 148" stroke="#c9d6e6" stroke-width=".8" stroke-dasharray="2 2" fill="none"/>`;
-    if (o.tights === 'tights') s += `<path d="M28 147 H38 M42 147 H52" stroke="#7a3f5c" stroke-width="4"/>`;
+    const c = o.bottom === 'jeans' ? '#2f4a8a' : '#9a6be0';
+    s += both(o.bottom === 'jeans' ? 'M25 96 L25.5 151 L38.5 151 L40 112 L41.5 151 L54.5 151 L55 96 Z' : 'M26 96 L28 150 L38 150 L40 110 L42 150 L52 150 L54 96 Z', c);
+    if (o.tights === 'tights') s += `<path d="M28 147 H38 M42 147 H52" stroke="#2fb5a3" stroke-width="4"/><path d="M30 147 h2 M34 147 h2 M44 147 h2 M48 147 h2" stroke="#ffd166" stroke-width="4"/>`;
   }
   // shoes: right foot and mirrored left foot
   s += shoe(o.shoes) + mirror(shoe(o.shoes));
+  // skirt goes over the boot tops and is fully opaque
+  if (o.bottom === 'skirt' && t.hem < 122) { const SK = 'M24 96 L56 96 L64 124 L16 124 Z'; s += `<path d="${SK}" fill="#ff5ea8"/>` + both(SK, '#ff5ea8', 1) + `<path d="M20 116 Q40 112 60 116" stroke="#fffcf6" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>`; }
   // sleeves, body, details
-  s += both(t.sleeve, t.c, 1) + mirror(both(t.sleeve, t.c, 1));
-  s += `<circle cx="${o.top === 'puffer' ? 15 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 94 : 96}" r="3.4" fill="#efcdb6"/>` + mirror(`<circle cx="${o.top === 'puffer' ? 15 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 94 : 96}" r="3.4" fill="#efcdb6"/>`);
+  if (t.arms) s += `<path d="M16.5 58 Q14.5 76 18 94" stroke="#efcdb6" stroke-width="5.5" stroke-linecap="round" fill="none"/>` + mirror(`<path d="M16.5 58 Q14.5 76 18 94" stroke="#efcdb6" stroke-width="5.5" stroke-linecap="round" fill="none"/>`);
+  s += both(t.sleeve, t.sleeveC || t.c, 1) + mirror(both(t.sleeve, t.sleeveC || t.c, 1));
+  if (t.stripes) s += `<path d="${t.stripes}" stroke="#e23b4e" stroke-width="2.2" fill="none"/>` + mirror(`<path d="${t.stripes}" stroke="#e23b4e" stroke-width="2.2" fill="none"/>`);
+  s += `<circle cx="${o.top === 'puffer' ? 13.5 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 100 : 96}" r="3.4" fill="#efcdb6"/>` + mirror(`<circle cx="${o.top === 'puffer' ? 13.5 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 100 : 96}" r="3.4" fill="#efcdb6"/>`);
   s += both(t.body, t.c, 1);
   if (t.extra) s += `<path d="${t.extra}" ${ink(1)}/>`;
+  if (t.print) s += t.print;
+  if (t.extra2) s += `<path d="${t.extra2}" ${ink(1)}/>` + mirror(`<path d="${t.extra2}" ${ink(1)}/>`);
   if (t.buttons) s += t.buttons.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#3b2a22"/>`).join('');
   if (o.top === 'hoodie' && o.hat !== 'hood') s += `<path d="M37 42 L36 56 M43 42 L44 56" ${ink(1)}/><circle cx="36" cy="57" r="1.4" fill="#3b2a22"/><circle cx="44" cy="57" r="1.4" fill="#3b2a22"/>`;
   if (t.collar) s += both(t.collar, t.collarC || t.c);
@@ -429,7 +488,7 @@ function figure(o) {
   s += both('M28 24 Q28 37 40 37 Q52 37 52 24 Q52 11 40 11 Q28 11 28 24 Z', '#f3d6c2', 1);
   s += `<circle cx="35.5" cy="25" r="1.4" fill="#3b2a22"/><circle cx="44.5" cy="25" r="1.4" fill="#3b2a22"/><rect x="30" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><rect x="45" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><path d="M38 31 Q40 32.5 42 31" ${ink(1)}/>`;
   // scarf over chin
-  if (o.scarf === 'scarf') s += both('M28 34 Q40 42 52 34 L54 42 Q40 51 26 42 Z', '#d08a2c') + both('M44 44 L49 68 L42 68 L39 46 Z', '#d08a2c') + `<path d="M42 68 v3 M44.5 68 v3 M47 68 v3" ${ink(.9)}/>`;
+  if (o.scarf === 'scarf') s += both('M28 34 Q40 42 52 34 L54 42 Q40 51 26 42 Z', '#ff6b4a') + both('M44 44 L49 68 L42 68 L39 46 Z', '#ff6b4a') + `<path d="M40.5 52 L46.5 51 M41.5 60 L48 59" stroke="#ffd166" stroke-width="2.2"/>` + `<path d="M42 68 v3 M44.5 68 v3 M47 68 v3" ${ink(.9)}/>`;
   // head wear
   if (o.hat === 'none') s += both('M27 24 Q26 9 40 9 Q54 9 53 24 Q50 15 40 16 Q30 15 27 24 Z', '#5a3a28') + both('M35 6 Q40 -2 45 6 Q40 10 35 6 Z', '#5a3a28');
   if (o.hat === 'beanie') s += both('M27 19 Q28 3 40 3 Q52 3 53 19 Z', '#c9392b') + both('M25 16 Q40 12 55 16 L55 22 Q40 18 25 22 Z', '#a52a20') + both('M35 -1 Q40 -8 45 -1 Q46 4 40 5 Q34 4 35 -1 Z', '#c9392b');
@@ -441,7 +500,7 @@ function figure(o) {
 }
 
 
-const WARMTH = { hoodie: 1, jacket: 2, coat: 3, puffer: 4, fur: 5 };
+const WARMTH = { tshirt: 0, hoodie: 1, vest: 2, jacket: 2, coat: 3, puffer: 4, fur: 5 };
 const warmth = o => WARMTH[o.top] + (o.hat !== 'none' ? 1 : 0) + (o.scarf === 'scarf' ? 1 : 0) + (o.tights === 'tights' ? 1 : 0) + (o.shoes === 'sneakers' ? 0 : 1);
 const caption = o => { const W = L().W; return [W.top[1][o.top], o.hat !== 'none' ? W.hat[1][o.hat] : '', o.scarf === 'scarf' ? W.scarf[1].scarf : ''].filter(Boolean).join(' + '); };
 const SAMPLE = [
@@ -770,7 +829,7 @@ function wrap(ctx, text, maxW) {
   }
   return out;
 }
-async function makeCard() {
+async function makeCard(type) {
   try { await Promise.all([document.fonts.load("italic 600 60px Cormorant"), document.fonts.load("400 30px 'Golos Text'"), document.fonts.load("600 30px 'Golos Text'")]); } catch (e) {}
   const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
@@ -802,7 +861,7 @@ async function makeCard() {
   lines.forEach((ln, i) => x.fillText(ln, cx, 420 + lh * (i + 1)));
   x.fillStyle = '#6f6156'; x.font = sans(400, 24); x.textAlign = 'right'; x.fillText('t.me/shapku_nadel_bot', 880, 134); x.textAlign = 'left';
   x.restore();
-  return new Promise(r => c.toBlob(r, 'image/png'));
+  return new Promise(r => c.toBlob(r, type || 'image/png', 0.9));
 }
 const shareText = () => L().shareText(($('msg').value || L().defMsg).trim(), cityName(), fmt(wx.t), fmt(wx.f));
 let prevUrl;
@@ -822,9 +881,7 @@ $('send').addEventListener('click', async () => {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], text: 't.me/shapku_nadel_bot' }); btn.disabled = false; return; } catch (e) { if (e && e.name === 'AbortError') { btn.disabled = false; return; } }
     }
-    if (prevUrl) URL.revokeObjectURL(prevUrl);
-    prevUrl = URL.createObjectURL(blob); $('prevImg').src = prevUrl; $('prevImg').alt = L().prevTitle;
-    $('prevSheet').classList.add('on');
+    showPreview(blob);
   } catch (e) { sendAsText(); }
   btn.disabled = false;
 });
@@ -833,6 +890,44 @@ function sendAsText() {
   if (tg && tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share, '_blank');
 }
 $('sendText').addEventListener('click', sendAsText);
+const blobToDataUrl = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); });
+function showPreview(blob) {
+  if (prevUrl) URL.revokeObjectURL(prevUrl);
+  prevUrl = URL.createObjectURL(blob); $('prevImg').src = prevUrl; $('prevImg').alt = L().prevTitle;
+  $('prevSheet').classList.add('on');
+}
+async function saveCard(btn) {
+  btn.disabled = true;
+  try {
+    const blob = await makeCard('image/jpeg');
+    // 1) Telegram's own "download file": works on Android and iPhone, needs a link from our server
+    if (online() && tg.downloadFile && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')) {
+      try {
+        const res = await apiCall('cardfile', { image: await blobToDataUrl(blob) });
+        if (res.url) {
+          tg.downloadFile({ url: res.url, file_name: 'shapku-postcard.jpg' }, ok => { if (ok) toast(L().savedOk); });
+          btn.disabled = false; return;
+        }
+      } catch (e) {}
+    }
+    const file = new File([blob], 'shapku-postcard.jpg', { type: 'image/jpeg' });
+    // 2) iPhone share sheet has "Save image"
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); btn.disabled = false; return; } catch (e) { if (e && e.name === 'AbortError') { btn.disabled = false; return; } }
+    }
+    // 3) ordinary browser outside Telegram: plain download
+    if (!tg || !tg.initData) {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'shapku-postcard.jpg';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      btn.disabled = false; return;
+    }
+    // 4) last resort: show the picture to press and hold
+    showPreview(blob); toast(L().saveFail);
+  } catch (e) { toast(L().saveFail); }
+  btn.disabled = false;
+}
+$('saveCard').addEventListener('click', () => saveCard($('saveCard')));
+$('saveCard2').addEventListener('click', () => saveCard($('saveCard2')));
 $('closePrev').addEventListener('click', () => $('prevSheet').classList.remove('on'));
 
 /* ---------- city ---------- */
@@ -867,9 +962,34 @@ function go(name) {
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
 renderAll(); loadWx(); loadRunway();
+
+/* ---------- sync with the Telegram account ---------- */
+function applyCloud(c) {
+  if (!c) return;
+  const local = {};
+  SYNC.forEach(k => { local[k] = store.get(k, undefined); });
+  // first time on this account: upload what this device already has
+  SYNC.forEach(k => { if (c[k] === undefined && local[k] !== undefined) store.set(k, local[k]); });
+  const set = (k, v) => { try { localStorage.setItem('sn_' + k, JSON.stringify(v)); } catch (e) {} };
+  if (c.hist) { // merge diaries from all devices, day by day
+    const byDay = {};
+    (local.hist || []).concat(c.hist).forEach(h => { if (h && h.d) byDay[h.d] = Object.assign({}, byDay[h.d], h); });
+    hist = Object.values(byDay).sort((a, b) => a.d < b.d ? -1 : 1).slice(-120); store.set('hist', hist);
+  }
+  if (c.lang) { lang = c.lang; set('lang', lang); }
+  if (c.kind) { kind = c.kind; set('kind', kind); }
+  if (c.place) { place = c.place; set('place', place); }
+  if (c.mine) { mine = c.mine; draft = { ...mine }; set('mine', mine); }
+  if (typeof c.learn === 'number') { learn = c.learn; set('learn', learn); }
+  if (typeof c.notify === 'boolean') { notify = c.notify; set('notify', notify); }
+  if (typeof c.eveOff === 'boolean') set('eveOff', c.eveOff);
+  renderAll(); renderKinds();
+  if (c.place) { loadWx(); loadRunway(); }
+}
+const cloudReady = cloudLoad().then(c => { applyCloud(c); });
 if (new URLSearchParams(location.search).get('from') === 'reply') { setTimeout(() => { go('look'); toast(L().replyHello); }, 400); }
 if (FEEDBACK_URL) { $('ideaBtn').href = FEEDBACK_URL; $('ideaBtn').addEventListener('click', e => { if (tg && tg.openLink) { e.preventDefault(); tg.openLink(FEEDBACK_URL); } }); } else $('ideaBtn').hidden = true;
-if (!kind) openWelcome();
+cloudReady.then(() => { if (!kind) openWelcome(); else $('welcome').classList.remove('on'); });
 }
 </script>
 </body>
