@@ -238,7 +238,7 @@ const T = {
 ru: {
   brand: 'Шапку надел?', changeCity: 'Сменить город', moscow: 'Москва', near: 'Рядом с тобой',
   forecast: 'по прогнозу', feels: 'по ощущениям', wind: n => 'ветер ' + n + ' м/с', meFeel: n => 'а тебе — как ' + n,
-  podium: 'Утренний подиум', hours: 'с 7 до 10', podNote: 'Пока на подиуме примеры. Когда подключим сервер, тут будут настоящие луки твоего района.',
+  podium: 'Утренний подиум', hours: 'с 7 до 10', podNote: 'Пока на подиуме примеры: сегодня в твоём районе ещё никто не отметился. Покажи свой лук первым!',
   showLook: 'Показать свой лук', lookTitle: 'В чём ты сегодня?', saveLook: 'Выйти на подиум', photoSoon: 'Скоро здесь можно будет просто сфотографироваться в зеркале, а рисунок соберётся сам.',
   onPodium: 'Ты на подиуме!', you: 'это ты', secret: ' (и рейтузы, тсс)',
   eveTitle: 'Как тебе было сегодня?', eveText: 'Ответь в один тап — и завтра «ощущается как» будет точнее именно для тебя.',
@@ -285,7 +285,7 @@ ru: {
 en: {
   brand: 'Hat on?', changeCity: 'Change city', moscow: 'Moscow', near: 'Near you',
   forecast: 'forecast', feels: 'feels like', wind: n => 'wind ' + n + ' m/s', meFeel: n => 'for you — ' + n,
-  podium: 'Morning runway', hours: '7–10 am', podNote: 'The runway shows examples for now. Once the server is on, you’ll see real looks from your area.',
+  podium: 'Morning runway', hours: '7–10 am', podNote: 'These are examples for now: nobody in your area has posted a look today. Be the first!',
   showLook: 'Show your look', lookTitle: 'What are you wearing today?', saveLook: 'Step onto the runway', photoSoon: 'Soon you’ll just snap a mirror selfie and the drawing will make itself.',
   onPodium: 'You’re on the runway!', you: 'that’s you', secret: ' (plus thermals, shh)',
   eveTitle: 'How was it today?', eveText: 'One tap, and tomorrow’s “feels like” will fit you better.',
@@ -731,11 +731,11 @@ function renderKinds() {
   $('eveToggle').textContent = store.get('eveOff', false) ? L().eveToggleOff : L().eveToggleOn;
   $('eveToggle').hidden = !store.get('kind', null);
   $('mornBox').hidden = !(online() && MORNING_READY); $('mornToggle').textContent = notify ? L().morningOn : L().morningOff;
-  $('wGo').disabled = !kind; $('wGo').style.opacity = kind ? 1 : .45;
+  $('wGo').disabled = false; $('wGo').style.opacity = 1;
 }
 const openWelcome = () => { renderKinds(); $('welcome').classList.add('on'); };
 $('kinds').addEventListener('click', e => { const b = e.target.closest('.kind'); if (!b) return; kind = b.dataset.kind; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderKinds(); });
-$('wGo').addEventListener('click', () => { if (!kind) return; store.set('kind', kind); syncSettings(); $('welcome').classList.remove('on'); renderWx(); renderPodium(); });
+$('wGo').addEventListener('click', () => { if (!kind) kind = 'normal'; store.set('kind', kind); syncSettings(); $('welcome').classList.remove('on'); renderWx(); renderPodium(); });
 $('kindPill').addEventListener('click', openWelcome);
 $('mornToggle').addEventListener('click', () => { notify = !notify; store.set('notify', notify); renderKinds(); syncSettings(); });
 $('eveToggle').addEventListener('click', () => { store.set('eveOff', !store.get('eveOff', false)); renderKinds(); renderEve(); });
