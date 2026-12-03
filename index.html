@@ -14,7 +14,7 @@
    COLOUR warm paper, sepia ink, hat red, cold grey-blue and sunny ochre washes
    TYPE Cormorant italic for numbers and titles, Golos Text for everything else
    LAYOUT one phone column; tabs pinned at the bottom */
-:root{--bg:#f6f1e8;--paper:#fffcf6;--ink:#3b2a22;--muted:#6f6156;--red:#c9392b;--cold:#cfdbe6;--warm:#f3d98f;--line:#d8cbbb}
+:root{--bg:#f6f1e8;--paper:#fffcf6;--ink:#3b2a22;--muted:#6f6156;--red:#c9392b;--blue:#2e5f94;--line:#d8cbbb}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
@@ -22,29 +22,31 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',s
 .scr{display:none}.scr.on{display:block}
 h1,h2,.num{font-family:'Cormorant',serif;font-style:italic;font-weight:600;margin:0;line-height:1}
 h1{font-size:34px}h2{font-size:30px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-.city{font:inherit;font-weight:600;font-size:17px;color:var(--ink);background:none;border:0;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer}
-.date{color:var(--muted);font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.city{font:inherit;font-weight:600;font-size:17px;color:var(--ink);background:none;border:0;padding:10px 0;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;text-align:left}
+.pills{display:flex;gap:6px;flex:none}
+.pill{font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:1.2px solid var(--line);border-radius:999px;padding:0 11px;min-height:36px;cursor:pointer;white-space:nowrap}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--paper);border-radius:18px;padding:12px 10px 14px;text-align:center;position:relative;overflow:hidden}
+.card{background:var(--paper);border-radius:18px;padding:12px 10px 14px;text-align:center}
 .card .lab{font-size:14px;color:var(--muted)}
 .card svg{width:112px;height:112px;display:block;margin:2px auto 0}
 .num{font-size:64px}
 .sub{font-size:14px;color:var(--muted);margin-top:2px}
+.me-feel{font-size:14px;color:var(--blue);font-weight:600}
 .verdict{margin:16px 0 4px;font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:27px;line-height:1.15;text-align:center}
 .verdict span{color:var(--red)}
-.hint{text-align:center;color:var(--muted);font-size:14px}
+.hint{text-align:center;color:var(--muted);font-size:14px;margin:0}
 .sec{margin-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .sec small{color:var(--muted);font-size:14px}
-.podium{position:relative;margin-top:8px;background:var(--paper);border-radius:18px;padding:14px 8px 10px;overflow-x:auto}
+.podium{margin-top:8px;background:var(--paper);border-radius:18px;padding:14px 8px 10px;overflow-x:auto}
 .row{display:flex;gap:4px;align-items:flex-end;min-width:min-content}
 .look{flex:0 0 76px;text-align:center}
 .look svg{width:68px;height:146px;display:block;margin:0 auto}
 .look p{margin:2px 0 0;font-size:12px;line-height:1.25;color:var(--muted)}
 .look.me p{color:var(--red);font-weight:600}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:3px 8px 4px 7px;background:var(--ink);color:var(--paper);font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:24px;letter-spacing:.01em;cursor:pointer;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:3px 8px 4px 7px;background:var(--ink);color:var(--paper);font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:24px;cursor:pointer;margin-top:18px}
 .btn::before{content:'';width:26px;height:24px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Ccircle cx='12' cy='4' r='3.4' fill='%23d6463a'/%3E%3Cpath d='M4.5 15 Q4.5 6.5 12 6.5 Q19.5 6.5 19.5 15 Z' fill='%23d6463a'/%3E%3Crect x='3' y='13.5' width='18' height='5.5' rx='1.6' fill='%23ad3326'/%3E%3Cpath d='M6.5 14.5v3.5 M9.5 14.5v3.5 M12.5 14.5v3.5 M15.5 14.5v3.5' stroke='%23f0a497' stroke-width='.9'/%3E%3C/svg%3E") center/contain no-repeat}
-.btn.ghost{background:transparent;color:var(--ink);border:1.2px solid var(--ink)}.btn.ghost::before{display:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.2px solid var(--ink);font-size:21px}.btn.ghost::before{display:none}
 .stage{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
 .stage .fig{background:var(--paper);border-radius:18px;padding:8px 0;position:sticky;top:10px}
 .stage .fig svg{width:100%;height:auto;display:block}
@@ -53,16 +55,28 @@ h1{font-size:34px}h2{font-size:30px}
 .opts{display:flex;flex-wrap:wrap;gap:6px}
 .opt{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:0 13px;min-height:40px;cursor:pointer}
 .opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
-.cap{margin-top:8px;font-size:14px;color:var(--muted);text-align:center}
+.cap{margin-top:8px;font-size:14px;color:var(--muted);text-align:center;padding:0 4px}
 .post{background:var(--paper);border-radius:6px;padding:18px 18px 14px;transform:rotate(-1.2deg);box-shadow:0 10px 24px rgba(59,42,34,.12);margin:18px 4px 6px}
-.post .head{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-.post .wx{display:flex;align-items:center;gap:12px;margin-top:8px}
-.post .wx svg{width:70px;height:70px;flex:none}
-.post .msg{font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:31px;line-height:1.08;margin:12px 0 6px;min-height:68px;overflow-wrap:anywhere}
-label.f{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
-input.t{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
-input.t:focus,.opt:focus-visible,.btn:focus-visible,.city:focus-visible,.tab:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.post{position:relative;overflow:hidden}
+.pbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.post>*:not(.pbg){position:relative}
+.bgs{display:flex;gap:8px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+.bgb{flex:0 0 62px;font:inherit;font-size:12px;color:var(--muted);background:none;border:0;padding:0;cursor:pointer;text-align:center}
+.bgb svg{width:56px;height:56px;display:block;margin:0 auto 3px;background:var(--paper);border-radius:14px;border:1.5px solid var(--line)}
+.bgb[aria-pressed=true]{color:var(--ink);font-weight:600}
+.bgb[aria-pressed=true] svg{border-color:var(--ink)}
+.bgb:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.post .head{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted)}
+.pbody{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:end;margin-top:8px}
+.pfig svg{width:86px;height:auto;display:block}
+.lnk{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;text-decoration:underline;padding:8px 0;min-height:44px;cursor:pointer}
+.post .msg{font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:26px;line-height:1.1;margin:10px 0 4px;min-height:56px;overflow-wrap:anywhere;white-space:pre-wrap}
+label.f{display:block;font-size:15px;font-weight:600;margin:16px 0 6px}
+.t{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px}
+textarea.t{resize:none;line-height:1.4}
+.t:focus,.opt:focus-visible,.btn:focus-visible,.city:focus-visible,.tab:focus-visible,.pill:focus-visible,.kind:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.or{font-size:14px;color:var(--muted);margin:12px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tabs{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
 .tabs div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .tab{font:inherit;font-size:13px;color:var(--muted);background:none;border:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;border-radius:12px}
@@ -70,17 +84,42 @@ input.t:focus,.opt:focus-visible,.btn:focus-visible,.city:focus-visible,.tab:foc
 .tab[aria-selected=true]{color:var(--ink);font-weight:600;background:var(--paper)}
 .sheet{position:fixed;inset:0;background:rgba(59,42,34,.35);display:none;align-items:flex-end;z-index:5}
 .sheet.on{display:flex}
-.sheet>div{background:var(--bg);width:100%;max-width:480px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet>div{background:var(--bg);width:100%;max-width:480px;margin:0 auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
 .res button{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:0;border-radius:12px;padding:12px 14px;margin-top:6px;min-height:48px;cursor:pointer}
 .res small{color:var(--muted)}
+.eve{margin-top:16px;background:var(--paper);border-radius:18px;padding:14px 14px 12px}
+.eve{position:relative}
+.eve h2{font-size:25px;padding-right:40px}
+.eve .x{position:absolute;top:6px;right:6px;width:44px;height:44px;min-height:44px;border:0;background:none;font-size:22px;color:var(--muted);padding:0}
+.eve .off{display:block;margin:8px auto 0;border:0;background:none;font-size:13px;color:var(--muted);text-decoration:underline;min-height:36px;padding:0 6px}
+.eve .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.eve button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:6px 4px 8px;cursor:pointer;min-height:44px}
+.eve button svg{width:52px;height:52px;display:block;margin:0 auto}
+.eve button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.memo{margin:10px 0 0;font-size:15px;line-height:1.4;text-align:center;color:var(--ink);background:color-mix(in srgb,#f3d98f 35%,transparent);border-radius:12px;padding:8px 12px}
+.thanks{margin-top:26px;background:var(--paper);border-radius:18px;padding:18px 18px 16px}
+.thanks h2{font-size:26px}
+.thanks p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.thanks .btn{font-size:21px;min-height:50px;margin-top:14px}
 .note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
-.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:6}
+.welcome{position:fixed;inset:0;background:var(--bg);z-index:7;display:none;overflow:auto}
+.welcome.on{display:block}
+.welcome .in{max-width:480px;margin:0 auto;padding:22px 18px calc(24px + env(safe-area-inset-bottom))}
+.welcome h1{font-size:40px;margin-top:10px}
+.welcome p.lead{color:var(--muted);margin:8px 0 16px}
+.kind{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid transparent;border-radius:18px;padding:10px 14px 10px 8px;margin-bottom:10px;cursor:pointer}
+.kind[aria-pressed=true]{border-color:var(--ink)}
+.kind svg{width:84px;height:84px}
+.kind b{display:block;font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:26px;line-height:1.05}
+.kind span{font-size:14px;color:var(--muted)}
+.prev img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 8px 20px rgba(59,42,34,.15)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs id="fx">
 <filter id="w1"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="4"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
 <filter id="w2"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
 <filter id="r"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter>
@@ -88,69 +127,96 @@ input.t:focus,.opt:focus-visible,.btn:focus-visible,.city:focus-visible,.tab:foc
 
 <main class="app">
 
-<section class="scr on" id="s-weather" aria-label="Погода">
+<section class="scr on" id="s-weather">
 <div class="top">
-<button class="city" id="cityBtn" aria-label="Сменить город"><span id="cityName">Москва</span>
+<button class="city" id="cityBtn" data-ta="changeCity"><span id="cityName"></span>
 <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 Q8 11 13 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-<span class="date" id="date"></span>
+<div class="pills"><button class="pill" id="kindPill"></button><button class="pill" id="langPill"></button></div>
 </div>
 <div class="two">
-<div class="card" style="background:linear-gradient(180deg,var(--paper),#f7f2ea)"><div class="lab">по прогнозу</div><svg id="faceA" viewBox="0 0 140 140" role="img" aria-label="Лицо по прогнозу"></svg><div class="num" id="tA">…</div><div class="sub" id="cond">загружаем погоду</div></div>
-<div class="card" style="background:linear-gradient(180deg,var(--paper),#eef2f6)"><div class="lab">по ощущениям</div><svg id="faceB" viewBox="0 0 140 140" role="img" aria-label="Лицо по ощущениям"></svg><div class="num" id="tB" style="color:#2e5f94">…</div><div class="sub" id="wind"></div></div>
+<div class="card" style="background:linear-gradient(180deg,var(--paper),#f7f2ea)"><div class="lab" data-t="forecast"></div><svg id="faceA" viewBox="0 0 140 140" role="img"></svg><div class="num" id="tA">…</div><div class="sub" id="cond"></div></div>
+<div class="card" style="background:linear-gradient(180deg,var(--paper),#eef2f6)"><div class="lab" data-t="feels"></div><svg id="faceB" viewBox="0 0 140 140" role="img"></svg><div class="num" id="tB" style="color:var(--blue)">…</div><div class="sub" id="wind"></div><div class="me-feel" id="meFeel"></div></div>
 </div>
 <p class="verdict" id="verdict"></p>
-<p class="hint" id="podHint"></p>
-<div class="sec"><h2>Утренний подиум</h2><small>с 7 до 10</small></div>
+<p class="memo" id="memo" hidden></p>
+<div class="eve" id="eve" hidden><button class="x" id="eveX" data-ta="eveLater">×</button><h2 data-t="eveTitle"></h2><p class="hint" style="text-align:left;margin-top:4px" data-t="eveText"></p><div class="row3" id="eveBtns"></div><button class="off" id="eveOff" data-t="eveOff"></button></div>
+<p class="hint" id="podHint" style="margin-top:12px"></p>
+<div class="sec"><h2 data-t="podium"></h2><small data-t="hours"></small></div>
 <div class="podium"><div class="row" id="podium"></div></div>
-<p class="note" id="podNote">Пока на подиуме примеры. Когда подключим сервер, тут будут настоящие луки твоего района.</p>
-<button class="btn" data-go="look">Показать свой лук</button>
+<p class="note" data-t="podNote"></p>
+<button class="btn" data-go="look" data-t="showLook"></button>
 <p class="note" id="wxNote"></p>
+<div class="thanks"><h2 data-t="thxTitle"></h2><p data-t="thxText"></p><a class="btn ghost" id="ideaBtn" target="_blank" rel="noopener" data-t="thxBtn" style="text-decoration:none"></a></div>
 </section>
 
-<section class="scr" id="s-look" aria-label="Мой лук">
-<h1>В чём ты сегодня?</h1>
+<section class="scr" id="s-look">
+<h1 data-t="lookTitle"></h1>
 <div class="stage">
-<div class="fig"><svg id="myFig" viewBox="0 -10 80 172" role="img" aria-label="Твой лук"></svg><div class="cap" id="myCap"></div></div>
+<div class="fig"><svg id="myFig" viewBox="0 -10 80 172" role="img"></svg><div class="cap" id="myCap"></div></div>
 <div id="builder"></div>
 </div>
-<button class="btn" id="saveLook">Выйти на подиум</button>
-<p class="note">Скоро здесь можно будет просто сфотографироваться в зеркале, а рисунок соберётся сам.</p>
+<button class="btn" id="saveLook" data-t="saveLook"></button>
+<p class="note" data-t="photoSoon"></p>
 </section>
 
-<section class="scr" id="s-post" aria-label="Открытка">
-<h1>Открытка недоодетым</h1>
-<div class="post" aria-live="polite">
-<div class="head"><span id="pCity">Москва</span><span>Шапку надел?</span></div>
-<div class="wx"><svg id="faceP" viewBox="0 0 140 140" aria-hidden="true"></svg><div id="pWx" style="font-size:17px;line-height:1.35"></div></div>
-<div class="msg" id="pMsg"></div>
+<section class="scr" id="s-post">
+<h1 data-t="postTitle"></h1>
+<div class="post" id="post" aria-live="polite"><svg class="pbg" id="pBg" aria-hidden="true"></svg>
+<div class="head"><span id="pCity"></span><span data-t="brand"></span></div>
+<div class="pbody"><div class="pfig" id="pFig"></div><div><div id="pWx" style="font-size:16px;line-height:1.35"></div><div class="msg" id="pMsg"></div></div></div>
+<div id="pExtra"></div>
+<button class="lnk" id="pMake" data-go="look" data-t="makeLook"></button>
 </div>
-<label class="f" for="msg">Твоя надпись</label>
-<input class="t" id="msg" maxlength="90" value="Мам, надень рейтузы. Это не обсуждается.">
+<label class="f" id="bgLab" data-t="bgLabel"></label>
+<div class="bgs" id="bgs" role="group" aria-labelledby="bgLab"></div>
+<label class="f" for="msg" data-t="yourMsg"></label>
+<textarea class="t" id="msg" rows="3" maxlength="120" data-tp="msgPh"></textarea>
+<p class="or" data-t="orReady"></p>
 <div class="chips" id="chips"></div>
-<button class="btn" id="send">Отправить открытку</button>
-<p class="note">Получатель увидит погоду и твою надпись и сможет открыть подиум.</p>
+<button class="btn" id="send" data-t="send"></button>
+<p class="note" data-t="sendNote"></p>
 </section>
 
 </main>
 
-<nav class="tabs" aria-label="Разделы"><div role="tablist">
-<button class="tab" role="tab" data-go="weather" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.4A3.3 3.3 0 0 0 7 17z"/></svg>Погода</button>
-<button class="tab" role="tab" data-go="look" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M5.5 15c0-5.2 2.9-8 6.5-8s6.5 2.8 6.5 8"/><rect x="4" y="15" width="16" height="4.5" rx="1.2"/><path d="M8 15.5v3.5M12 15.5v3.5M16 15.5v3.5" stroke-width="1.1"/></svg>Мой лук</button>
-<button class="tab" role="tab" data-go="post" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Открытка</button>
+<nav class="tabs"><div role="tablist">
+<button class="tab" role="tab" data-go="weather" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 17h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6 1.4A3.3 3.3 0 0 0 7 17z"/></svg><span data-t="tabWeather"></span></button>
+<button class="tab" role="tab" data-go="look" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M5.5 15c0-5.2 2.9-8 6.5-8s6.5 2.8 6.5 8"/><rect x="4" y="15" width="16" height="4.5" rx="1.2"/><path d="M8 15.5v3.5M12 15.5v3.5M16 15.5v3.5" stroke-width="1.1"/></svg><span data-t="tabLook"></span></button>
+<button class="tab" role="tab" data-go="post" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg><span data-t="tabPost"></span></button>
 </div></nav>
 
+<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wT"><div class="in">
+<div style="display:flex;justify-content:flex-end"><button class="pill" id="langPill2"></button></div>
+<h1 id="wT" data-t="wTitle"></h1>
+<p class="lead" data-t="wLead"></p>
+<div id="kinds"></div>
+<button class="pill" id="eveToggle" style="margin:4px 0 0"></button>
+<button class="btn" id="wGo" data-t="wGo"></button>
+<p class="note" data-t="wNote"></p>
+</div></div>
+
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT"><div>
-<h2 id="sheetT">Твой город</h2>
-<label class="f" for="q">Начни вводить название</label>
-<input class="t" id="q" placeholder="Например, Казань" autocomplete="off">
+<h2 id="sheetT" data-t="yourCity"></h2>
+<label class="f" for="q" data-t="typeCity"></label>
+<input class="t" id="q" data-tp="cityPh" autocomplete="off">
 <div class="res" id="res"></div>
-<button class="btn ghost" id="geo">Определить по геолокации</button>
-<button class="btn ghost" id="closeSheet" style="margin-top:8px">Закрыть</button>
+<button class="btn ghost" id="geo" data-t="useGeo"></button>
+<button class="btn ghost" id="closeSheet" style="margin-top:8px" data-t="close"></button>
+</div></div>
+
+<div class="sheet" id="prevSheet" role="dialog" aria-modal="true" aria-labelledby="prevT"><div>
+<h2 id="prevT" data-t="prevTitle"></h2>
+<p class="hint" style="text-align:left;margin:6px 0 12px" data-t="prevHint"></p>
+<div class="prev"><img id="prevImg" alt=""></div>
+<button class="btn" id="sendText" data-t="sendText"></button>
+<button class="btn ghost" id="closePrev" style="margin-top:8px" data-t="close"></button>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 {
+// Link to the feedback form (Yandex Forms). Paste the form address between the quotes.
+const FEEDBACK_URL = 'https://forms.yandex.ru/u/6b111b2728697b18e2ce6e53/';
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#f6f1e8'); tg.setBackgroundColor('#f6f1e8'); } catch (e) {} }
 const $ = id => document.getElementById(id);
@@ -159,16 +225,103 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('sn_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('sn_' + k, JSON.stringify(v)); } catch (e) {} }
 };
-const toast = t => { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); };
+const toast = m => { const el = $('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2400); };
 const fmt = n => (n < 0 ? '−' : '') + Math.abs(n) + '°';
 
+/* ---------- texts ---------- */
+const T = {
+ru: {
+  brand: 'Шапку надел?', changeCity: 'Сменить город', moscow: 'Москва', near: 'Рядом с тобой',
+  forecast: 'по прогнозу', feels: 'по ощущениям', wind: n => 'ветер ' + n + ' м/с', meFeel: n => 'а тебе — как ' + n,
+  podium: 'Утренний подиум', hours: 'с 7 до 10', podNote: 'Пока на подиуме примеры. Когда подключим сервер, тут будут настоящие луки твоего района.',
+  showLook: 'Показать свой лук', lookTitle: 'В чём ты сегодня?', saveLook: 'Выйти на подиум', photoSoon: 'Скоро здесь можно будет просто сфотографироваться в зеркале, а рисунок соберётся сам.',
+  onPodium: 'Ты на подиуме!', you: 'это ты', secret: ' (и рейтузы, тсс)',
+  eveTitle: 'Как тебе было сегодня?', eveText: 'Ответь в один тап — и завтра «ощущается как» будет точнее именно для тебя.',
+  eveOpts: { cold: 'Замёрз(ла)', ok: 'В самый раз', warm: 'Было жарко' }, eveThanks: 'Учту! Завтра подстрою прогноз под тебя.', eveLater: 'Не сейчас', eveOff: 'Больше не спрашивать', eveOffDone: 'Хорошо, больше не спрашиваю. Включить снова можно в «какой ты».', eveToggleOn: 'Вечерний вопрос: включён', eveToggleOff: 'Вечерний вопрос: выключен',
+  memoOk: (f, l) => `В прошлый раз при ${f} на тебе было: ${l} — и было в самый раз.`,
+  memoCold: (f, l) => `В прошлый раз при ${f} в образе «${l}» было холодно. Добавь слой.`,
+  memoWarm: (f, l) => `В прошлый раз при ${f} в образе «${l}» было жарко. Можно полегче.`,
+  thxTitle: 'Спасибо, что вы с нами!', thxText: 'Если мы что-то забыли добавить или у вас есть идея, как сделать приложение лучше, — расскажите. Мы читаем всё.', thxBtn: 'Поделиться идеей',
+  bgLabel: 'Фон', bgNames: { none: 'без фона', snow: 'снег', sun: 'солнце', leaves: 'листва', spring: 'весна', stars: 'звёзды', hearts: 'сердечки', party: 'праздник', feb23: '23 февраля', mar8: '8 марта', may1: '1 мая', salute: 'салют', karavai: 'единство', halloween: 'хэллоуин' },
+  postTitle: 'Открытка недоодетым', makeLook: 'Собрать свой лук для открытки', yourMsg: 'Напиши своё', msgPh: 'Например: «Видела тебя в окно. Где шапка?»', orReady: 'или возьми готовое:',
+  send: 'Отправить открытку', sendNote: 'Отправится картинка с погодой, твоим луком и надписью.',
+  wxLine: (a, b) => `${a} на градуснике,<br>а ощущается как <b style="color:#2e5f94">${b}</b>`,
+  tpl: f => ['Шапку надел?', 'Без шарфа не выпущу', 'Там ' + f + ', я проверила', 'Куртка — не аксессуар', 'Мам, надень рейтузы'],
+  defMsg: 'Мам, надень рейтузы.\nЭто не обсуждается.',
+  tabWeather: 'Погода', tabLook: 'Мой лук', tabPost: 'Открытка',
+  yourCity: 'Твой город', typeCity: 'Начни вводить название', cityPh: 'Например, Казань', useGeo: 'Определить по геолокации', close: 'Закрыть', notFound: 'Ничего не нашли', noSearch: 'Поиск городов сейчас недоступен', noGeo: 'Геолокация недоступна', geoFail: 'Не получилось определить место',
+  wxSample: 'Погода — пример: нет доступа к сети. В Telegram здесь будет прогноз Open-Meteo.', wxSrc: 'Прогноз: Open-Meteo',
+  sounds: (a, b, me) => `${a} звучит бодро, но ${me ? 'для тебя это' : 'на деле это'} ${b}. `,
+  words: f => f > 15 ? 'Шапку <span>снял!</span>' : f > 8 ? 'можно нараспашку' : f > 2 ? 'куртка и шарф' : f > -4 ? 'шапка обязательна' : f > -12 ? 'рейтузы, без вариантов' : f > -22 ? 'одевайся как капуста' : 'лучше остаться дома',
+  hats: (h, n) => `На подиуме ${h} из ${n} в шапках или капюшонах.`,
+  sortCold: 'Сначала — те, кто утеплился, как ты.', sortWarm: 'Сначала — такие же смельчаки, как ты.',
+  wTitle: 'Сначала про тебя', wLead: 'Все чувствуют холод по-разному. Подскажи, какой ты, и мы подстроим «ощущается как» и подиум под тебя.', wGo: 'Показать мой подиум', wNote: 'Это можно поменять в любой момент, кнопка сверху.',
+  kinds: { cold: ['Вечно мёрзну', 'Одеваюсь как капуста, и всё равно холодно'], normal: ['Как все', 'Обычно мне нормально'], warm: ['Морж', 'Шорты в декабре? Легко'] },
+  pill: { cold: 'мерзляк', normal: 'как все', warm: 'морж' },
+  prevTitle: 'Твоя открытка', prevHint: 'Нажми на картинку и подержи, чтобы сохранить её или переслать. Или отправь текстом.', sendText: 'Отправить текстом',
+  shareText: (m, c, a, b) => `${m}\n${c}: ${a}, ощущается как ${b}.`,
+  W: {
+    hat: ['Голова', { none: 'без шапки', beanie: 'шапка', hood: 'капюшон' }],
+    scarf: ['Шея', { none: 'без шарфа', scarf: 'шарф' }],
+    top: ['Верх', { hoodie: 'худи', jacket: 'куртка', coat: 'пальто', puffer: 'пуховик', fur: 'шуба' }],
+    bottom: ['Низ', { jeans: 'джинсы', trousers: 'брюки', skirt: 'юбка' }],
+    tights: ['Тайное', { none: 'ничего', tights: 'рейтузы' }],
+    shoes: ['Обувь', { sneakers: 'кроссовки', boots: 'ботинки', tall: 'сапоги' }]
+  },
+  WMO: { 0: 'ясно', 1: 'почти ясно', 2: 'переменная облачность', 3: 'пасмурно', 45: 'туман', 48: 'изморозь', 51: 'морось', 53: 'морось', 55: 'морось', 61: 'небольшой дождь', 63: 'дождь', 65: 'ливень', 66: 'ледяной дождь', 67: 'ледяной дождь', 71: 'снежок', 73: 'снег', 75: 'снегопад', 77: 'снежная крупа', 80: 'ливень', 81: 'ливень', 82: 'сильный ливень', 85: 'снегопад', 86: 'снегопад', 95: 'гроза', 96: 'гроза с градом', 99: 'гроза с градом' }
+},
+en: {
+  brand: 'Hat on?', changeCity: 'Change city', moscow: 'Moscow', near: 'Near you',
+  forecast: 'forecast', feels: 'feels like', wind: n => 'wind ' + n + ' m/s', meFeel: n => 'for you — ' + n,
+  podium: 'Morning runway', hours: '7–10 am', podNote: 'The runway shows examples for now. Once the server is on, you’ll see real looks from your area.',
+  showLook: 'Show your look', lookTitle: 'What are you wearing today?', saveLook: 'Step onto the runway', photoSoon: 'Soon you’ll just snap a mirror selfie and the drawing will make itself.',
+  onPodium: 'You’re on the runway!', you: 'that’s you', secret: ' (plus thermals, shh)',
+  eveTitle: 'How was it today?', eveText: 'One tap, and tomorrow’s “feels like” will fit you better.',
+  eveOpts: { cold: 'Too cold', ok: 'Just right', warm: 'Too warm' }, eveThanks: 'Got it! I’ll tune tomorrow’s forecast to you.', eveLater: 'Not now', eveOff: 'Don’t ask again', eveOffDone: 'Okay, I won’t ask. You can turn it back on under “about you”.', eveToggleOn: 'Evening question: on', eveToggleOff: 'Evening question: off',
+  memoOk: (f, l) => `Last time at ${f} you wore: ${l}, and it was just right.`,
+  memoCold: (f, l) => `Last time at ${f} in “${l}” you were cold. Add a layer.`,
+  memoWarm: (f, l) => `Last time at ${f} in “${l}” you were too warm. Go lighter.`,
+  thxTitle: 'Thanks for being here!', thxText: 'If we forgot something or you have an idea to make the app better, tell us. We read everything.', thxBtn: 'Share an idea',
+  bgLabel: 'Background', bgNames: { none: 'plain', snow: 'snow', sun: 'sun', leaves: 'leaves', spring: 'spring', stars: 'stars', hearts: 'hearts', party: 'party', feb23: 'Feb 23', mar8: 'March 8', may1: 'May 1', salute: 'fireworks', karavai: 'unity', halloween: 'Halloween' },
+  postTitle: 'A postcard for the underdressed', makeLook: 'Make your look for the postcard', yourMsg: 'Write your own', msgPh: 'Like: “Saw you from the window. Where’s your hat?”', orReady: 'or pick a ready one:',
+  send: 'Send postcard', sendNote: 'A picture goes out with the weather, your look and your message.',
+  wxLine: (a, b) => `${a} on the thermometer,<br>but it feels like <b style="color:#2e5f94">${b}</b>`,
+  tpl: f => ['Hat on?', 'No scarf, no leaving', 'It’s ' + f + ' out, I checked', 'A jacket is not an accessory', 'Mum, wear your thermals'],
+  defMsg: 'Wear your thermals.\nNot up for discussion.',
+  tabWeather: 'Weather', tabLook: 'My look', tabPost: 'Postcard',
+  yourCity: 'Your city', typeCity: 'Start typing a name', cityPh: 'e.g. London', useGeo: 'Use my location', close: 'Close', notFound: 'Nothing found', noSearch: 'City search is unavailable right now', noGeo: 'Location is unavailable', geoFail: 'Couldn’t find where you are',
+  wxSample: 'Sample weather: no network here. In Telegram this shows the Open-Meteo forecast.', wxSrc: 'Forecast: Open-Meteo',
+  sounds: (a, b, me) => `${a} sounds fine, but ${me ? 'for you it’s' : 'it’s really'} ${b}. `,
+  words: f => f > 15 ? 'Hat <span>off!</span>' : f > 8 ? 'jacket open is fine' : f > 2 ? 'jacket and scarf' : f > -4 ? 'a hat is a must' : f > -12 ? 'thermals, no excuses' : f > -22 ? 'layer up like a cabbage' : 'maybe stay home',
+  hats: (h, n) => `On the runway: ${h} of ${n} in hats or hoods.`,
+  sortCold: 'First up: people bundled up like you.', sortWarm: 'First up: brave souls like you.',
+  wTitle: 'First, about you', wLead: 'Everyone feels the cold differently. Tell us which one you are, and we’ll tune “feels like” and the runway to you.', wGo: 'Show my runway', wNote: 'You can change this any time with the button at the top.',
+  kinds: { cold: ['Always cold', 'I dress like a cabbage and still freeze'], normal: ['Average', 'Usually I’m fine'], warm: ['Polar bear', 'Shorts in December? Sure'] },
+  pill: { cold: 'always cold', normal: 'average', warm: 'polar bear' },
+  prevTitle: 'Your postcard', prevHint: 'Press and hold the picture to save or forward it. Or send it as text.', sendText: 'Send as text',
+  shareText: (m, c, a, b) => `${m}\n${c}: ${a}, feels like ${b}.`,
+  W: {
+    hat: ['Head', { none: 'no hat', beanie: 'beanie', hood: 'hood' }],
+    scarf: ['Neck', { none: 'no scarf', scarf: 'scarf' }],
+    top: ['Top', { hoodie: 'hoodie', jacket: 'jacket', coat: 'coat', puffer: 'puffer', fur: 'fur coat' }],
+    bottom: ['Bottom', { jeans: 'jeans', trousers: 'trousers', skirt: 'skirt' }],
+    tights: ['Secret layer', { none: 'nothing', tights: 'thermals' }],
+    shoes: ['Shoes', { sneakers: 'sneakers', boots: 'boots', tall: 'tall boots' }]
+  },
+  WMO: { 0: 'clear', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast', 45: 'fog', 48: 'rime fog', 51: 'drizzle', 53: 'drizzle', 55: 'drizzle', 61: 'light rain', 63: 'rain', 65: 'heavy rain', 66: 'freezing rain', 67: 'freezing rain', 71: 'light snow', 73: 'snow', 75: 'heavy snow', 77: 'snow grains', 80: 'showers', 81: 'showers', 82: 'heavy showers', 85: 'snow showers', 86: 'snow showers', 95: 'thunderstorm', 96: 'storm with hail', 99: 'storm with hail' }
+}};
+const tgLang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
+let lang = store.get('lang', /^(ru|uk|be|kk)/.test(tgLang || navigator.language || '') ? 'ru' : 'en');
+const L = () => T[lang];
+
 /* ---------- faces ---------- */
-function face(m, cold) {
+function face(m, cold, sun) {
   const ctrl = 108 - 22 * m, br = 6 * m, sq = m > 0.75;
   const eyes = sq ? '<path d="M48 70 l7 4 l-7 4 M92 70 l-7 4 l7 4"/>' : '<circle cx="54" cy="74" r="2.4" fill="#3b2a22" stroke="none"/><circle cx="86" cy="74" r="2.4" fill="#3b2a22" stroke="none"/>';
   const hat = cold ? '<g filter="url(#w1)" opacity=".75"><path d="M32 60 Q34 14 70 12 Q106 14 108 60 Z" fill="#c9392b"/><circle cx="70" cy="12" r="11" fill="#c9392b"/></g><g filter="url(#w2)" opacity=".7"><path d="M28 56 Q70 46 112 56 L112 68 Q70 58 28 68 Z" fill="#a52a20"/></g>' : '<g filter="url(#w2)" opacity=".55"><path d="M34 62 Q32 24 70 24 Q108 24 106 62 Q92 40 70 44 Q48 40 34 62 Z" fill="#8a5d40"/></g>';
   const shiv = m > 0.55 ? '<path d="M20 70 l-8 -2 M20 84 l-8 2 M120 70 l8 -2 M120 84 l8 2"/>' : '';
-  return `<g filter="url(#w1)" opacity=".85"><path d="M38 60 Q34 112 70 120 Q106 112 102 60 Q70 50 38 60 Z" fill="${m > 0.5 ? '#e6eef5' : '#f3dccb'}"/></g>${hat}
+  const sunS = sun ? '<g filter="url(#w1)" opacity=".6"><circle cx="112" cy="26" r="16" fill="#f1c34e"/></g>' : '';
+  return `${sunS}<g filter="url(#w1)" opacity=".85"><path d="M38 60 Q34 112 70 120 Q106 112 102 60 Q70 50 38 60 Z" fill="${m > 0.5 ? '#e6eef5' : '#f3dccb'}"/></g>${hat}
   <rect x="42" y="86" width="15" height="10" fill="#c9392b" opacity="${(0.25 + 0.55 * m).toFixed(2)}" filter="url(#w2)"/><rect x="83" y="86" width="15" height="10" fill="#c9392b" opacity="${(0.25 + 0.55 * m).toFixed(2)}" filter="url(#w2)"/>
   <g fill="none" stroke="#3b2a22" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)">
   <path d="M38 64 Q36 108 70 118 M102 64 Q104 108 70 118"/>
@@ -176,17 +329,9 @@ function face(m, cold) {
   <path d="M70 78 L67 91 L73 91"/><path d="M58 101 Q70 ${ctrl} 82 101"/>${shiv}</g>`;
 }
 
-/* ---------- wardrobe ---------- */
-const W = {
-  hat: { label: 'Голова', items: { none: 'без шапки', beanie: 'шапка', hood: 'капюшон' } },
-  scarf: { label: 'Шея', items: { none: 'без шарфа', scarf: 'шарф' } },
-  top: { label: 'Верх', items: { hoodie: 'худи', jacket: 'куртка', coat: 'пальто', puffer: 'пуховик', fur: 'шуба' } },
-  bottom: { label: 'Низ', items: { jeans: 'джинсы', trousers: 'брюки', skirt: 'юбка' } },
-  tights: { label: 'Тайное', items: { none: 'ничего', tights: 'рейтузы' } },
-  shoes: { label: 'Обувь', items: { sneakers: 'кроссовки', boots: 'ботинки', tall: 'сапоги' } }
-};
 /* ---------- wardrobe v2: exaggerated, iconic silhouettes. Coordinate box: x 0..80, y -8..162 ---------- */
-const INK = 'fill="none" stroke="#3b2a22" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)"';
+const ink = (w = 1.3) => `fill="none" stroke="#3b2a22" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#r)"`;
+const INK = ink();
 const wash = (d, c, op = 0.9) => `<g filter="url(#w2)" opacity="${op}"><path d="${d}" fill="${c}"/></g>`;
 const both = (d, c, op) => wash(d, c, op) + `<path d="${d}" ${INK}/>`;
 const mirror = s => `<g transform="translate(80 0) scale(-1 1)">${s}</g>`;
@@ -238,7 +383,7 @@ function figure(o) {
   let s = '';
   // hood behind head (down) for hoodie
   if (o.top === 'hoodie' && o.hat !== 'hood') s += both('M26 44 Q24 32 40 32 Q56 32 54 44 Q40 52 26 44 Z', t.c);
-  if (o.hat === 'hood') s += both('M21 32 Q19 7 40 1 Q61 7 59 32 Q59 45 50 48 L30 48 Q21 45 21 32 Z', t.c, 1) + `<path d="M40 2 Q41.5 7 40 11" ${INK} stroke-width=".9"/>`;
+  if (o.hat === 'hood') s += both('M21 32 Q19 7 40 1 Q61 7 59 32 Q59 45 50 48 L30 48 Q21 45 21 32 Z', t.c, 1) + `<path d="M40 2 Q41.5 7 40 11" ${ink(.9)}/>`;
   // legs
   if (o.bottom === 'skirt') {
     const leg = o.tights === 'tights' ? '#7a3f5c' : '#efcdb6';
@@ -256,91 +401,383 @@ function figure(o) {
   s += both(t.sleeve, t.c, 1) + mirror(both(t.sleeve, t.c, 1));
   s += `<circle cx="${o.top === 'puffer' ? 15 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 94 : 96}" r="3.4" fill="#efcdb6"/>` + mirror(`<circle cx="${o.top === 'puffer' ? 15 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 94 : 96}" r="3.4" fill="#efcdb6"/>`);
   s += both(t.body, t.c, 1);
-  if (t.extra) s += `<path d="${t.extra}" ${INK} stroke-width="1"/>`;
+  if (t.extra) s += `<path d="${t.extra}" ${ink(1)}/>`;
   if (t.buttons) s += t.buttons.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.6" fill="#3b2a22"/>`).join('');
-  if (o.top === 'hoodie' && o.hat !== 'hood') s += `<path d="M37 42 L36 56 M43 42 L44 56" ${INK} stroke-width="1"/><circle cx="36" cy="57" r="1.4" fill="#3b2a22"/><circle cx="44" cy="57" r="1.4" fill="#3b2a22"/>`;
+  if (o.top === 'hoodie' && o.hat !== 'hood') s += `<path d="M37 42 L36 56 M43 42 L44 56" ${ink(1)}/><circle cx="36" cy="57" r="1.4" fill="#3b2a22"/><circle cx="44" cy="57" r="1.4" fill="#3b2a22"/>`;
   if (t.collar) s += both(t.collar, t.collarC || t.c);
   // neck + face
   s += `<path d="M36 34 v6 M44 34 v6" stroke="#efcdb6" stroke-width="4"/>`;
   s += both('M28 24 Q28 37 40 37 Q52 37 52 24 Q52 11 40 11 Q28 11 28 24 Z', '#f3d6c2', 1);
-  s += `<circle cx="35.5" cy="25" r="1.4" fill="#3b2a22"/><circle cx="44.5" cy="25" r="1.4" fill="#3b2a22"/><rect x="30" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><rect x="45" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><path d="M38 31 Q40 32.5 42 31" ${INK} stroke-width="1"/>`;
+  s += `<circle cx="35.5" cy="25" r="1.4" fill="#3b2a22"/><circle cx="44.5" cy="25" r="1.4" fill="#3b2a22"/><rect x="30" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><rect x="45" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><path d="M38 31 Q40 32.5 42 31" ${ink(1)}/>`;
   // scarf over chin
-  if (o.scarf === 'scarf') s += both('M28 34 Q40 42 52 34 L54 42 Q40 51 26 42 Z', '#d08a2c') + both('M44 44 L49 68 L42 68 L39 46 Z', '#d08a2c') + `<path d="M42 68 v3 M44.5 68 v3 M47 68 v3" ${INK} stroke-width=".9"/>`;
+  if (o.scarf === 'scarf') s += both('M28 34 Q40 42 52 34 L54 42 Q40 51 26 42 Z', '#d08a2c') + both('M44 44 L49 68 L42 68 L39 46 Z', '#d08a2c') + `<path d="M42 68 v3 M44.5 68 v3 M47 68 v3" ${ink(.9)}/>`;
   // head wear
   if (o.hat === 'none') s += both('M27 24 Q26 9 40 9 Q54 9 53 24 Q50 15 40 16 Q30 15 27 24 Z', '#5a3a28') + both('M35 6 Q40 -2 45 6 Q40 10 35 6 Z', '#5a3a28');
   if (o.hat === 'beanie') s += both('M27 19 Q28 3 40 3 Q52 3 53 19 Z', '#c9392b') + both('M25 16 Q40 12 55 16 L55 22 Q40 18 25 22 Z', '#a52a20') + both('M35 -1 Q40 -8 45 -1 Q46 4 40 5 Q34 4 35 -1 Z', '#c9392b');
   if (o.hat === 'hood') s += `<path d="M28.5 21 Q40 11 51.5 21 Q40 16.5 28.5 21 Z" fill="#3b2a22" opacity=".28"/>`
     + `<ellipse cx="40" cy="25" rx="13.2" ry="14.6" fill="none" stroke="${t.c}" stroke-width="3.4"/><ellipse cx="40" cy="25" rx="13.2" ry="14.6" fill="none" stroke="#3b2a22" stroke-opacity=".25" stroke-width="3.4" stroke-dasharray="1 2.2"/>`
-    + `<ellipse cx="40" cy="25" rx="11.4" ry="12.8" ${INK} stroke-width="1.1"/><ellipse cx="40" cy="25" rx="15" ry="16.4" ${INK} stroke-width="1.1"/>`
-    + `<path d="M35 39 Q34 46 33 53 M45 39 Q46 46 47 53" ${INK} stroke-width="1"/><rect x="31.6" y="52" width="2.6" height="4" rx="1" fill="#3b2a22"/><rect x="45.8" y="52" width="2.6" height="4" rx="1" fill="#3b2a22"/>`;
+    + `<ellipse cx="40" cy="25" rx="11.4" ry="12.8" ${ink(1.1)}/><ellipse cx="40" cy="25" rx="15" ry="16.4" ${ink(1.1)}/>`
+    + `<path d="M35 39 Q34 46 33 53 M45 39 Q46 46 47 53" ${ink(1)}/><rect x="31.6" y="52" width="2.6" height="4" rx="1" fill="#3b2a22"/><rect x="45.8" y="52" width="2.6" height="4" rx="1" fill="#3b2a22"/>`;
   return s;
 }
 
-const caption = o => [W.top.items[o.top], o.hat !== 'none' ? W.hat.items[o.hat] : '', o.scarf === 'scarf' ? 'шарф' : ''].filter(Boolean).join(' + ');
+
+const WARMTH = { hoodie: 1, jacket: 2, coat: 3, puffer: 4, fur: 5 };
+const warmth = o => WARMTH[o.top] + (o.hat !== 'none' ? 1 : 0) + (o.scarf === 'scarf' ? 1 : 0) + (o.tights === 'tights' ? 1 : 0) + (o.shoes === 'sneakers' ? 0 : 1);
+const caption = o => { const W = L().W; return [W.top[1][o.top], o.hat !== 'none' ? W.hat[1][o.hat] : '', o.scarf === 'scarf' ? W.scarf[1].scarf : ''].filter(Boolean).join(' + '); };
 const SAMPLE = [
   { top: 'puffer', hat: 'beanie', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'boots' },
   { top: 'coat', hat: 'none', scarf: 'scarf', bottom: 'trousers', tights: 'none', shoes: 'sneakers' },
   { top: 'fur', hat: 'beanie', scarf: 'none', bottom: 'skirt', tights: 'tights', shoes: 'tall' },
   { top: 'hoodie', hat: 'hood', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'sneakers' },
-  { top: 'jacket', hat: 'beanie', scarf: 'scarf', bottom: 'trousers', tights: 'tights', shoes: 'boots' }
+  { top: 'jacket', hat: 'beanie', scarf: 'scarf', bottom: 'trousers', tights: 'tights', shoes: 'boots' },
+  { top: 'hoodie', hat: 'none', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'sneakers' }
 ];
 
-/* ---------- weather ---------- */
-const WMO = { 0: 'ясно', 1: 'почти ясно', 2: 'переменная облачность', 3: 'пасмурно', 45: 'туман', 48: 'изморозь', 51: 'морось', 53: 'морось', 55: 'морось', 61: 'небольшой дождь', 63: 'дождь', 65: 'ливень', 66: 'ледяной дождь', 67: 'ледяной дождь', 71: 'снежок', 73: 'снег', 75: 'снегопад', 77: 'снежная крупа', 80: 'ливень', 81: 'ливень', 82: 'сильный ливень', 85: 'снегопад', 86: 'снегопад', 95: 'гроза', 96: 'гроза с градом', 99: 'гроза с градом' };
-let place = store.get('place', { name: 'Москва', lat: 55.7558, lon: 37.6173 });
+/* ---------- state ---------- */
+const OFFSET = { cold: -4, normal: 0, warm: 5 };
+let kind = store.get('kind', null);
+let place = store.get('place', { def: true, lat: 55.7558, lon: 37.6173 });
 let wx = { t: -3, f: -8, wind: 4, code: 71, sample: true };
-function words(f) { if (f > 15) return 'Шапку <span>снял!</span>'; if (f > 8) return 'можно нараспашку'; if (f > 2) return 'куртка и шарф'; if (f > -4) return 'шапка обязательна'; if (f > -12) return 'рейтузы, без вариантов'; if (f > -22) return 'одевайся как капуста'; return 'лучше остаться дома'; }
-function renderWx() {
-  $('cityName').textContent = place.name; $('pCity').textContent = place.name;
-  $('tA').textContent = fmt(wx.t); $('tB').textContent = fmt(wx.f);
-  $('cond').textContent = WMO[wx.code] || ''; $('wind').textContent = 'ветер ' + wx.wind + ' м/с';
-  const mA = Math.min(0.3, Math.max(0, (5 - wx.t) / 40)), mB = Math.max(0, Math.min(1, (wx.t - wx.f) / 7 + (wx.f < -10 ? 0.25 : 0)));
-  $('faceA').innerHTML = face(mA, wx.t < 3); $('faceB').innerHTML = face(mB, wx.f < 3);
-  $('faceP').innerHTML = face(mB, wx.f < 3);
-  const v = words(wx.f), V = v.charAt(0).toUpperCase() + v.slice(1); $('verdict').innerHTML = (wx.f < wx.t - 2 ? fmt(wx.t) + ' звучит бодро, но это ' + fmt(wx.f) + '. ' : '') + V;
-  $('pWx').innerHTML = esc(fmt(wx.t)) + ' на градуснике,<br>а ощущается как <b style="color:#2e5f94">' + esc(fmt(wx.f)) + '</b>';
-  $('wxNote').textContent = wx.sample ? 'Погода — пример: в этом просмотре нет доступа к сети. В Telegram здесь будет прогноз Open-Meteo.' : 'Прогноз: Open-Meteo';
+let mine = store.get('mine', null);
+let draft = mine ? { ...mine } : { top: 'puffer', hat: 'beanie', scarf: 'scarf', bottom: 'jeans', tights: 'none', shoes: 'boots' };
+let msgTouched = store.get('msgTouched', false);
+const cityName = () => place.def ? L().moscow : place.near ? L().near : place.name;
+let learn = store.get('learn', 0), hist = store.get('hist', []);
+const dayKey = d => d.toISOString().slice(0, 10);
+const today = () => dayKey(NOW);
+const myOffset = () => (OFFSET[kind] || 0) + learn;
+const myFeel = () => wx.f + myOffset();
+const moodOf = (t, f) => Math.max(0, Math.min(1, (t - f) / 7 + (f < -10 ? 0.25 : 0)));
+
+/* ---------- render ---------- */
+function applyTexts() {
+  document.documentElement.lang = lang;
+  document.title = L().brand;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = L()[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-tp]').forEach(el => { el.placeholder = L()[el.dataset.tp]; });
+  document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', L()[el.dataset.ta]); });
+  $('langPill').textContent = $('langPill2').textContent = lang === 'ru' ? 'EN' : 'RU';
+  $('langPill').setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
+  $('langPill2').setAttribute('aria-label', $('langPill').getAttribute('aria-label'));
+  if (!msgTouched) $('msg').value = L().defMsg;
 }
+function renderWx() {
+  const pf = myFeel(), me = myOffset() !== 0;
+  $('cityName').textContent = cityName(); $('pCity').textContent = cityName();
+  $('kindPill').textContent = kind ? L().pill[kind] + ' ✎' : '?';
+  $('tA').textContent = fmt(wx.t); $('tB').textContent = fmt(wx.f);
+  $('cond').textContent = L().WMO[wx.code] || ''; $('wind').textContent = L().wind(wx.wind);
+  $('meFeel').textContent = me ? L().meFeel(fmt(pf)) : '';
+  $('faceA').innerHTML = face(Math.min(0.3, Math.max(0, (5 - wx.t) / 40)), wx.t < 3);
+  $('faceB').innerHTML = face(moodOf(wx.t, pf), pf < 3);
+  const w = L().words(pf), W = w.charAt(0).toUpperCase() + w.slice(1);
+  $('verdict').innerHTML = (pf < wx.t - 2 ? L().sounds(fmt(wx.t), fmt(pf), me) : '') + W;
+  $('pWx').innerHTML = L().wxLine(esc(fmt(wx.t)), esc(fmt(wx.f)));
+  $('wxNote').textContent = wx.sample ? L().wxSample : L().wxSrc;
+  renderPost(); renderMemo(); renderEve();
+}
+function renderPodium() {
+  let looks = SAMPLE.slice();
+  if (kind === 'cold') looks.sort((a, b) => warmth(b) - warmth(a));
+  if (kind === 'warm') looks.sort((a, b) => warmth(a) - warmth(b));
+  if (mine) looks = [{ ...mine, me: true }].concat(looks);
+  $('podium').innerHTML = looks.map(o => `<div class="look${o.me ? ' me' : ''}"><svg viewBox="0 -10 80 172" role="img" aria-label="${esc(caption(o))}">${figure(o)}</svg><p>${o.me ? esc(L().you) : esc(caption(o))}</p></div>`).join('');
+  const hats = looks.filter(o => o.hat !== 'none').length;
+  $('podHint').textContent = L().hats(hats, looks.length) + (kind === 'cold' ? ' ' + L().sortCold : kind === 'warm' ? ' ' + L().sortWarm : '');
+}
+function renderBuilder() {
+  const W = L().W;
+  $('builder').innerHTML = Object.entries(W).map(([k, [label, items]]) => `<div class="grp"><b>${esc(label)}</b><div class="opts">${Object.entries(items).map(([v, l]) => `<button class="opt" data-k="${k}" data-v="${v}" aria-pressed="${draft[k] === v}">${esc(l)}</button>`).join('')}</div></div>`).join('');
+  $('myFig').innerHTML = figure(draft);
+  $('myFig').setAttribute('aria-label', caption(draft));
+  $('myCap').textContent = caption(draft) + (draft.tights === 'tights' ? L().secret : '');
+}
+function renderPost() {
+  $('pFig').innerHTML = mine
+    ? `<svg viewBox="0 -10 80 172" role="img" aria-label="${esc(caption(mine))}">${figure(mine)}</svg>`
+    : `<svg viewBox="0 0 140 140" aria-hidden="true">${face(moodOf(wx.t, wx.f), wx.f < 3)}</svg>`;
+  $('pMake').hidden = !!mine;
+  $('pMsg').textContent = $('msg').value || '…';
+  renderBgPicker(); requestAnimationFrame(renderBg);
+  $('chips').innerHTML = L().tpl(fmt(wx.f)).map((t, i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join('');
+}
+function renderAll() { applyTexts(); renderWx(); renderPodium(); renderBuilder(); }
+
+
+/* ---------- postcard backgrounds ---------- */
+/* Backgrounds: base set + season + holiday windows. Holidays switch on a few days before the date. */
+const NOW = (() => { try { const sp = new URLSearchParams(location.search), q = sp.get('date'), h = sp.get('hour'); if (q || h) { const d = q ? new Date(q) : new Date(); if (h) d.setHours(+h); return d; } } catch (e) {} return new Date(); })();
+const md = d => (d.getMonth() + 1) * 100 + d.getDate();
+const HOLIDAYS = [
+  { bg: 'party', from: 1215, to: 1231 }, { bg: 'party', from: 101, to: 110 },
+  { bg: 'hearts', from: 207, to: 214 }, { bg: 'feb23', from: 216, to: 223 }, { bg: 'mar8', from: 301, to: 308 },
+  { bg: 'may1', from: 425, to: 503 }, { bg: 'salute', from: 507, to: 509 }, { bg: 'salute', from: 610, to: 612 }, { bg: 'karavai', from: 1102, to: 1104 }, { bg: 'halloween', from: 1024, to: 1031 }
+];
+const holidayBg = () => { const v = md(NOW); const h = HOLIDAYS.find(h => v >= h.from && v <= h.to); return h ? h.bg : null; };
+const seasonBg = () => { const m = NOW.getMonth(); return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'sun' : m >= 8 && m <= 10 ? 'leaves' : 'snow'; };
+const BGS = (() => { const l = ['none', 'snow', 'sun', 'stars', 'hearts'], s = seasonBg(), h = holidayBg(); if (!l.includes(s)) l.splice(1, 0, s); if (h && !l.includes(h)) l.splice(1, 0, h); return l; })();
+const defaultBg = () => holidayBg() || seasonBg();
+let bg = (() => { const s = store.get('bg2', null); return s && BGS.includes(s.bg) && Date.now() - s.at < 7 * 864e5 ? s.bg : defaultBg(); })();
+const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+const LEAF = ['#d9833a', '#c9392b', '#e3b04f', '#a8552c'];
+const STAR = 'M0 -20 L5.9 -8.1 L19 -6.2 L9.5 3.1 L11.8 16.2 L0 10 L-11.8 16.2 L-9.5 3.1 L-19 -6.2 L-5.9 -8.1 Z';
+const HEART = 'M0 16 C-22 2 -20 -16 -8 -16 C-3 -16 0 -12 0 -9 C0 -12 3 -16 8 -16 C20 -16 22 2 0 16 Z';
+const SOCK = 'M-6 -18 H6 V6 Q6 10 11 12 Q17 14 16 20 Q14 25 4 23 Q-6 21 -6 12 Z';
+const TIE = 'M-4 -20 H4 L6 -15 L3 -12 L8 16 L0 24 L-8 16 L-3 -12 L-6 -15 Z';
+const TULIP = 'M-9 -4 Q-11 -18 -5 -16 L-2 -22 L2 -16 L5 -22 L8 -16 Q12 -18 9 -4 Q8 6 0 6 Q-8 6 -9 -4 Z';
+const CONF = ['#d9534f', '#f1c34e', '#4f9a6b', '#3f72b0', '#e98a96', '#e3a04a'];
+
+const SKIN = ['#f3d6c2', '#c68b5e', '#e8b996', '#8d5a3b', '#f0cfa8', '#a96f47'];
+const CLOTH = ['#c9392b', '#3f72b0', '#4f9a6b', '#e3b04f', '#7a6a8c', '#d9833a'];
+function horovod(cx, cy, s) {
+  const xs = [-65, -39, -13, 13, 39, 65], ys = xs.map(x => -Math.pow(x / 65, 2) * 10);
+  let hands = '', ppl = '';
+  for (let i = 0; i < 6; i++) {
+    const x = xs[i], y = ys[i], sk = SKIN[i], cl = CLOTH[i];
+    if (i < 5) hands += `<path d="M${x + 7} ${y - 33} Q${(x + xs[i + 1]) / 2} ${(y + ys[i + 1]) / 2 - 28} ${xs[i + 1] - 7} ${ys[i + 1] - 33}" stroke="${sk}" stroke-width="3.2" stroke-linecap="round" fill="none"/>`;
+    const hair = [
+      `<circle cx="${x}" cy="${y - 60}" r="4" fill="#3b2a22"/><path d="M${x - 6.5} ${y - 50} Q${x} ${y - 59} ${x + 6.5} ${y - 50} Z" fill="#3b2a22"/>`,
+      `<path d="M${x - 8} ${y - 46} Q${x} ${y - 64} ${x + 8} ${y - 46} L${x + 10} ${y - 40} L${x} ${y - 44} L${x - 10} ${y - 40} Z" fill="#e98a96"/>`,
+      `<path d="M${x - 6.5} ${y - 49} Q${x} ${y - 58} ${x + 6.5} ${y - 49} Z M${x + 5} ${y - 48} Q${x + 9} ${y - 36} ${x + 6} ${y - 28}" fill="#6b4a2f" stroke="#6b4a2f" stroke-width="2.4"/>`,
+      `<g fill="#2b2220">${[[-6, -52], [-2, -56], [3, -56], [7, -52], [-7, -47], [7, -47]].map(([a, b]) => `<circle cx="${x + a}" cy="${y + b}" r="3.2"/>`).join('')}</g>`,
+      `<path d="M${x - 6.5} ${y - 48} Q${x} ${y - 58} ${x + 6.5} ${y - 48} Q${x} ${y - 52} ${x - 6.5} ${y - 48} Z" fill="#a8a29a"/>`,
+      `<path d="M${x - 7} ${y - 49} Q${x} ${y - 61} ${x + 7} ${y - 49} Z" fill="#c9392b"/><path d="M${x - 8} ${y - 49} H${x + 8}" stroke="#a52a20" stroke-width="2"/>`
+    ][i];
+    ppl += `<g><path d="M${x - 2} ${y - 14} L${x - 3} ${y} M${x + 2} ${y - 14} L${x + 3} ${y}" stroke="#3b2a22" stroke-width="2" stroke-linecap="round"/>`
+      + `<path d="M${x - 6} ${y - 42} L${x + 6} ${y - 42} L${x + 10} ${y - 12} L${x - 10} ${y - 12} Z" fill="${cl}" filter="url(#w2)"/>`
+      + `<path d="M${x - 9} ${y - 17} l3 -3 l3 3 l3 -3 l3 3 l3 -3 l3 3" stroke="#fffcf6" stroke-width="1.3" fill="none"/>`
+      + `<circle cx="${x}" cy="${y - 48}" r="6.5" fill="${sk}"/>${hair}</g>`;
+  }
+  const loaf = `<g transform="translate(0 14) scale(.9)"><path d="M-30 8 Q0 20 30 8 L36 18 Q0 32 -36 18 Z" fill="#fffcf6" stroke="#b8402f" stroke-width="1"/><path d="M-30 13 H30" stroke="#c9392b" stroke-width="2" stroke-dasharray="3 3"/><ellipse rx="26" ry="15" fill="#cf9350" filter="url(#w2)"/><path d="M-20 -2 Q-10 -12 0 -2 Q10 -12 20 -2 M-18 7 Q-8 -3 2 7 Q12 -3 20 7" stroke="#9a6430" stroke-width="1.2" fill="none"/><ellipse cy="-9" rx="6" ry="3.5" fill="#fffcf6" stroke="#9a6430" stroke-width=".9"/></g>`;
+  return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${s.toFixed(3)})">${hands}${ppl}${loaf}</g>`;
+}
+function burst(cx, cy, r, cols) {
+  let s = '';
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, c = cols[i % cols.length], r1 = r * 0.28, r2 = r * (0.8 + (i % 3) * 0.1);
+    s += `<path d="M${(cx + Math.cos(a) * r1).toFixed(1)} ${(cy + Math.sin(a) * r1).toFixed(1)} L${(cx + Math.cos(a) * r2).toFixed(1)} ${(cy + Math.sin(a) * r2).toFixed(1)}" stroke="${c}" stroke-width="${(r / 34).toFixed(1)}" stroke-linecap="round"/><circle cx="${(cx + Math.cos(a) * (r2 + r * 0.1)).toFixed(1)}" cy="${(cy + Math.sin(a) * (r2 + r * 0.1)).toFixed(1)}" r="${(r / 26).toFixed(1)}" fill="${c}"/>`; }
+  return `<g filter="url(#w1)" opacity=".3"><circle cx="${cx}" cy="${cy}" r="${r * 0.9}" fill="${cols[0]}"/></g><g filter="url(#r)" opacity=".9">${s}</g>`;
+}
+function sparkler(x, y, s, rot) {
+  const rays = [...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2, l = (i % 2 ? 0.5 : 1) * 26; return `M${(Math.cos(a) * 6).toFixed(1)} ${(Math.sin(a) * 6).toFixed(1)} L${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l).toFixed(1)}`; }).join(' ');
+  return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})"><path d="M0 0 L0 90" stroke="#7a6a5e" stroke-width="2.4" stroke-linecap="round"/><circle r="16" fill="#f6d36a" opacity=".45" filter="url(#w2)"/><path d="${rays}" stroke="#e3a04a" stroke-width="1.8" stroke-linecap="round" fill="none" filter="url(#r)"/><circle r="4" fill="#fff4c2"/></g>`;
+}
+function motif(kind, x, y, s, r, R) {
+  const g = (inner) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)}) scale(${(s / 40).toFixed(3)})">${inner}</g>`;
+  if (kind === 'snow') return g(`<circle r="13" fill="#cfdbe6" opacity=".45" filter="url(#w2)"/><path d="M0 -18 V18 M-15.6 -9 L15.6 9 M-15.6 9 L15.6 -9 M0 -12 l-4 -5 M0 -12 l4 -5 M0 12 l-4 5 M0 12 l4 5" fill="none" stroke="#7d93ad" stroke-width="2.2" stroke-linecap="round" filter="url(#r)"/>`);
+  if (kind === 'leaves') return g(`<path d="M0 -22 Q16 -6 0 22 Q-16 -6 0 -22 Z" fill="${LEAF[Math.floor(R() * LEAF.length)]}" opacity=".8" filter="url(#w2)"/><path d="M0 -18 V26 M0 -4 l-6 -6 M0 6 l6 -6" fill="none" stroke="#7a4a2a" stroke-width="1.5" stroke-linecap="round" filter="url(#r)"/>`);
+  if (kind === 'spring') {
+    if (R() < 0.3) return g(`<path d="M0 -16 Q10 -4 0 16 Q-10 -4 0 -16 Z" fill="#9cbf8a" opacity=".85" filter="url(#w2)"/><path d="M0 -12 V18" stroke="#5f7d4f" stroke-width="1.4" fill="none"/>`);
+    const pc = R() < 0.5 ? '#f2b8c6' : '#f6d0d8';
+    return g([0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-10" rx="7" ry="10" transform="rotate(${a})" fill="${pc}" opacity=".9"/>`).join('').replace(/^/, '<g filter="url(#w2)">') + '</g><circle r="4.5" fill="#f1c34e"/>');
+  }
+  if (kind === 'stars') return R() < 0.35
+    ? g(`<path d="M0 -12 V12 M-12 0 H12" stroke="#e3a04a" stroke-width="2.4" stroke-linecap="round" fill="none" filter="url(#r)"/>`)
+    : g(`<path d="${STAR}" fill="${R() < 0.5 ? '#f1c34e' : '#e9b949'}" opacity=".9" filter="url(#w2)"/><path d="${STAR}" fill="none" stroke="#a8772a" stroke-width="1.3" stroke-linejoin="round" filter="url(#r)"/>`);
+  if (kind === 'hearts') { const hc = ['#d9534f', '#e98a96', '#c9392b'][Math.floor(R() * 3)]; return g(`<path d="${HEART}" fill="${hc}" opacity=".85" filter="url(#w2)"/><path d="${HEART}" fill="none" stroke="#8a2a22" stroke-width="1.2" opacity=".6" filter="url(#r)"/>`); }
+  if (kind === 'party') { const cc = CONF[Math.floor(R() * CONF.length)]; return R() < 0.5 ? g(`<rect x="-5" y="-9" width="10" height="18" rx="2" fill="${cc}" opacity=".9" filter="url(#w2)"/>`) : R() < 0.5 ? g(`<circle r="6" fill="${cc}" opacity=".9" filter="url(#w2)"/>`) : g(`<path d="M-10 -6 Q-3 6 4 -6 Q10 -14 14 -4" fill="none" stroke="${cc}" stroke-width="3.5" stroke-linecap="round" filter="url(#r)"/>`); }
+  if (kind === 'feb23') return R() < 0.5
+    ? g(`<g filter="url(#w2)" opacity=".9"><path d="${SOCK}" fill="${R() < 0.5 ? '#2f4f7f' : '#8a96a8'}"/></g><path d="M-6 -12 H6 M-6 -4 H6" stroke="#c9392b" stroke-width="3"/><path d="${SOCK}" fill="none" stroke="#2b2a33" stroke-width="1.2" filter="url(#r)"/>`)
+    : g(`<g filter="url(#w2)" opacity=".9"><path d="${TIE}" fill="${R() < 0.5 ? '#c9392b' : '#2f4f7f'}"/></g><path d="M-5 0 L5 -6 M-6 10 L6 4" stroke="#fffcf6" stroke-width="2" opacity=".7"/><path d="${TIE}" fill="none" stroke="#2b2a33" stroke-width="1.2" filter="url(#r)"/>`);
+  if (kind === 'mar8') return R() < 0.5
+    ? g(`<path d="M0 22 Q-2 6 -8 -6 M-2 8 Q6 0 10 -8 M-4 -2 Q-12 -10 -14 -16" stroke="#6f8f4f" stroke-width="1.6" fill="none"/><g filter="url(#w2)">${[[-8,-8],[-12,-14],[-4,-12],[10,-10],[6,-4],[-14,-6],[2,-16]].map(([a,b]) => `<circle cx="${a}" cy="${b}" r="${4 + (a & 1)}" fill="#f2c94c"/>`).join('')}</g>`)
+    : g(`<path d="M0 6 V28 M0 18 Q-10 12 -12 2" stroke="#6f8f4f" stroke-width="2" fill="none"/><path d="${TULIP}" fill="${R() < 0.5 ? '#e46a7a' : '#f2a0b0'}" opacity=".9" filter="url(#w2)"/><path d="${TULIP}" fill="none" stroke="#8a2a3a" stroke-width="1.1" opacity=".6" filter="url(#r)"/>`);
+  if (kind === 'may1') { const bc = CONF[Math.floor(R() * CONF.length)]; return g(`<path d="M0 14 Q-6 24 2 32 Q8 40 0 48" stroke="#7a6a5e" stroke-width="1.2" fill="none"/><ellipse rx="11" ry="14" fill="${bc}" opacity=".85" filter="url(#w2)"/><path d="M-2 14 L2 14 L0 11 Z" fill="${bc}"/><ellipse cx="-4" cy="-6" rx="2.5" ry="4" fill="#fff" opacity=".5"/>`); }
+  if (kind === 'halloween') return R() < 0.75
+    ? g(`<g filter="url(#w2)" opacity=".92"><ellipse cx="-7" rx="9" ry="12" fill="#e07b2a"/><ellipse cx="7" rx="9" ry="12" fill="#e07b2a"/><ellipse rx="8" ry="13" fill="#ec8a35"/></g><path d="M0 -12 Q2 -18 6 -20" stroke="#5f7d4f" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M0 -12 V12 M-8 -10 Q-12 0 -8 10 M8 -10 Q12 0 8 10" stroke="#a8552c" stroke-width="1" fill="none" opacity=".7" filter="url(#r)"/>`)
+    : g(`<path d="M-16 0 Q-10 -8 -4 -2 Q0 -8 4 -2 Q10 -8 16 0 Q10 -2 6 4 Q0 0 -6 4 Q-10 -2 -16 0 Z" fill="#3b2a33" opacity=".75"/>`);
+  if (kind === 'karavai') return R() < 2
+    ? g(`<path d="M0 26 Q1 4 0 -22" stroke="#b8893a" stroke-width="1.6" fill="none"/><g filter="url(#w2)">${[-16, -9, -2, 5].map(yy => `<ellipse cx="-4" cy="${yy}" rx="3.2" ry="5.5" transform="rotate(-25 -4 ${yy})" fill="#e3b04f"/><ellipse cx="4" cy="${yy + 3}" rx="3.2" ry="5.5" transform="rotate(25 4 ${yy + 3})" fill="#e3b04f"/>`).join('')}<ellipse cx="0" cy="-22" rx="2.8" ry="5" fill="#e3b04f"/></g>`)
+    : g(`<ellipse rx="22" ry="14" fill="#cf9350" opacity=".9" filter="url(#w2)"/><path d="M-16 -2 Q-8 -10 0 -2 Q8 -10 16 -2 M-14 6 Q-6 -2 2 6 Q10 -2 16 6" stroke="#9a6430" stroke-width="1.4" fill="none" filter="url(#r)"/><ellipse cy="-8" rx="5" ry="3" fill="#fffcf6" stroke="#9a6430" stroke-width="1"/>`);
+  if (kind === 'salute') return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${burst(0, 0, s * 0.55, [CONF[Math.floor(R() * 4)], '#f1c34e', '#d9534f'])}</g>`;
+  if (kind === 'sun') return R() < 0.5
+    ? g(`<circle r="9" fill="#f1c34e" opacity=".75" filter="url(#w2)"/>`)
+    : g(`<path d="M0 -14 V-6 M0 6 V14 M-14 0 H-6 M6 0 H14" stroke="#e3a04a" stroke-width="2.4" stroke-linecap="round" fill="none" filter="url(#r)"/>`);
+  return '';
+}
+function bgInner(kind, W, H, av, opts) {
+  opts = opts || {};
+  av = av || [0.40, 0.16, 0.965, 0.86];
+  const inAv = (x, y, pad = 0) => x > W * (av[0] - pad) && x < W * (av[2] + pad) && y > H * (av[1] - pad) && y < H * (av[3] + pad);
+  if (kind === 'none') return '';
+  const R = rng(kind.length * 977 + 13), k = W / 940, out = [];
+  if (kind === 'sun') out.push(`<g filter="url(#w1)" opacity=".8"><circle cx="${W * 0.9}" cy="${H * 0.95}" r="${130 * k}" fill="#f6d36a"/></g><g stroke="#e3a04a" stroke-width="${4 * k}" stroke-linecap="round" filter="url(#r)">${[...Array(10)].map((_, i) => { const a = Math.PI * (1.02 + i / 9 * 0.46), cx = W * 0.9, cy = H * 0.95; return `<path d="M${cx + Math.cos(a) * 160 * k} ${cy + Math.sin(a) * 160 * k} L${cx + Math.cos(a) * 205 * k} ${cy + Math.sin(a) * 205 * k}"/>`; }).join('')}</g>`);
+  if (kind === 'karavai' && opts.card) { const big = opts.msgBottom < H * 0.7; out.push(horovod(W * (big ? 0.68 : 0.74), H * (big ? 0.88 : 0.93), (big ? 2.5 : 2.0) * k)); }
+  if (kind === 'salute') [[0.03, 0.3, 150, ['#d9534f', '#f1c34e', '#3f72b0']], [0.5, 0.0, 110, ['#4f9a6b', '#f1c34e', '#e98a96']], [0.95, 0.97, 160, ['#3f72b0', '#f1c34e', '#d9534f']], [0.06, 0.97, 120, ['#e98a96', '#f1c34e', '#4f9a6b']]]
+    .forEach(([bx, by, br, bc]) => { if (!inAv(W * bx, H * by, 0.06)) out.push(burst(W * bx, H * by, br * k, bc)); });
+  if (kind === 'party') {
+    [[0.03, 0.26, 140, ['#4f9a6b', '#e98a96', '#f1c34e']], [0.5, 0.0, 95, ['#d9534f', '#f1c34e', '#3f72b0']], [0.95, 0.97, 150, ['#3f72b0', '#f1c34e', '#d9534f']]]
+      .forEach(([bx, by, br, bc]) => { if (!inAv(W * bx, H * by, 0.06)) out.push(burst(W * bx, H * by, br * k, bc)); });
+    out.push(sparkler(W * 0.06, H * 0.9, 1.3 * k, 28));
+  }
+  const want = { snow: 34, leaves: 26, spring: 28, sun: 18, stars: 30, hearts: 26, party: 40, feb23: 26, mar8: 26, may1: 20, halloween: 22, salute: 6, karavai: 22 }[kind];
+  for (let i = 0; i < 400 && out.length < want; i++) {
+    const x = R() * W, y = R() * H, d = Math.min(x, y, W - x, H - y) / W;
+    const head = y < H * 0.14 && (x < W * 0.38 || x > W * 0.58), foot = false, brandZ = y < H * 0.15 && x > W * 0.55, sunZone = (kind === 'sun' && x > W * 0.7 && y > H * 0.8) || (kind === 'karavai' && opts.card && x > W * 0.4 && y > H * 0.7);
+    if (head || foot || brandZ || sunZone || inAv(x, y, 0.05)) continue;
+    if (d < 0.09) out.push(motif(kind, x, y, 62 * k * (0.6 + R() * 0.7), R() * 360, R));
+  }
+  return out.join('');
+}
+function renderBgPicker() {
+  $('bgs').innerHTML = BGS.map(b => `<button class="bgb" data-bg="${b}" aria-pressed="${bg === b}"><svg viewBox="0 0 60 60" aria-hidden="true">${b === 'none' ? '' : b === 'sun' ? '<g filter="url(#w1)"><circle cx="30" cy="30" r="14" fill="#f6d36a"/></g>' : b === 'karavai' ? horovod(30, 44, 0.34) : b === 'party' || b === 'salute' ? burst(30, 30, 24, b === 'party' ? ['#d9534f', '#f1c34e', '#3f72b0'] : ['#3f72b0', '#f1c34e', '#d9534f']) : motif(b, 30, 30, 44, b === 'leaves' ? 25 : 0, () => 0.6)}</svg>${esc(L().bgNames[b])}</button>`).join('');
+}
+function renderBg() {
+  $('pExtra').innerHTML = bg === 'karavai' ? `<svg viewBox="-82 -70 164 104" style="width:62%;height:auto;display:block;margin:4px 0 0 auto" aria-hidden="true">${horovod(0, 0, 1)}</svg>` : '';
+  const el = $('post'), W = el.offsetWidth, H = el.offsetHeight; if (!W) return;
+  $('pBg').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const pr = el.getBoundingClientRect(), tr = $('pMsg').parentElement.getBoundingClientRect(), xr = $('pExtra').getBoundingClientRect();
+  const bottom = Math.max(tr.bottom, xr.height ? xr.bottom : 0);
+  const av = [(tr.left - pr.left) / pr.width - 0.03, (tr.top - pr.top) / pr.height - 0.04, 1.02, (bottom - pr.top) / pr.height + 0.03];
+  $('pBg').innerHTML = bgInner(bg, W * 3, H * 3, av).replace(/^/, `<g transform="scale(${(1 / 3).toFixed(4)})">`) + '</g>';
+}
+$('bgs').addEventListener('click', e => { const b = e.target.closest('.bgb'); if (!b) return; bg = b.dataset.bg; store.set('bg2', { bg, at: Date.now() }); renderBgPicker(); renderBg(); });
+
+/* ---------- weather ---------- */
 async function loadWx() {
   try {
     const u = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,apparent_temperature,wind_speed_10m,weather_code&wind_speed_unit=ms&timezone=auto`;
-    const r = await fetch(u); if (!r.ok) throw 0; const j = await r.json(), c = j.current;
+    const r = await fetch(u); if (!r.ok) throw 0; const c = (await r.json()).current;
     wx = { t: Math.round(c.temperature_2m), f: Math.round(c.apparent_temperature), wind: Math.round(c.wind_speed_10m), code: c.weather_code, sample: false };
   } catch (e) { wx.sample = true; }
   renderWx();
 }
 
-/* ---------- podium ---------- */
-let mine = store.get('mine', null);
-let draft = mine ? { ...mine } : { top: 'puffer', hat: 'beanie', scarf: 'scarf', bottom: 'jeans', tights: 'none', shoes: 'boots' };
-function renderPodium() {
-  const looks = (mine ? [{ ...mine, me: true }] : []).concat(SAMPLE);
-  $('podium').innerHTML = looks.map(o => `<div class="look${o.me ? ' me' : ''}"><svg viewBox="0 -10 80 172" role="img" aria-label="${esc(caption(o))}">${figure(o)}</svg><p>${o.me ? 'это ты' : esc(caption(o))}</p></div>`).join('');
-  const hats = looks.filter(o => o.hat !== 'none').length;
-  $('podHint').textContent = `На подиуме ${hats} из ${looks.length} в шапках или капюшонах.`;
+
+/* ---------- evening check-in + wardrobe history ---------- */
+function saveDay(patch) {
+  let e = hist.find(h => h.d === today());
+  if (!e) { e = { d: today() }; hist.push(e); }
+  Object.assign(e, patch); hist = hist.slice(-120); store.set('hist', hist);
 }
+function renderEve() {
+  const e = hist.find(h => h.d === today());
+  const answered = hist.filter(h => h.fb).length;
+  const familiar = hist.some(h => h.fb && h.d !== today() && typeof h.f === 'number' && Math.abs(h.f - wx.f) <= 4);
+  const needed = answered < 14 || !familiar;
+  const show = NOW.getHours() >= 16 && !(e && e.fb) && !store.get('eveOff', false) && store.get('eveSkip', '') !== today() && needed;
+  $('eve').hidden = !show; if (!show) return;
+  const faces = { cold: face(1, true), ok: face(0.15, true), warm: face(0, false, true) };
+  $('eveBtns').innerHTML = ['cold', 'ok', 'warm'].map(k => `<button data-fb="${k}"><svg viewBox="0 0 140 140" aria-hidden="true">${faces[k]}</svg>${esc(L().eveOpts[k])}</button>`).join('');
+}
+$('eveBtns').addEventListener('click', e => {
+  const b = e.target.closest('[data-fb]'); if (!b) return; const fb = b.dataset.fb;
+  learn = Math.max(-8, Math.min(8, learn + (fb === 'cold' ? -1 : fb === 'warm' ? 1 : 0))); store.set('learn', learn);
+  saveDay({ fb, t: wx.t, f: wx.f, look: mine ? { ...mine } : null });
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+  toast(L().eveThanks); renderWx(); renderEve();
+});
+$('eveX').addEventListener('click', () => { store.set('eveSkip', today()); renderEve(); });
+$('eveOff').addEventListener('click', () => { store.set('eveOff', true); renderEve(); toast(L().eveOffDone); });
+function renderMemo() {
+  const pf = myFeel();
+  const past = hist.filter(h => h.d !== today() && h.fb && h.look && typeof h.f === 'number' && Math.abs((h.f + myOffset()) - pf) <= 3).sort((a, b) => a.d < b.d ? 1 : -1);
+  const best = past.find(h => h.fb === 'ok') || past[0];
+  if (!best) { $('memo').hidden = true; return; }
+  const f = fmt(best.f + myOffset()), l = caption(best.look) + (best.look.tights === 'tights' ? ' + ' + L().W.tights[1].tights : '');
+  $('memo').textContent = best.fb === 'ok' ? L().memoOk(f, l) : best.fb === 'cold' ? L().memoCold(f, l) : L().memoWarm(f, l);
+  $('memo').hidden = false;
+}
+
+/* ---------- welcome: cold / normal / walrus ---------- */
+function renderKinds() {
+  const faces = { cold: face(1, true), normal: face(0.25, true), warm: face(0, false, true) };
+  $('kinds').innerHTML = ['cold', 'normal', 'warm'].map(k => `<button class="kind" data-kind="${k}" aria-pressed="${kind === k}"><svg viewBox="0 0 140 140" aria-hidden="true">${faces[k]}</svg><div><b>${esc(L().kinds[k][0])}</b><span>${esc(L().kinds[k][1])}</span></div></button>`).join('');
+  $('eveToggle').textContent = store.get('eveOff', false) ? L().eveToggleOff : L().eveToggleOn;
+  $('eveToggle').hidden = !store.get('kind', null);
+  $('wGo').disabled = !kind; $('wGo').style.opacity = kind ? 1 : .45;
+}
+const openWelcome = () => { renderKinds(); $('welcome').classList.add('on'); };
+$('kinds').addEventListener('click', e => { const b = e.target.closest('.kind'); if (!b) return; kind = b.dataset.kind; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderKinds(); });
+$('wGo').addEventListener('click', () => { if (!kind) return; store.set('kind', kind); $('welcome').classList.remove('on'); renderWx(); renderPodium(); });
+$('kindPill').addEventListener('click', openWelcome);
+$('eveToggle').addEventListener('click', () => { store.set('eveOff', !store.get('eveOff', false)); renderKinds(); renderEve(); });
+
+/* ---------- language ---------- */
+function toggleLang() { lang = lang === 'ru' ? 'en' : 'ru'; store.set('lang', lang); renderAll(); renderKinds(); }
+$('langPill').addEventListener('click', toggleLang); $('langPill2').addEventListener('click', toggleLang);
 
 /* ---------- builder ---------- */
-function renderBuilder() {
-  $('builder').innerHTML = Object.entries(W).map(([k, g]) => `<div class="grp"><b>${g.label}</b><div class="opts">${Object.entries(g.items).map(([v, l]) => `<button class="opt" data-k="${k}" data-v="${v}" aria-pressed="${draft[k] === v}">${l}</button>`).join('')}</div></div>`).join('');
-  $('myFig').innerHTML = figure(draft);
-  $('myCap').textContent = caption(draft) + (draft.tights === 'tights' ? ' (и рейтузы, тсс)' : '');
-}
 $('builder').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; draft[b.dataset.k] = b.dataset.v; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderBuilder(); });
-$('saveLook').addEventListener('click', () => { mine = { ...draft }; store.set('mine', mine); renderPodium(); go('weather'); toast('Ты на подиуме!'); });
+$('saveLook').addEventListener('click', () => { mine = { ...draft }; store.set('mine', mine); saveDay({ look: { ...mine }, t: wx.t, f: wx.f }); renderPodium(); renderPost(); go('weather'); toast(L().onPodium); });
 
 /* ---------- postcard ---------- */
-const TPL = ['Шапку надел?', 'Без шарфа не выпущу', 'Там ' + '−8, я проверила', 'Куртка — не аксессуар'];
-$('chips').innerHTML = TPL.map((t, i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join('');
-$('chips').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; $('msg').value = +b.dataset.i === 2 ? 'Там ' + fmt(wx.f) + ', я проверила' : TPL[+b.dataset.i]; showMsg(); });
-const showMsg = () => { $('pMsg').textContent = $('msg').value || '…'; };
-$('msg').addEventListener('input', showMsg);
-$('send').addEventListener('click', () => {
-  const text = `${$('msg').value}\n${place.name}: ${fmt(wx.t)}, ощущается как ${fmt(wx.f)}.`;
-  const url = 'https://t.me/shapku_nadel_bot';
-  const share = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
-  if (tg && tg.openTelegramLink) tg.openTelegramLink(share); else toast('В Telegram откроется выбор, кому отправить');
+$('chips').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; $('msg').value = L().tpl(fmt(wx.f))[+b.dataset.i]; msgTouched = true; store.set('msgTouched', true); $('pMsg').textContent = $('msg').value; });
+$('msg').addEventListener('input', () => { msgTouched = true; store.set('msgTouched', true); $('pMsg').textContent = $('msg').value || '…'; });
+
+const svgImg = (inner, vb, w, h) => new Promise((res, rej) => {
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}"><defs>${$('fx').innerHTML}</defs>${inner}</svg>`;
+  const img = new Image(); img.onload = () => res(img); img.onerror = rej;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
 });
+function wrap(ctx, text, maxW) {
+  const out = [];
+  for (const para of text.split('\n')) {
+    let line = '';
+    for (const word of para.split(/\s+/)) {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width > maxW && line) { out.push(line); line = word; } else line = test;
+    }
+    out.push(line);
+  }
+  return out;
+}
+async function makeCard() {
+  try { await Promise.all([document.fonts.load("italic 600 60px Cormorant"), document.fonts.load("400 30px 'Golos Text'"), document.fonts.load("600 30px 'Golos Text'")]); } catch (e) {}
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = '#efe7da'; x.fillRect(0, 0, W, H);
+  x.save(); x.translate(W / 2, H / 2); x.rotate(-1.2 * Math.PI / 180);
+  x.shadowColor = 'rgba(59,42,34,.18)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
+  x.fillStyle = '#fffcf6'; x.fillRect(-470, -590, 940, 1180); x.shadowColor = 'transparent';
+  const msg = ($('msg').value || '').trim() || L().defMsg, cw = 500;
+  let size = 78, lines;
+  do { x.font = `italic 600 ${size}px Cormorant, serif`; lines = wrap(x, msg, cw); size -= 4; } while (lines.length * size * 1.12 > 640 && size > 40);
+  const lh = (size + 4) * 1.1, msgBottom = 420 + lh * lines.length + 20;
+  if (bg !== 'none') { try { const bi = await svgImg(bgInner(bg, 940, 1180, [0.40, 0.16, 0.965, Math.max(0.5, msgBottom / 1180)], { card: true, msgBottom }), '0 0 940 1180', 940, 1180); x.drawImage(bi, -470, -590, 940, 1180); } catch (e) {} }
+  x.save(); x.translate(0, -590); x.rotate(3 * Math.PI / 180); x.fillStyle = 'rgba(240,200,110,.6)'; x.fillRect(-90, -24, 180, 48); x.restore();
+  x.translate(-470, -590);
+  const sans = (w, s) => `${w} ${s}px 'Golos Text', system-ui, sans-serif`;
+  x.fillStyle = '#6f6156'; x.font = sans(400, 32); x.textBaseline = 'alphabetic';
+  x.fillText(cityName(), 60, 90);
+  x.font = sans(400, 26); x.fillText(NOW.toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long' }), 60, 130);
+  x.textAlign = 'right'; x.fillStyle = '#c9392b'; x.font = "italic 600 40px Cormorant, serif"; x.fillText(L().brand, 880, 96); x.textAlign = 'left';
+  if (mine) { const im = await svgImg(figure(mine), '0 -10 80 172', 320, 688); x.drawImage(im, 10, 400, 360, 774); }
+  else { const im = await svgImg(face(moodOf(wx.t, wx.f), wx.f < 3), '0 0 140 140', 320, 320); x.drawImage(im, 40, 760, 320, 320); }
+  const cx = 390;
+  x.fillStyle = '#3b2a22'; x.font = sans(400, 36);
+  const l1 = lang === 'ru' ? `${fmt(wx.t)} на градуснике,` : `${fmt(wx.t)} on the thermometer,`;
+  const l2a = lang === 'ru' ? 'а ощущается как ' : 'but feels like ';
+  x.fillText(l1, cx, 260); x.fillText(l2a, cx, 310);
+  const w2 = x.measureText(l2a).width; x.font = sans(600, 36); x.fillStyle = '#2e5f94'; x.fillText(fmt(wx.f), cx + w2, 310);
+  x.font = `italic 600 ${size + 4}px Cormorant, serif`; x.fillStyle = '#3b2a22';
+  lines.forEach((ln, i) => x.fillText(ln, cx, 420 + lh * (i + 1)));
+  x.fillStyle = '#6f6156'; x.font = sans(400, 24); x.textAlign = 'right'; x.fillText('t.me/shapku_nadel_bot', 880, 134); x.textAlign = 'left';
+  x.restore();
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+const shareText = () => L().shareText(($('msg').value || L().defMsg).trim(), cityName(), fmt(wx.t), fmt(wx.f));
+let prevUrl;
+$('send').addEventListener('click', async () => {
+  const btn = $('send'); btn.disabled = true;
+  try {
+    const blob = await makeCard();
+    const file = new File([blob], 'shapku-postcard.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: 't.me/shapku_nadel_bot' }); btn.disabled = false; return; } catch (e) { if (e && e.name === 'AbortError') { btn.disabled = false; return; } }
+    }
+    if (prevUrl) URL.revokeObjectURL(prevUrl);
+    prevUrl = URL.createObjectURL(blob); $('prevImg').src = prevUrl; $('prevImg').alt = L().prevTitle;
+    $('prevSheet').classList.add('on');
+  } catch (e) { sendAsText(); }
+  btn.disabled = false;
+});
+function sendAsText() {
+  const share = `https://t.me/share/url?url=${encodeURIComponent('https://t.me/shapku_nadel_bot')}&text=${encodeURIComponent(shareText())}`;
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(share); else window.open(share, '_blank');
+}
+$('sendText').addEventListener('click', sendAsText);
+$('closePrev').addEventListener('click', () => $('prevSheet').classList.remove('on'));
 
 /* ---------- city ---------- */
 const sheet = $('sheet');
@@ -351,16 +788,16 @@ $('q').addEventListener('input', () => {
   clearTimeout(qh); const q = $('q').value.trim(); if (q.length < 2) { $('res').innerHTML = ''; return; }
   qh = setTimeout(async () => {
     try {
-      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=ru`);
+      const r = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=${lang}`);
       const j = await r.json();
-      $('res').innerHTML = (j.results || []).map((c, i) => `<button data-i="${i}">${esc(c.name)} <small>${esc([c.admin1, c.country].filter(Boolean).join(', '))}</small></button>`).join('') || '<p class="note">Ничего не нашли</p>';
+      $('res').innerHTML = (j.results || []).map((c, i) => `<button data-i="${i}">${esc(c.name)} <small>${esc([c.admin1, c.country].filter(Boolean).join(', '))}</small></button>`).join('') || `<p class="note">${esc(L().notFound)}</p>`;
       $('res').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = j.results[+b.dataset.i]; setPlace({ name: c.name, lat: c.latitude, lon: c.longitude }); };
-    } catch (e) { $('res').innerHTML = '<p class="note">Поиск городов недоступен в этом просмотре</p>'; }
+    } catch (e) { $('res').innerHTML = `<p class="note">${esc(L().noSearch)}</p>`; }
   }, 300);
 });
 $('geo').addEventListener('click', () => {
-  if (!navigator.geolocation) { toast('Геолокация недоступна'); return; }
-  navigator.geolocation.getCurrentPosition(p => setPlace({ name: 'Рядом с тобой', lat: p.coords.latitude, lon: p.coords.longitude }), () => toast('Не получилось определить место'));
+  if (!navigator.geolocation) { toast(L().noGeo); return; }
+  navigator.geolocation.getCurrentPosition(p => setPlace({ near: true, lat: p.coords.latitude, lon: p.coords.longitude }), () => toast(L().geoFail));
 });
 function setPlace(p) { place = p; store.set('place', p); sheet.classList.remove('on'); $('q').value = ''; $('res').innerHTML = ''; loadWx(); }
 
@@ -369,11 +806,13 @@ function go(name) {
   document.querySelectorAll('.scr').forEach(s => s.classList.toggle('on', s.id === 's-' + name));
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.go === name));
   window.scrollTo(0, 0);
+  if (name === 'post') requestAnimationFrame(renderBg);
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
-$('date').textContent = new Date().toLocaleDateString('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
-renderWx(); renderPodium(); renderBuilder(); showMsg(); loadWx();
+renderAll(); loadWx();
+if (FEEDBACK_URL) { $('ideaBtn').href = FEEDBACK_URL; $('ideaBtn').addEventListener('click', e => { if (tg && tg.openLink) { e.preventDefault(); tg.openLink(FEEDBACK_URL); } }); } else $('ideaBtn').hidden = true;
+if (!kind) openWelcome();
 }
 </script>
 </body>
