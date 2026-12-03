@@ -191,6 +191,7 @@ textarea.t{resize:none;line-height:1.4}
 <p class="lead" data-t="wLead"></p>
 <div id="kinds"></div>
 <button class="pill" id="eveToggle" style="margin:4px 0 0"></button>
+<div id="mornBox" hidden style="margin-top:10px"><button class="pill" id="mornToggle"></button><p class="note" style="text-align:left;margin-top:6px" data-t="morningNote"></p></div>
 <button class="btn" id="wGo" data-t="wGo"></button>
 <p class="note" data-t="wNote"></p>
 </div></div>
@@ -216,6 +217,10 @@ textarea.t{resize:none;line-height:1.4}
 <script>
 {
 // Link to the feedback form (Yandex Forms). Paste the form address between the quotes.
+// Address of the server function (Yandex Cloud). Empty = the app works on its own, without the shared runway.
+const API_URL = 'https://functions.yandexcloud.net/d4evbni1ig7m3u8hqjnl';
+// Turn on when the server can write to Telegram (morning reminders).
+const MORNING_READY = false;
 const FEEDBACK_URL = 'https://forms.yandex.ru/u/6b111b2728697b18e2ce6e53/';
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) { try { tg.ready(); tg.expand(); tg.setHeaderColor('#f6f1e8'); tg.setBackgroundColor('#f6f1e8'); } catch (e) {} }
@@ -241,6 +246,13 @@ ru: {
   memoOk: (f, l) => `В прошлый раз при ${f} на тебе было: ${l} — и было в самый раз.`,
   memoCold: (f, l) => `В прошлый раз при ${f} в образе «${l}» было холодно. Добавь слой.`,
   memoWarm: (f, l) => `В прошлый раз при ${f} в образе «${l}» было жарко. Можно полегче.`,
+  podReal: (n, s) => { const w = n % 10 === 1 && n % 100 !== 11 ? 'лук' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'лука' : 'луков'; return s === 'area' ? `Сегодня в твоём районе ${n} ${w}.` : `В районе пока тихо, показываем весь город: ${n} ${w}.`; },
+  podFew: 'Пока мало луков — добавили примеры. Позови друзей!',
+  hatOff: 'Сегодня город снял шапку! Больше половины вышли без неё.',
+  replyHello: 'Тебе прислали открытку о погоде. Ответь своим луком!',
+  morningOn: 'Утреннее напоминание: включено', morningOff: 'Утреннее напоминание: выключено',
+  morningNote: 'Пишу около 7 утра и только в дни с подвохом: сильный ветер, мороз, «ощущается» сильно холоднее.',
+  cardInChat: 'Открытка уже в чате с ботом — перешли её кому хочешь.',
   thxTitle: 'Спасибо, что вы с нами!', thxText: 'Если мы что-то забыли добавить или у вас есть идея, как сделать приложение лучше, — расскажите. Мы читаем всё.', thxBtn: 'Поделиться идеей',
   bgLabel: 'Фон', bgNames: { none: 'без фона', snow: 'снег', sun: 'солнце', leaves: 'листва', spring: 'весна', stars: 'звёзды', hearts: 'сердечки', party: 'праздник', feb23: '23 февраля', mar8: '8 марта', may1: '1 мая', salute: 'салют', karavai: 'единство', halloween: 'хэллоуин' },
   postTitle: 'Открытка недоодетым', makeLook: 'Собрать свой лук для открытки', yourMsg: 'Напиши своё', msgPh: 'Например: «Видела тебя в окно. Где шапка?»', orReady: 'или возьми готовое:',
@@ -281,6 +293,13 @@ en: {
   memoOk: (f, l) => `Last time at ${f} you wore: ${l}, and it was just right.`,
   memoCold: (f, l) => `Last time at ${f} in “${l}” you were cold. Add a layer.`,
   memoWarm: (f, l) => `Last time at ${f} in “${l}” you were too warm. Go lighter.`,
+  podReal: (n, s) => { const w = n === 1 ? 'look' : 'looks'; return s === 'area' ? `${n} ${w} in your area today.` : `Your area is quiet, showing the whole city: ${n} ${w}.`; },
+  podFew: 'Few looks so far, so we added examples. Invite friends!',
+  hatOff: 'Today the city took its hat off! More than half went out without one.',
+  replyHello: 'Someone sent you a weather postcard. Reply with your look!',
+  morningOn: 'Morning reminder: on', morningOff: 'Morning reminder: off',
+  morningNote: 'Around 7 am, and only on tricky days: strong wind, frost, or “feels like” much colder.',
+  cardInChat: 'The postcard is in your chat with the bot. Forward it to anyone.',
   thxTitle: 'Thanks for being here!', thxText: 'If we forgot something or you have an idea to make the app better, tell us. We read everything.', thxBtn: 'Share an idea',
   bgLabel: 'Background', bgNames: { none: 'plain', snow: 'snow', sun: 'sun', leaves: 'leaves', spring: 'spring', stars: 'stars', hearts: 'hearts', party: 'party', feb23: 'Feb 23', mar8: 'March 8', may1: 'May 1', salute: 'fireworks', karavai: 'unity', halloween: 'Halloween' },
   postTitle: 'A postcard for the underdressed', makeLook: 'Make your look for the postcard', yourMsg: 'Write your own', msgPh: 'Like: “Saw you from the window. Where’s your hat?”', orReady: 'or pick a ready one:',
@@ -478,13 +497,17 @@ function renderWx() {
   renderPost(); renderMemo(); renderEve();
 }
 function renderPodium() {
-  let looks = SAMPLE.slice();
+  const real = runway && runway.looks ? runway.looks.filter(x => !x.me).map(x => x.look) : [];
+  let looks = real.length >= 3 ? real : real.concat(SAMPLE);
   if (kind === 'cold') looks.sort((a, b) => warmth(b) - warmth(a));
   if (kind === 'warm') looks.sort((a, b) => warmth(a) - warmth(b));
   if (mine) looks = [{ ...mine, me: true }].concat(looks);
   $('podium').innerHTML = looks.map(o => `<div class="look${o.me ? ' me' : ''}"><svg viewBox="0 -10 80 172" role="img" aria-label="${esc(caption(o))}">${figure(o)}</svg><p>${o.me ? esc(L().you) : esc(caption(o))}</p></div>`).join('');
   const hats = looks.filter(o => o.hat !== 'none').length;
-  $('podHint').textContent = L().hats(hats, looks.length) + (kind === 'cold' ? ' ' + L().sortCold : kind === 'warm' ? ' ' + L().sortWarm : '');
+  const m = NOW.getMonth(), hatOff = runway && runway.count >= 20 && runway.hatShare !== null && runway.hatShare < 0.5 && m >= 2 && m <= 5;
+  $('podHint').textContent = (hatOff ? L().hatOff + ' ' : '') + L().hats(hats, looks.length) + (kind === 'cold' ? ' ' + L().sortCold : kind === 'warm' ? ' ' + L().sortWarm : '');
+  const note = document.querySelector('[data-t="podNote"]');
+  if (runway && runway.count) note.textContent = L().podReal(runway.count, runway.scope) + (real.length < 3 ? ' ' + L().podFew : '');
 }
 function renderBuilder() {
   const W = L().W;
@@ -633,6 +656,28 @@ function renderBg() {
 }
 $('bgs').addEventListener('click', e => { const b = e.target.closest('.bgb'); if (!b) return; bg = b.dataset.bg; store.set('bg2', { bg, at: Date.now() }); renderBgPicker(); renderBg(); });
 
+
+/* ---------- server ---------- */
+const online = () => !!(API_URL && tg && tg.initData);
+async function apiCall(action, data) {
+  if (!online()) throw new Error('offline');
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 12000);
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, signal: ctl.signal,
+    body: JSON.stringify(Object.assign({ action, initData: tg.initData, lang, tz: new Date().getTimezoneOffset() }, data)) }).finally(() => clearTimeout(tm));
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
+}
+let notify = store.get('notify', true);
+function syncSettings() {
+  if (!online()) return;
+  apiCall('settings', { lat: place.lat, lon: place.lon, offset: myOffset(), notify, hour: 7 }).catch(() => {});
+}
+let runway = null;
+async function loadRunway() {
+  if (!online()) return;
+  try { runway = await apiCall('runway', { lat: place.lat, lon: place.lon }); renderPodium(); } catch (e) {}
+}
+
 /* ---------- weather ---------- */
 async function loadWx() {
   try {
@@ -662,7 +707,7 @@ function renderEve() {
 }
 $('eveBtns').addEventListener('click', e => {
   const b = e.target.closest('[data-fb]'); if (!b) return; const fb = b.dataset.fb;
-  learn = Math.max(-8, Math.min(8, learn + (fb === 'cold' ? -1 : fb === 'warm' ? 1 : 0))); store.set('learn', learn);
+  learn = Math.max(-8, Math.min(8, learn + (fb === 'cold' ? -1 : fb === 'warm' ? 1 : 0))); store.set('learn', learn); syncSettings();
   saveDay({ fb, t: wx.t, f: wx.f, look: mine ? { ...mine } : null });
   if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
   toast(L().eveThanks); renderWx(); renderEve();
@@ -685,12 +730,14 @@ function renderKinds() {
   $('kinds').innerHTML = ['cold', 'normal', 'warm'].map(k => `<button class="kind" data-kind="${k}" aria-pressed="${kind === k}"><svg viewBox="0 0 140 140" aria-hidden="true">${faces[k]}</svg><div><b>${esc(L().kinds[k][0])}</b><span>${esc(L().kinds[k][1])}</span></div></button>`).join('');
   $('eveToggle').textContent = store.get('eveOff', false) ? L().eveToggleOff : L().eveToggleOn;
   $('eveToggle').hidden = !store.get('kind', null);
+  $('mornBox').hidden = !(online() && MORNING_READY); $('mornToggle').textContent = notify ? L().morningOn : L().morningOff;
   $('wGo').disabled = !kind; $('wGo').style.opacity = kind ? 1 : .45;
 }
 const openWelcome = () => { renderKinds(); $('welcome').classList.add('on'); };
 $('kinds').addEventListener('click', e => { const b = e.target.closest('.kind'); if (!b) return; kind = b.dataset.kind; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderKinds(); });
-$('wGo').addEventListener('click', () => { if (!kind) return; store.set('kind', kind); $('welcome').classList.remove('on'); renderWx(); renderPodium(); });
+$('wGo').addEventListener('click', () => { if (!kind) return; store.set('kind', kind); syncSettings(); $('welcome').classList.remove('on'); renderWx(); renderPodium(); });
 $('kindPill').addEventListener('click', openWelcome);
+$('mornToggle').addEventListener('click', () => { notify = !notify; store.set('notify', notify); renderKinds(); syncSettings(); });
 $('eveToggle').addEventListener('click', () => { store.set('eveOff', !store.get('eveOff', false)); renderKinds(); renderEve(); });
 
 /* ---------- language ---------- */
@@ -699,7 +746,8 @@ $('langPill').addEventListener('click', toggleLang); $('langPill2').addEventList
 
 /* ---------- builder ---------- */
 $('builder').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; draft[b.dataset.k] = b.dataset.v; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderBuilder(); });
-$('saveLook').addEventListener('click', () => { mine = { ...draft }; store.set('mine', mine); saveDay({ look: { ...mine }, t: wx.t, f: wx.f }); renderPodium(); renderPost(); go('weather'); toast(L().onPodium); });
+$('saveLook').addEventListener('click', () => { mine = { ...draft }; store.set('mine', mine); saveDay({ look: { ...mine }, t: wx.t, f: wx.f });
+  if (online()) apiCall('look', { lat: place.lat, lon: place.lon, look: mine, kind: kind || 'normal' }).then(loadRunway).catch(() => {}); renderPodium(); renderPost(); go('weather'); toast(L().onPodium); });
 
 /* ---------- postcard ---------- */
 $('chips').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; $('msg').value = L().tpl(fmt(wx.f))[+b.dataset.i]; msgTouched = true; store.set('msgTouched', true); $('pMsg').textContent = $('msg').value; });
@@ -762,6 +810,14 @@ $('send').addEventListener('click', async () => {
   const btn = $('send'); btn.disabled = true;
   try {
     const blob = await makeCard();
+    if (online()) {
+      try {
+        const dataUrl = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+        const res = await apiCall('postcard', { image: dataUrl, text: ($('msg').value || L().defMsg).trim() });
+        if (res.prepared && tg.shareMessage) { tg.shareMessage(res.prepared); btn.disabled = false; return; }
+        if (res.ok) { toast(L().cardInChat); btn.disabled = false; return; }
+      } catch (e) {}
+    }
     const file = new File([blob], 'shapku-postcard.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], text: 't.me/shapku_nadel_bot' }); btn.disabled = false; return; } catch (e) { if (e && e.name === 'AbortError') { btn.disabled = false; return; } }
@@ -799,7 +855,7 @@ $('geo').addEventListener('click', () => {
   if (!navigator.geolocation) { toast(L().noGeo); return; }
   navigator.geolocation.getCurrentPosition(p => setPlace({ near: true, lat: p.coords.latitude, lon: p.coords.longitude }), () => toast(L().geoFail));
 });
-function setPlace(p) { place = p; store.set('place', p); sheet.classList.remove('on'); $('q').value = ''; $('res').innerHTML = ''; loadWx(); }
+function setPlace(p) { place = p; store.set('place', p); syncSettings(); setTimeout(loadRunway, 50); sheet.classList.remove('on'); $('q').value = ''; $('res').innerHTML = ''; loadWx(); }
 
 /* ---------- tabs ---------- */
 function go(name) {
@@ -810,7 +866,8 @@ function go(name) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
 
-renderAll(); loadWx();
+renderAll(); loadWx(); loadRunway();
+if (new URLSearchParams(location.search).get('from') === 'reply') { setTimeout(() => { go('look'); toast(L().replyHello); }, 400); }
 if (FEEDBACK_URL) { $('ideaBtn').href = FEEDBACK_URL; $('ideaBtn').addEventListener('click', e => { if (tg && tg.openLink) { e.preventDefault(); tg.openLink(FEEDBACK_URL); } }); } else $('ideaBtn').hidden = true;
 if (!kind) openWelcome();
 }
