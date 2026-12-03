@@ -989,7 +989,7 @@ $('send').addEventListener('click', async () => {
     else if (!tg.switchInlineQuery || !(tg.isVersionAtLeast && tg.isVersionAtLeast('6.7'))) why = 'старая версия Telegram';
     if (!why) {
       try {
-        const jpg = await shrinkCard(await makeCard('image/png'), 640, 0.7); // small file: the route from Russia to Telegram drops big ones halfway
+        const jpg = await shrinkCard(await makeCard('image/png'), 480, 0.5); // small file: the route from Russia to Telegram drops big ones halfway
         const res = await apiCall('cardfile', { image: await blobToDataUrl(jpg), text: ($('msg').value || L().defMsg).trim() });
         if (res.id) { toast(L().sendBot); await new Promise(r => setTimeout(r, 1500)); tg.switchInlineQuery('card:' + res.id, ['users', 'groups', 'channels']); btn.disabled = false; return; }
         why = 'сервер не вернул открытку';
