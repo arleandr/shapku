@@ -170,6 +170,7 @@ textarea.t{resize:none;line-height:1.4}
 </div>
 <label class="f" id="bgLab" data-t="bgLabel"></label>
 <div class="bgs" id="bgs" role="group" aria-labelledby="bgLab"></div>
+<p class="note" id="bgNote" style="text-align:left;margin-top:6px" hidden></p>
 <label class="f" for="msg" data-t="yourMsg"></label>
 <textarea class="t" id="msg" rows="3" maxlength="120" data-tp="msgPh"></textarea>
 <p class="or" data-t="orReady"></p>
@@ -284,7 +285,8 @@ ru: {
   morningNote: 'Пишу около 7 утра и только в дни с подвохом: сильный ветер, мороз, «ощущается» сильно холоднее.',
   cardInChat: 'Открытка уже в чате с ботом — перешли её кому хочешь.',
   thxTitle: 'Спасибо, что вы с нами!', thxText: 'Если мы что-то забыли добавить или у вас есть идея, как сделать приложение лучше, — расскажите. Мы читаем всё.', thxBtn: 'Поделиться идеей',
-  bgLabel: 'Фон', bgNames: { none: 'без фона', snow: 'снег', sun: 'солнце', leaves: 'листва', spring: 'весна', stars: 'звёзды', hearts: 'сердечки', party: 'праздник', feb23: '23 февраля', mar8: '8 марта', may1: '1 мая', salute: 'салют', karavai: 'единство', halloween: 'хэллоуин' },
+  bgAbout: {"hanukkah": "Ханука — еврейский праздник света: восемь вечеров зажигают свечи, едят пончики и играют в волчок.", "xmas": "Рождество празднуют 25 декабря католики и протестанты и 7 января православные.", "cny": "Китайский Новый год — праздник весны по лунному календарю: красные фонарики и пожелания удачи.", "maslenitsa": "Масленица — неделя проводов зимы перед Великим постом: блины и солнце.", "eid": "Ураза-байрам — мусульманский праздник окончания поста в месяц Рамадан.", "adha": "Курбан-байрам — праздник жертвоприношения, один из главных в исламе.", "navruz": "Навруз — Новый год по солнечному календарю, день весеннего равноденствия.", "purim": "Пурим — весёлый еврейский праздник с карнавалом, масками и печеньем-треугольниками.", "pesach": "Песах — еврейский праздник весны и свободы: неделю едят мацу.", "easter": "Пасха — главный христианский праздник, Воскресение Христово; дарят крашеные яйца.", "rosh": "Рош ха-Шана — еврейский Новый год: яблоки с мёдом, чтобы год был сладким.", "diwali": "Дивали — индийский праздник огней: зажигают светильники в честь победы света над тьмой."}, greet: {"hanukkah": "Хаг Ханука самеах! Свечи зажигай, шапку надевай", "xmas": "С Рождеством! Тепла тебе и шапку потеплее", "cny": "С Новым годом по лунному календарю! Удачи и тёплых варежек", "maslenitsa": "С Масленицей! Блины — да, шапка — обязательно", "eid": "Ид мубарак! С Ураза-байрамом", "adha": "Ид мубарак! С Курбан-байрамом", "navruz": "С Наврузом! С весной и теплом", "purim": "Пурим самеах! Маску надел? А шапку?", "pesach": "Хаг Песах самеах! С праздником весны", "easter": "Светлой Пасхи! И тёплой весны", "rosh": "Шана това! Сладкого года", "diwali": "Счастливого Дивали! Света и тепла"}, sendBot: 'Выбери чат — открытка уйдёт одним сообщением',
+  bgLabel: 'Фон', bgNames: { none: 'без фона', snow: 'снег', sun: 'солнце', leaves: 'листва', spring: 'весна', stars: 'звёзды', hearts: 'сердечки', party: 'праздник', feb23: '23 февраля', mar8: '8 марта', may1: '1 мая', salute: 'салют', karavai: 'единство', halloween: 'хэллоуин', hanukkah: 'Ханука', rosh: 'Рош ха-Шана', purim: 'Пурим', pesach: 'Песах', xmas: 'Рождество', easter: 'Пасха', maslenitsa: 'Масленица', eid: 'Ураза-байрам', adha: 'Курбан-байрам', navruz: 'Навруз', cny: 'Китайский Новый год', diwali: 'Дивали' },
   postTitle: 'Открытка недоодетым', makeLook: 'Собрать свой лук для открытки', yourMsg: 'Напиши своё', msgPh: 'Например: «Видела тебя в окно. Где шапка?»', orReady: 'или возьми готовое:',
   send: 'Отправить открытку', sendNote: 'Отправится картинка с погодой, твоим луком и надписью.',
   wxLine: (a, b) => `${a} на градуснике,<br>а ощущается как <b style="color:#2e5f94">${b}</b>`,
@@ -332,7 +334,8 @@ en: {
   morningNote: 'Around 7 am, and only on tricky days: strong wind, frost, or “feels like” much colder.',
   cardInChat: 'The postcard is in your chat with the bot. Forward it to anyone.',
   thxTitle: 'Thanks for being here!', thxText: 'If we forgot something or you have an idea to make the app better, tell us. We read everything.', thxBtn: 'Share an idea',
-  bgLabel: 'Background', bgNames: { none: 'plain', snow: 'snow', sun: 'sun', leaves: 'leaves', spring: 'spring', stars: 'stars', hearts: 'hearts', party: 'party', feb23: 'Feb 23', mar8: 'March 8', may1: 'May 1', salute: 'fireworks', karavai: 'unity', halloween: 'Halloween' },
+  bgAbout: {"hanukkah": "Hanukkah is the Jewish festival of lights: candles are lit for eight nights, with doughnuts and spinning tops.", "xmas": "Christmas is celebrated on December 25 by Catholics and Protestants and on January 7 by Orthodox Christians.", "cny": "Lunar New Year is the spring festival of the lunar calendar: red lanterns and wishes of good luck.", "maslenitsa": "Maslenitsa is a week of saying goodbye to winter before Lent: pancakes and sunshine.", "eid": "Eid al-Fitr is the Muslim festival that ends the fast of Ramadan.", "adha": "Eid al-Adha, the Festival of Sacrifice, is one of the two main holidays in Islam.", "navruz": "Nowruz is the solar New Year, on the spring equinox.", "purim": "Purim is a joyful Jewish holiday with costumes, masks and triangle cookies.", "pesach": "Passover is the Jewish festival of spring and freedom: matzah is eaten for a week.", "easter": "Easter is the main Christian holiday, the Resurrection; painted eggs are shared.", "rosh": "Rosh Hashanah is the Jewish New Year: apples dipped in honey for a sweet year.", "diwali": "Diwali is the Indian festival of lights: lamps are lit for the victory of light over darkness."}, greet: {"hanukkah": "Happy Hanukkah! Light the candles, wear the hat", "xmas": "Merry Christmas! Stay warm", "cny": "Happy Lunar New Year! Luck and warm mittens", "maslenitsa": "Happy Maslenitsa! Pancakes yes, hat a must", "eid": "Eid Mubarak!", "adha": "Eid Mubarak!", "navruz": "Happy Nowruz! Here comes spring", "purim": "Happy Purim! Mask on? Hat on?", "pesach": "Chag Pesach Sameach! Happy spring", "easter": "Happy Easter! Warm spring to you", "rosh": "Shana Tova! A sweet new year", "diwali": "Happy Diwali! Light and warmth"}, sendBot: 'Pick a chat — the postcard goes as one message',
+  bgLabel: 'Background', bgNames: { none: 'plain', snow: 'snow', sun: 'sun', leaves: 'leaves', spring: 'spring', stars: 'stars', hearts: 'hearts', party: 'party', feb23: 'Feb 23', mar8: 'March 8', may1: 'May 1', salute: 'fireworks', karavai: 'unity', halloween: 'Halloween', hanukkah: 'Hanukkah', rosh: 'Rosh Hashanah', purim: 'Purim', pesach: 'Passover', xmas: 'Christmas', easter: 'Easter', maslenitsa: 'Maslenitsa', eid: 'Eid al-Fitr', adha: 'Eid al-Adha', navruz: 'Nowruz', cny: 'Lunar New Year', diwali: 'Diwali' },
   postTitle: 'A postcard for the underdressed', makeLook: 'Make your look for the postcard', yourMsg: 'Write your own', msgPh: 'Like: “Saw you from the window. Where’s your hat?”', orReady: 'or pick a ready one:',
   send: 'Send postcard', sendNote: 'A picture goes out with the weather, your look and your message.',
   wxLine: (a, b) => `${a} on the thermometer,<br>but it feels like <b style="color:#2e5f94">${b}</b>`,
@@ -467,6 +470,8 @@ function shoe(kind) { // right foot, ankle near x=47; chunky cream soles keep th
     + `<path d="M50.6 157 H64 Q64.8 158.6 64 160 H51.4 Z M42.2 154.6 H47.6 L47 160 H42.8 Z" fill="#3b2a22"/>`;
 }
 const SCARF = '#f1e6d2';
+const defaultMsg = () => (L().greet && L().greet[bg]) || L().defMsg;
+const readyMsgs = () => (L().greet && L().greet[bg] ? [L().greet[bg]] : []).concat(L().tpl(fmt(wx.f)));
 function figure(o) {
   const t = TOPS[o.top] || TOPS.jacket;
   let s = '';
@@ -570,7 +575,7 @@ function applyTexts() {
   $('langPill').textContent = $('langPill2').textContent = lang === 'ru' ? 'EN' : 'RU';
   $('langPill').setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
   $('langPill2').setAttribute('aria-label', $('langPill').getAttribute('aria-label'));
-  if (!msgTouched) $('msg').value = L().defMsg;
+  if (!msgTouched) $('msg').value = defaultMsg();
 }
 function renderWx() {
   const pf = myFeel(), me = myOffset() !== 0;
@@ -614,7 +619,7 @@ function renderPost() {
   $('pMake').hidden = !!mine;
   $('pMsg').textContent = $('msg').value || '…';
   renderBgPicker(); requestAnimationFrame(renderBg);
-  $('chips').innerHTML = L().tpl(fmt(wx.f)).map((t, i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join('');
+  $('chips').innerHTML = readyMsgs().map((t, i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join('');
 }
 function renderAll() { applyTexts(); renderWx(); renderPodium(); renderBuilder(); }
 
@@ -628,9 +633,37 @@ const HOLIDAYS = [
   { bg: 'hearts', from: 207, to: 214 }, { bg: 'feb23', from: 216, to: 223 }, { bg: 'mar8', from: 301, to: 308 },
   { bg: 'may1', from: 425, to: 503 }, { bg: 'salute', from: 507, to: 509 }, { bg: 'salute', from: 610, to: 612 }, { bg: 'karavai', from: 1102, to: 1104 }, { bg: 'halloween', from: 1024, to: 1031 }
 ];
-const holidayBg = () => { const v = md(NOW); const h = HOLIDAYS.find(h => v >= h.from && v <= h.to); return h ? h.bg : null; };
+// Holidays whose dates move every year (checked against hebcal, astronomical Eid forecasts, Chinese and Hindu calendars).
+// Each window opens a couple of days early so postcards can be sent ahead. Easter and Maslenitsa are calculated.
+const DATED = {
+  hanukkah: ['2026-12-02/2026-12-12', '2027-12-22/2028-01-01', '2028-12-10/2028-12-20', '2029-11-29/2029-12-09'],
+  rosh: ['2027-09-29/2027-10-03', '2028-09-18/2028-09-22', '2029-09-07/2029-09-11'],
+  purim: ['2027-03-20/2027-03-24', '2028-03-09/2028-03-13', '2029-02-26/2029-03-02'],
+  pesach: ['2027-04-19/2027-04-29', '2028-04-08/2028-04-18', '2029-03-28/2029-04-07'],
+  eid: ['2027-03-07/2027-03-12', '2028-02-24/2028-03-01', '2029-02-11/2029-02-17'],
+  adha: ['2027-05-13/2027-05-19', '2028-05-02/2028-05-08', '2029-04-21/2029-04-27'],
+  cny: ['2027-02-04/2027-02-12', '2028-01-24/2028-02-01', '2029-02-11/2029-02-19'],
+  diwali: ['2027-10-26/2027-11-01', '2028-10-14/2028-10-20', '2029-11-02/2029-11-08']
+};
+const ymd = d => d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+const easterWest = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = (h + l - 7 * m + 114) % 31 + 1; return new Date(y, mo - 1, da); };
+const easterEast = y => { const a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7, mo = Math.floor((d + e + 114) / 31), da = (d + e + 114) % 31 + 1; const j = new Date(y, mo - 1, da); j.setDate(j.getDate() + 13); return j; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const inRange = (from, to) => { const v = ymd(NOW); return v >= ymd(from) && v <= ymd(to); };
+function activeHolidays() {
+  const out = [], y = NOW.getFullYear(), v = md(NOW);
+  Object.entries(DATED).forEach(([bg, list]) => { if (list.some(w => { const [a, b] = w.split('/'); return inRange(new Date(a + 'T00:00'), new Date(b + 'T00:00')); })) out.push(bg); });
+  const ew = easterWest(y), ee = easterEast(y);
+  if (inRange(addDays(ew, -2), addDays(ew, 1)) || inRange(addDays(ee, -2), addDays(ee, 1))) out.push('easter');
+  if (inRange(addDays(ee, -55), addDays(ee, -49))) out.push('maslenitsa');
+  if ((v >= 1222 && v <= 1226) || (v >= 105 && v <= 108)) out.push('xmas');
+  if (v >= 319 && v <= 323) out.push('navruz');
+  HOLIDAYS.forEach(h => { if (v >= h.from && v <= h.to && !out.includes(h.bg)) out.push(h.bg); });
+  return out;
+}
+const holidayBg = () => activeHolidays()[0] || null;
 const seasonBg = () => { const m = NOW.getMonth(); return m >= 2 && m <= 4 ? 'spring' : m >= 5 && m <= 7 ? 'sun' : m >= 8 && m <= 10 ? 'leaves' : 'snow'; };
-const BGS = (() => { const l = ['none', 'snow', 'sun', 'stars', 'hearts'], s = seasonBg(), h = holidayBg(); if (!l.includes(s)) l.splice(1, 0, s); if (h && !l.includes(h)) l.splice(1, 0, h); return l; })();
+const BGS = (() => { const l = ['none', 'snow', 'sun', 'stars', 'hearts'], s = seasonBg(); if (!l.includes(s)) l.splice(1, 0, s); activeHolidays().reverse().forEach(h => { if (!l.includes(h)) l.splice(1, 0, h); }); return l; })();
 const defaultBg = () => holidayBg() || seasonBg();
 let bg = (() => { const s = store.get('bg2', null); return s && BGS.includes(s.bg) && Date.now() - s.at < 7 * 864e5 ? s.bg : defaultBg(); })();
 const rng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
@@ -707,6 +740,50 @@ function motif(kind, x, y, s, r, R) {
   if (kind === 'sun') return R() < 0.5
     ? g(`<circle r="9" fill="#f1c34e" opacity=".75" filter="url(#w2)"/>`)
     : g(`<path d="M0 -14 V-6 M0 6 V14 M-14 0 H-6 M6 0 H14" stroke="#e3a04a" stroke-width="2.4" stroke-linecap="round" fill="none" filter="url(#r)"/>`);
+  const pick = (arr) => arr[Math.floor(R() * arr.length) % arr.length];
+  const glow = (c, rr) => `<circle r="${rr}" fill="${c}" opacity=".35" filter="url(#w2)"/>`;
+  const FLAME = '<path d="M0 -21 Q5.5 -14 0 -9 Q-5.5 -14 0 -21 Z" fill="#f1c34e"/><path d="M0 -17 Q2.4 -13.5 0 -11 Q-2.4 -13.5 0 -17 Z" fill="#fff4c2"/>';
+  const W2 = x => `<g filter="url(#w2)" opacity=".92">${x}</g>`, RR = x => `<g fill="none" stroke-linecap="round" filter="url(#r)">${x}</g>`;
+  if (kind === 'hanukkah') { const k = R();
+    if (k < 0.3) return g(glow('#f6d36a', 12) + W2(`<rect x="-3.6" y="-8" width="7.2" height="26" rx="1.6" fill="${pick(['#3f72b0', '#9cc3ea', '#fbf8f2'])}"/>`) + FLAME + RR('<rect x="-3.6" y="-8" width="7.2" height="26" rx="1.6" stroke="#2f4f7f" stroke-width="1"/>'));
+    if (k < 0.55) return g(W2('<path d="M-10 -8 H10 V4 L0 18 L-10 4 Z" fill="#3f72b0"/><rect x="-2.2" y="-16" width="4.4" height="9" rx="1" fill="#3f72b0"/>') + '<path d="M-5 -3 Q0 3 5 -3" stroke="#fbf8f2" stroke-width="1.8" fill="none"/>' + RR('<path d="M-10 -8 H10 V4 L0 18 L-10 4 Z" stroke="#2f4f7f" stroke-width="1.1"/>'));
+    if (k < 0.8) return g(W2('<ellipse rx="14" ry="10.5" fill="#d99a52"/><ellipse cy="-3.5" rx="10.5" ry="5.2" fill="#fbf2df"/>') + '<circle cy="-4" r="2.8" fill="#c9392b"/>' + RR('<ellipse rx="14" ry="10.5" stroke="#9a6430" stroke-width="1.1"/>'));
+    return g(W2('<circle r="10" fill="#e9b949"/>') + RR('<circle r="10" stroke="#a8772a" stroke-width="1.2"/><circle r="6.8" stroke="#a8772a" stroke-width="1"/>')); }
+  if (kind === 'rosh') { const k = R();
+    if (k < 0.45) return g(W2(`<path d="M0 -8 Q-12 -15 -13.5 0 Q-12.5 14 0 13 Q12.5 14 13.5 0 Q12 -15 0 -8 Z" fill="${pick(['#c9392b', '#d9534f', '#8fbf4f'])}"/><path d="M2 -12 Q9 -18 13 -11 Q6 -8.5 2 -12 Z" fill="#6f8f4f"/>`) + RR('<path d="M0 -8 Q1 -14 4 -17" stroke="#6b4a2f" stroke-width="2"/>'));
+    if (k < 0.8) return g(W2('<circle r="12" fill="#b8293a"/><path d="M-4.5 -10 L-3.5 -17 L0 -13 L3.5 -17 L4.5 -10 Z" fill="#b8293a"/>') + '<g fill="#f2a0b0">' + [[-4, -2], [3, -3], [-1, 4], [5, 4], [-6, 5]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="1.6"/>`).join('') + '</g>');
+    return g(W2('<path d="M0 -13 Q9 0 7 7 Q0 14 -7 7 Q-9 0 0 -13 Z" fill="#e3a04a"/>') + '<ellipse cx="-2.5" cy="2" rx="1.6" ry="3" fill="#fff4c2" opacity=".7"/>'); }
+  if (kind === 'purim') { const k = R();
+    if (k < 0.5) { const c = pick(['#d9534f', '#3f72b0', '#4f9a6b', '#e98a96', '#8a5cf0', '#e3a04a']); return g(W2(`<path d="M-19 -4 Q-19 -11 -10 -9.5 Q0 -6.5 10 -9.5 Q19 -11 19 -4 Q19 9 8 7.5 Q0 2.5 -8 7.5 Q-19 9 -19 -4 Z" fill="${c}"/>`) + '<ellipse cx="-8.5" cy="-1" rx="4.2" ry="3" fill="#fffcf6"/><ellipse cx="8.5" cy="-1" rx="4.2" ry="3" fill="#fffcf6"/>' + RR('<path d="M19 -4 Q24 -2 26 4" stroke="#7a6a5e" stroke-width="1.4"/>')); }
+    if (k < 0.8) return g(W2('<path d="M0 -15 Q2 -15 14 8 Q14 10 12 10 L-12 10 Q-14 10 -14 8 Q-2 -15 0 -15 Z" fill="#d9a35a"/>') + '<path d="M0 -5 L5.5 4.5 L-5.5 4.5 Z" fill="#5a2a4a"/>');
+    return g(`<rect x="-5" y="-9" width="10" height="18" rx="2" fill="${pick(CONF)}" opacity=".9" filter="url(#w2)"/>`); }
+  if (kind === 'pesach') {
+    if (R() < 0.55) return g(W2('<rect x="-15" y="-12" width="30" height="24" rx="2.5" fill="#ecd4a2"/>') + '<path d="M-11 -6.5 H11 M-11 0 H11 M-11 6.5 H11" stroke="#b78a4a" stroke-width="1.6" stroke-dasharray="1 3" stroke-linecap="round"/>' + RR('<rect x="-15" y="-12" width="30" height="24" rx="2.5" stroke="#b78a4a" stroke-width="1"/>'));
+    return motif('spring', x, y, s, r, R); }
+  if (kind === 'xmas') { const k = R();
+    if (k < 0.4) return g(`<path d="${STAR}" fill="#f1c34e" opacity=".9" filter="url(#w2)"/><path d="${STAR}" fill="none" stroke="#a8772a" stroke-width="1.3" stroke-linejoin="round" filter="url(#r)"/>`);
+    if (k < 0.75) return g(RR('<path d="M0 20 V-20" stroke="#5f7d4f" stroke-width="1.8"/>' + [-14, -7, 0, 7, 14].map(yy => `<path d="M0 ${yy} L-8 ${yy - 5} M0 ${yy} L8 ${yy - 5} M0 ${yy + 3} L-7 ${yy - 1} M0 ${yy + 3} L7 ${yy - 1}" stroke="#4f7a4f" stroke-width="1.6"/>`).join('')) + '<circle cx="5" cy="10" r="3" fill="#c9392b"/>');
+    return g(glow('#f6d36a', 12) + W2('<rect x="-3.6" y="-8" width="7.2" height="26" rx="1.6" fill="#c9392b"/>') + FLAME); }
+  if (kind === 'easter') {
+    if (R() < 0.7) { const c = pick(['#e98a96', '#9cc3ea', '#f1c34e', '#9cbf8a', '#c9a6e0', '#d9534f']); return g(W2(`<ellipse rx="10.5" ry="13.5" fill="${c}"/>`) + '<path d="M-10 -1 L-6 -4 L-2 -1 L2 -4 L6 -1 L10 -4 M-9.5 5 H9.5" stroke="#fffcf6" stroke-width="1.6" fill="none"/>' + RR('<ellipse rx="10.5" ry="13.5" stroke="#7a5a4a" stroke-width="1" opacity=".6"/>')); }
+    return g(RR('<path d="M-2 20 Q0 0 5 -20" stroke="#7a5a3a" stroke-width="1.6"/>') + '<g fill="#e9e4da" stroke="#b9b0a2" stroke-width=".6">' + [[-1, 12], [0.5, 4], [2, -4], [3.6, -12], [4.6, -18]].map(([a, b], i) => `<ellipse cx="${a + (i % 2 ? 2.6 : -2.6)}" cy="${b}" rx="2.4" ry="3.6"/>`).join('') + '</g>'); }
+  if (kind === 'maslenitsa') {
+    if (R() < 0.55) return g(W2('<ellipse cy="7" rx="16" ry="5" fill="#d9883a"/><ellipse cy="3" rx="16" ry="5" fill="#e8a24a"/><ellipse cy="-1" rx="16" ry="5" fill="#f1c34e"/>') + '<rect x="-4.5" y="-6" width="9" height="4.5" rx="1" fill="#fff3c2"/>' + RR('<ellipse cy="-1" rx="16" ry="5" stroke="#a8652a" stroke-width="1"/>'));
+    return g('<circle r="9" fill="#f1c34e" opacity=".8" filter="url(#w2)"/>' + RR([...Array(8)].map((_, i) => { const a = i / 8 * Math.PI * 2; return `<path d="M${(Math.cos(a) * 12).toFixed(1)} ${(Math.sin(a) * 12).toFixed(1)} L${(Math.cos(a) * 18).toFixed(1)} ${(Math.sin(a) * 18).toFixed(1)}" stroke="#e3a04a" stroke-width="2.4"/>`; }).join(''))); }
+  if (kind === 'eid' || kind === 'adha') { const k = R();
+    if (k < 0.4) return g(W2('<path d="M4 -15 A15 15 0 1 0 4 15 A11.5 11.5 0 1 1 4 -15 Z" fill="#e9b949"/>') + `<path d="${STAR}" transform="translate(9 -9) scale(.28)" fill="#f1c34e"/>`);
+    if (k < 0.8) { const c = pick(['#3f72b0', '#4f9a6b', '#b8293a']); return g(RR('<path d="M0 -22 V-16" stroke="#7a6a5e" stroke-width="1.4"/>') + W2(`<path d="M-6 -16 H6 L10 -7 V8 L6 15 H-6 L-10 8 V-7 Z" fill="${c}"/>`) + '<rect x="-5" y="-6" width="10" height="12" rx="2.5" fill="#f6d36a"/><path d="M-5 0 H5 M0 -6 V6" stroke="' + c + '" stroke-width="1"/>' + RR(`<path d="M-6 -16 H6 L10 -7 V8 L6 15 H-6 L-10 8 V-7 Z" stroke="#3b2a22" stroke-width="1" opacity=".6"/>`)); }
+    return g(W2('<ellipse cx="-4" rx="4.5" ry="8" fill="#7a3f2a" transform="rotate(-20)"/><ellipse cx="5" cy="2" rx="4.5" ry="8" fill="#8a4a30" transform="rotate(15)"/>')); }
+  if (kind === 'navruz') {
+    if (R() < 0.5) return g(`<path d="M0 6 V28" stroke="#6f8f4f" stroke-width="2" fill="none"/><path d="${TULIP}" fill="${pick(['#d9534f', '#f1c34e', '#e98a96'])}" opacity=".92" filter="url(#w2)"/>`);
+    return g(RR('<path d="M-8 4 L-10 -12 M-4 4 L-4.5 -17 M0 4 L1 -14 M4 4 L5.5 -18 M8 4 L10 -11" stroke="#6fae4f" stroke-width="2.2"/>') + W2('<path d="M-13 3 H13 Q11 15 0 15 Q-11 15 -13 3 Z" fill="#c9a06a"/>') + '<path d="M-13 3 H13" stroke="#e98a96" stroke-width="2"/>'); }
+  if (kind === 'cny') { const k = R();
+    if (k < 0.55) return g(RR('<path d="M0 -22 V-13" stroke="#7a6a5e" stroke-width="1.4"/>') + W2('<ellipse rx="14" ry="11" fill="#d9392b"/>') + '<rect x="-7.5" y="-14" width="15" height="4" rx="1" fill="#e9b949"/><rect x="-7.5" y="10" width="15" height="4" rx="1" fill="#e9b949"/>' + RR('<path d="M-5 -10 Q-9 0 -5 10 M5 -10 Q9 0 5 10 M0 14 V24 M-2 24 H2" stroke="#e9b949" stroke-width="1.3"/>'));
+    if (k < 0.8) return g(W2('<circle r="10" fill="#e9b949"/>') + '<rect x="-3" y="-3" width="6" height="6" fill="#fffcf6"/>' + RR('<circle r="10" stroke="#a8772a" stroke-width="1.1"/>'));
+    return g([0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-8" rx="6" ry="8" transform="rotate(${a})" fill="#f2a0b0" opacity=".9"/>`).join('').replace(/^/, '<g filter="url(#w2)">') + '</g><circle r="3.5" fill="#d9392b"/>'); }
+  if (kind === 'diwali') {
+    if (R() < 0.55) return g(glow('#f6d36a', 14) + FLAME.replace(/-21/g, '-19').replace(/-9 Q/, '-6 Q') + W2('<path d="M-15 -2 Q-12 12 0 12 Q12 12 15 -2 Q4 3 0 3 Q-4 3 -15 -2 Z" fill="#c26a3a"/>') + '<path d="M-10 5 Q0 9 10 5" stroke="#f1c34e" stroke-width="1.4" fill="none" stroke-dasharray="2 2"/>');
+    return g('<g filter="url(#w2)">' + [...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2; return `<circle cx="${(Math.cos(a) * 7).toFixed(1)}" cy="${(Math.sin(a) * 7).toFixed(1)}" r="5" fill="${i % 2 ? '#f39a2a' : '#f6b13a'}"/>`; }).join('') + '</g><circle r="4.5" fill="#d9832a"/>'); }
   return '';
 }
 function bgInner(kind, W, H, av, opts) {
@@ -724,7 +801,7 @@ function bgInner(kind, W, H, av, opts) {
       .forEach(([bx, by, br, bc]) => { if (!inAv(W * bx, H * by, 0.06)) out.push(burst(W * bx, H * by, br * k, bc)); });
     out.push(sparkler(W * 0.06, H * 0.9, 1.3 * k, 28));
   }
-  const want = { snow: 34, leaves: 26, spring: 28, sun: 18, stars: 30, hearts: 26, party: 40, feb23: 26, mar8: 26, may1: 20, halloween: 22, salute: 6, karavai: 22 }[kind];
+  const want = { snow: 34, leaves: 26, spring: 28, sun: 18, stars: 30, hearts: 26, party: 40, feb23: 26, mar8: 26, may1: 20, halloween: 22, salute: 6, karavai: 22, hanukkah: 26, rosh: 24, purim: 30, pesach: 24, xmas: 26, easter: 26, maslenitsa: 22, eid: 24, adha: 24, navruz: 24, cny: 26, diwali: 24 }[kind];
   for (let i = 0; i < 400 && out.length < want; i++) {
     const x = R() * W, y = R() * H, d = Math.min(x, y, W - x, H - y) / W;
     const head = y < H * 0.14 && (x < W * 0.38 || x > W * 0.58), foot = false, brandZ = y < H * 0.15 && x > W * 0.55, sunZone = (kind === 'sun' && x > W * 0.7 && y > H * 0.8) || (kind === 'karavai' && opts.card && x > W * 0.4 && y > H * 0.7);
@@ -735,6 +812,7 @@ function bgInner(kind, W, H, av, opts) {
 }
 function renderBgPicker() {
   $('bgs').innerHTML = BGS.map(b => `<button class="bgb" data-bg="${b}" aria-pressed="${bg === b}"><svg viewBox="0 0 60 60" aria-hidden="true">${b === 'none' ? '' : b === 'sun' ? '<g filter="url(#w1)"><circle cx="30" cy="30" r="14" fill="#f6d36a"/></g>' : b === 'karavai' ? horovod(30, 44, 0.34) : b === 'party' || b === 'salute' ? burst(30, 30, 24, b === 'party' ? ['#d9534f', '#f1c34e', '#3f72b0'] : ['#3f72b0', '#f1c34e', '#d9534f']) : motif(b, 30, 30, 44, b === 'leaves' ? 25 : 0, () => 0.6)}</svg>${esc(L().bgNames[b])}</button>`).join('');
+  const about = L().bgAbout && L().bgAbout[bg]; $('bgNote').hidden = !about; $('bgNote').textContent = about || '';
 }
 function renderBg() {
   $('pExtra').innerHTML = bg === 'karavai' ? `<svg viewBox="-82 -70 164 104" style="width:62%;height:auto;display:block;margin:4px 0 0 auto" aria-hidden="true">${horovod(0, 0, 1)}</svg>` : '';
@@ -745,7 +823,8 @@ function renderBg() {
   const av = [(tr.left - pr.left) / pr.width - 0.03, (tr.top - pr.top) / pr.height - 0.04, 1.02, (bottom - pr.top) / pr.height + 0.03];
   $('pBg').innerHTML = bgInner(bg, W * 3, H * 3, av).replace(/^/, `<g transform="scale(${(1 / 3).toFixed(4)})">`) + '</g>';
 }
-$('bgs').addEventListener('click', e => { const b = e.target.closest('.bgb'); if (!b) return; bg = b.dataset.bg; store.set('bg2', { bg, at: Date.now() }); renderBgPicker(); renderBg(); });
+$('bgs').addEventListener('click', e => { const b = e.target.closest('.bgb'); if (!b) return; bg = b.dataset.bg; store.set('bg2', { bg, at: Date.now() }); if (!msgTouched) { $('msg').value = defaultMsg(); $('pMsg').textContent = $('msg').value; } renderBgPicker(); renderBg(); renderChips(); });
+function renderChips() { $('chips').innerHTML = readyMsgs().map((t, i) => `<button class="opt" data-i="${i}">${esc(t)}</button>`).join(''); }
 
 
 /* ---------- server ---------- */
@@ -844,7 +923,7 @@ $('saveLook').addEventListener('click', () => { mine = { ...draft }; store.set('
   if (online()) apiCall('look', { lat: place.lat, lon: place.lon, look: mine, kind: kind || 'normal' }).then(loadRunway).catch(() => {}); renderPodium(); renderPost(); go('weather'); toast(L().onPodium); });
 
 /* ---------- postcard ---------- */
-$('chips').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; $('msg').value = L().tpl(fmt(wx.f))[+b.dataset.i]; msgTouched = true; store.set('msgTouched', true); $('pMsg').textContent = $('msg').value; });
+$('chips').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b) return; $('msg').value = readyMsgs()[+b.dataset.i]; msgTouched = true; store.set('msgTouched', true); $('pMsg').textContent = $('msg').value; });
 $('msg').addEventListener('input', () => { msgTouched = true; store.set('msgTouched', true); $('pMsg').textContent = $('msg').value || '…'; });
 
 const svgImg = (inner, vb, w, h) => new Promise((res, rej) => {
@@ -903,15 +982,15 @@ let prevUrl;
 $('send').addEventListener('click', async () => {
   const btn = $('send'); btn.disabled = true;
   try {
-    const blob = await makeCard();
-    if (online()) {
+    // 1) one message through the bot's inline mode: picture + caption + "reply with your look" button
+    if (online() && tg.switchInlineQuery && tg.isVersionAtLeast && tg.isVersionAtLeast('6.7')) {
       try {
-        const dataUrl = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
-        const res = await apiCall('postcard', { image: dataUrl, text: ($('msg').value || L().defMsg).trim() });
-        if (res.prepared && tg.shareMessage) { tg.shareMessage(res.prepared); btn.disabled = false; return; }
-        if (res.ok) { toast(L().cardInChat); btn.disabled = false; return; }
+        const jpg = await makeCard('image/jpeg');
+        const res = await apiCall('cardfile', { image: await blobToDataUrl(jpg), text: ($('msg').value || L().defMsg).trim() });
+        if (res.id) { toast(L().sendBot); tg.switchInlineQuery('card:' + res.id, ['users', 'groups', 'channels']); btn.disabled = false; return; }
       } catch (e) {}
     }
+    const blob = await makeCard();
     const file = new File([blob], 'shapku-postcard.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       try { await navigator.share({ files: [file], text: 't.me/shapku_nadel_bot' }); btn.disabled = false; return; } catch (e) { if (e && e.name === 'AbortError') { btn.disabled = false; return; } }
