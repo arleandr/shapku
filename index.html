@@ -109,6 +109,7 @@ textarea.t{resize:none;line-height:1.4}
 .welcome p.lead{color:var(--muted);margin:8px 0 16px}
 .kind{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid transparent;border-radius:18px;padding:10px 14px 10px 8px;margin-bottom:10px;cursor:pointer}
 .kind[aria-pressed=true]{border-color:var(--ink)}
+#sexes .opt[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .kind svg{width:84px;height:84px}
 .kind b{display:block;font-family:'Cormorant',serif;font-style:italic;font-weight:600;font-size:26px;line-height:1.05}
 .kind span{font-size:14px;color:var(--muted)}
@@ -191,6 +192,8 @@ textarea.t{resize:none;line-height:1.4}
 <h1 id="wT" data-t="wTitle"></h1>
 <p class="lead" data-t="wLead"></p>
 <div id="kinds"></div>
+<p class="note" style="text-align:left;margin:6px 0 6px;font-size:14px" data-t="figLabel"></p>
+<div id="sexes" class="opts" style="margin-bottom:12px"></div>
 <button class="pill" id="eveToggle" style="margin:4px 0 0"></button>
 <div id="mornBox" hidden style="margin-top:10px"><button class="pill" id="mornToggle"></button><p class="note" style="text-align:left;margin-top:6px" data-t="morningNote"></p></div>
 <button class="btn" id="wGo" data-t="wGo"></button>
@@ -231,7 +234,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 // Settings live on the device AND in Telegram's cloud storage (tied to the Telegram account),
 // so the look, "about you", city and history are the same on phone, iPad and computer.
 const cloud = (() => { try { return tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') && tg.initData ? tg.CloudStorage : null; } catch (e) { return null; } })();
-const SYNC = ['lang', 'kind', 'place', 'mine', 'learn', 'hist', 'notify', 'eveOff'];
+const SYNC = ['lang', 'kind', 'sex', 'place', 'mine', 'learn', 'hist', 'notify', 'eveOff'];
 const cloudVal = (k, v) => {
   if (k !== 'hist') return JSON.stringify(v);
   let h = (v || []).slice(-30), j = JSON.stringify(h);
@@ -297,13 +300,14 @@ ru: {
   wTitle: 'Сначала про тебя', wLead: 'Все чувствуют холод по-разному. Подскажи, какой ты, и мы подстроим «ощущается как» и подиум под тебя.', wGo: 'Показать мой подиум', wNote: 'Это можно поменять в любой момент, кнопка сверху.',
   kinds: { cold: ['Вечно мёрзну', 'Одеваюсь как капуста, и всё равно холодно'], normal: ['Как все', 'Обычно мне нормально'], warm: ['Морж', 'Шорты в декабре? Легко'] },
   pill: { cold: 'мерзляк', normal: 'как все', warm: 'морж' },
+  figLabel: 'Твоя фигурка на подиуме', sexes: { f: 'девушка', m: 'парень' },
   prevTitle: 'Твоя открытка', prevHint: 'Сохрани картинку и отправь её из галереи. Или отправь текстом.', sendText: 'Отправить текстом', saveCard: 'Сохранить картинку', savedOk: 'Картинка сохранена', saveFail: 'Не получилось сохранить. Нажми на картинку и подержи.',
   shareText: (m, c, a, b) => `${m}\n${c}: ${a}, ощущается как ${b}.`,
   W: {
     hat: ['Голова', { none: 'без шапки', beanie: 'шапка', hood: 'капюшон' }],
     scarf: ['Шея', { none: 'без шарфа', scarf: 'шарф' }],
-    top: ['Верх', { tshirt: 'футболка', hoodie: 'худи', vest: 'жилетка', jacket: 'куртка', coat: 'пальто', puffer: 'пуховик', fur: 'шуба' }],
-    bottom: ['Низ', { jeans: 'джинсы', trousers: 'брюки', skirt: 'юбка' }],
+    top: ['Верх', { tshirt: 'футболка', hoodie: 'худи', sweater: 'свитер с оленем', vest: 'жилетка', raincoat: 'дождевик', jacket: 'куртка', coat: 'тренч', puffer: 'пуховик', fur: 'шуба' }],
+    bottom: ['Низ', { jeans: 'джинсы', trousers: 'брюки', shorts: 'джинсовые шорты', plaid: 'юбка в клетку' }],
     tights: ['Тайное', { none: 'ничего', tights: 'рейтузы' }],
     shoes: ['Обувь', { sneakers: 'кроссовки', boots: 'ботинки', tall: 'сапоги' }]
   },
@@ -344,13 +348,14 @@ en: {
   wTitle: 'First, about you', wLead: 'Everyone feels the cold differently. Tell us which one you are, and we’ll tune “feels like” and the runway to you.', wGo: 'Show my runway', wNote: 'You can change this any time with the button at the top.',
   kinds: { cold: ['Always cold', 'I dress like a cabbage and still freeze'], normal: ['Average', 'Usually I’m fine'], warm: ['Polar bear', 'Shorts in December? Sure'] },
   pill: { cold: 'always cold', normal: 'average', warm: 'polar bear' },
+  figLabel: 'Your figure on the runway', sexes: { f: 'woman', m: 'man' },
   prevTitle: 'Your postcard', prevHint: 'Save the picture and send it from your gallery. Or send it as text.', sendText: 'Send as text', saveCard: 'Save picture', savedOk: 'Picture saved', saveFail: 'Couldn’t save it. Press and hold the picture.',
   shareText: (m, c, a, b) => `${m}\n${c}: ${a}, feels like ${b}.`,
   W: {
     hat: ['Head', { none: 'no hat', beanie: 'beanie', hood: 'hood' }],
     scarf: ['Neck', { none: 'no scarf', scarf: 'scarf' }],
-    top: ['Top', { tshirt: 't-shirt', hoodie: 'hoodie', vest: 'vest', jacket: 'jacket', coat: 'coat', puffer: 'puffer', fur: 'fur coat' }],
-    bottom: ['Bottom', { jeans: 'jeans', trousers: 'trousers', skirt: 'skirt' }],
+    top: ['Top', { tshirt: 't-shirt', hoodie: 'hoodie', sweater: 'reindeer sweater', vest: 'vest', raincoat: 'raincoat', jacket: 'jacket', coat: 'trench', puffer: 'puffer', fur: 'fur coat' }],
+    bottom: ['Bottom', { jeans: 'jeans', trousers: 'trousers', shorts: 'denim shorts', plaid: 'plaid skirt' }],
     tights: ['Secret layer', { none: 'nothing', tights: 'thermals' }],
     shoes: ['Shoes', { sneakers: 'sneakers', boots: 'boots', tall: 'tall boots' }]
   },
@@ -406,29 +411,40 @@ function puffTop(ys, l = 21, rr = 59) { // long quilted down coat: puffy sides, 
 }
 const TOPS = {
   tshirt: { c: '#fbf8f2', hem: 100, len: 'short', arms: true,
-    body: 'M22 42 Q40 37 58 42 L59 100 L21 100 Z',
-    sleeve: 'M23 42 Q14 46 12.5 58 L20.5 61 Q22 53 27 49 Z',
+    body: 'M28 40.5 Q34 38.3 40 38.3 Q46 38.3 52 40.5 Q56 42.5 56.5 49 L57 100 L23 100 L23.5 49 Q24 42.5 28 40.5 Z',
+    sleeve: 'M28 40.5 Q21.5 42 19.8 48.5 L18.3 58.5 L24 59.5 L24.6 51 Q25 46 29.5 44 Z',
     extra: 'M34 39 Q40 44 46 39',
     print: '<g transform="translate(40 63)"><path d="M-6 2 Q-6 -6 0 -6 Q6 -6 6 2 Z" fill="#e23b4e"/><circle cy="-7.5" r="2.2" fill="#e23b4e"/><rect x="-7" y="1" width="14" height="3.4" rx="1" fill="#b8293a"/></g>' },
   hoodie: { c: '#ff8fc8', hem: 100, len: 'short',
     body: 'M21 42 Q40 36 59 42 L60 100 L20 100 Z',
     sleeve: 'M22 44 Q12 66 15 92 L22 92 Q21 68 28 52 Z',
     extra: 'M20 94 H60 M28 76 L52 76 L55 92 L25 92 Z' },
+  sweater: { c: '#3d8a55', hem: 100, len: 'short',
+    body: 'M21 42 Q40 37 59 42 L60 100 L20 100 Z',
+    sleeve: 'M22 44 Q12 66 15 92 L22 92 Q21 68 28 52 Z',
+    extra: 'M20 95 H60 M25 95.5 v4 M30 95.5 v4 M35 95.5 v4 M40 95.5 v4 M45 95.5 v4 M50 95.5 v4 M55 95.5 v4',
+    collar: 'M33 37 Q40 43 47 37 L47.5 41.5 Q40 47.5 32.5 41.5 Z',
+    print: '<path d="M21.5 51 L25.3 48 L29.1 51 L32.9 48 L36.7 51 L40.5 48 L44.3 51 L48.1 48 L51.9 51 L55.7 48 M21.5 90 L25.3 87 L29.1 90 L32.9 87 L36.7 90 L40.5 87 L44.3 90 L48.1 87 L51.9 90 L55.7 87" stroke="#fbf2df" stroke-width="1.7" fill="none" stroke-linejoin="round"/><g transform="translate(40 70)"><g fill="#fbf2df"><ellipse rx="7.5" ry="4.2"/><path d="M5 -2 Q6 -8 9.5 -9 Q12 -8 11 -5 Q9 -4 8 -1 Z"/><rect x="-6.5" y="2" width="1.9" height="6.5"/><rect x="-2.8" y="2" width="1.9" height="6.5"/><rect x="1.5" y="2" width="1.9" height="6.5"/><rect x="5" y="2" width="1.9" height="6.5"/></g><path d="M8.5 -9 L7 -14 M7.6 -12 L5 -13.5 M10 -9 L12 -14 M11.2 -12 L13.8 -13" stroke="#fbf2df" stroke-width="1.3" stroke-linecap="round" fill="none"/><circle cx="11.6" cy="-6.4" r="1.3" fill="#e23b4e"/></g>' },
+  raincoat: { c: '#ffd23f', hem: 124, len: 'mid',
+    body: 'M21 40 Q40 35 59 40 L65 124 L15 124 Z',
+    sleeve: 'M22 42 Q11 66 13 97 L21 97 Q20 70 27 52 Z',
+    extra: 'M40 40 V124 M21 100 H31 M49 100 H59 M36 58 h8 M36 72 h8 M36 86 h8 M36 100 h8',
+    collar: 'M29 35 L40 44 L51 35 L54 42 L40 50 L26 42 Z' },
   jacket: { c: '#5ec4f0', hem: 102, len: 'short',
     body: 'M20 42 Q40 36 60 42 L62 102 L18 102 Z',
     sleeve: 'M21 44 Q11 66 14 94 L21 94 Q20 68 27 52 Z',
     extra: 'M40 44 V102 M23 82 h12 M45 82 h12 M23 82 v6 M57 82 v6',
     collar: 'M29 36 L40 46 L51 36 L53 42 L40 50 L27 42 Z' },
-  coat: { c: '#2fb5a3', hem: 138, len: 'long',
+  coat: { c: '#d8b48a', hem: 138, len: 'long',
     body: 'M22 42 Q40 36 58 42 L66 138 L14 138 Z',
     sleeve: 'M23 44 Q13 68 16 98 L23 98 Q22 70 29 52 Z',
     extra: 'M31 40 L40 66 L49 40 M17 96 H63 M36 92 h8 v8 h-8 Z',
     buttons: [[35, 74], [45, 74], [35, 86], [45, 86], [35, 108], [45, 108]] },
-  puffer: { c: '#ffc83d', hem: 136, len: 'long', ...puffTop([42, 61, 80, 99, 118, 136]),
+  puffer: { c: '#2fb5a3', hem: 136, len: 'long', ...puffTop([42, 61, 80, 99, 118, 136]),
     sleeve: 'M24 42 Q9 45 9.5 59 Q4.5 68 8 78 Q4.5 88 8.5 97 L18.5 97 Q17 86 18.5 76 Q17.5 64 22 52 Z',
     extra2: 'M6.5 60 Q13 62.5 19 60 M6 79 Q12 81.5 18 79',
     collar: 'M29.5 31 Q40 27.5 50.5 31 L51.5 43 Q40 46.5 28.5 43 Z' },
-  vest: { c: '#bdb8b2', hem: 104, len: 'short', ...puffTop([42, 57, 72, 88, 104], 23, 57),
+  vest: { c: '#f07a2a', hem: 104, len: 'short', ...puffTop([42, 57, 72, 88, 104], 23, 57),
     sleeve: 'M23 42 Q13 62 15 94 L22 94 Q21 70 28 52 Z', sleeveC: '#fff3d6',
     stripes: 'M15.6 68 L24 69.5 M15.2 76 L23 77 M15 84 L22.4 84.6',
     collar: 'M32 33 Q40 37.5 48 33 L48.5 39 Q40 43 31.5 39 Z', collarC: '#fff3d6' },
@@ -441,16 +457,16 @@ const TOPS = {
 function shoe(kind) { // right foot, ankle near x=47; chunky cream soles keep the two feet apart
   const sole = (y, h) => `<path d="M40.5 ${y} H64.5 Q66 ${y + h / 2} 64.5 ${y + h} H40.5 Z" fill="#fff3d6"/><path d="M40.5 ${y} H64.5 Q66 ${y + h / 2} 64.5 ${y + h} H40.5 Z" ${ink(1.1)}/><path d="M44 ${y + h} v-1.6 M48 ${y + h} v-1.6 M52 ${y + h} v-1.6 M56 ${y + h} v-1.6 M60 ${y + h} v-1.6" ${ink(.9)}/>`;
   if (kind === 'sneakers') return both('M42 145 L52 145 Q61 147 63 153 L42 154 Z', '#fffcf6', 1)
-    + `<path d="M45 151 Q52 146 60 150" stroke="#4f8ee8" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M46 147 l3 2 M49 146 l3 2" ${ink(1)}/>`
-    + `<path d="M41 154 H64 V158.5 H41 Z" fill="#ff5ea8"/><path d="M41 154 H64 V158.5 H41 Z" ${ink(1)}/>`;
-  if (kind === 'boots') return both('M42 134 L53 134 L53 146 Q61 148 63 153 L42 154 Z', '#f4b630', 1)
-    + `<path d="M45 137 l6 3 M51 137 l-6 3 M45 141 l6 3 M51 141 l-6 3" stroke="#e23b4e" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M41.5 133 H53.5 V136 H41.5 Z" fill="#e23b4e"/>`
-    + sole(153.5, 5.5);
-  return both('M42.5 135 L54 135 L54 146 Q62 148 64 153 L42.5 154 Z', '#e23b4e', 1)
-    + `<path d="M45.5 139 V146" stroke="#fffcf6" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>`
-    + `<path d="M41.5 131 H55 V136.5 H41.5 Z" fill="#ff9ec4"/><path d="M41.5 131 H55 V136.5 H41.5 Z" ${ink(1)}/>`
-    + sole(153.5, 6.5);
+    + `<path d="M55 148.5 Q60 149.5 62.5 152.5 L55 153 Z" fill="#efe6d6"/><path d="M46 147 l3 2 M49 146 l3 2 M55 148.5 Q60 149.5 62.5 152.5" ${ink(1)}/>`
+    + `<path d="M41 154 H64 V158.5 H41 Z" fill="#f1e6d2"/><path d="M41 155.8 H64" stroke="#2f4a8a" stroke-width="1.1"/><path d="M41 154 H64 V158.5 H41 Z" ${ink(1)}/>`;
+  if (kind === 'boots') return both('M42 140 L53 140 L53 145 Q62 146.5 64 152 L42 153.5 Z', '#5a3a28', 1)
+    + `<path d="M45.5 141.5 l5 2.4 M50.5 141.5 l-5 2.4 M47 140 l-1.6 -2.4 M49 140 l1.6 -2.4" stroke="#f1e6d2" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M41.6 139 H53.4 V141 H41.6 Z" fill="#3b2a22"/>`
+    + sole(153, 6.5);
+  return both('M42.5 121 L54.5 121 L54.5 146 Q61 147.5 63 152.5 L48 153.5 L42.5 153.5 Z', '#9b2335', 1)
+    + `<path d="M45.5 125 V148" stroke="#fffcf6" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><path d="M42.5 121.5 H54.5" ${ink(1)}/>`
+    + `<path d="M42 153.5 H63.5 V156 H42 Z" fill="#3b2a22"/><path d="M42 156 H47.5 L47 160 H42.5 Z" fill="#3b2a22"/>`;
 }
+const SCARF = '#f1e6d2';
 function figure(o) {
   const t = TOPS[o.top] || TOPS.jacket;
   let s = '';
@@ -458,24 +474,33 @@ function figure(o) {
   if (o.top === 'hoodie' && o.hat !== 'hood') s += both('M26 44 Q24 32 40 32 Q56 32 54 44 Q40 52 26 44 Z', t.c);
   if (o.hat === 'hood') s += both('M21 32 Q19 7 40 1 Q61 7 59 32 Q59 45 50 48 L30 48 Q21 45 21 32 Z', t.c, 1) + `<path d="M40 2 Q41.5 7 40 11" ${ink(.9)}/>`;
   // legs
-  if (o.bottom === 'skirt') {
-    const leg = o.tights === 'tights' ? '#2fb5a3' : '#efcdb6';
-    s += `<path d="M33 120 L33 150 M47 120 L47 150" stroke="${leg}" stroke-width="6" stroke-linecap="round"/>`;
-    if (o.tights === 'tights') s += `<path d="M30 126 h6 M30 132 h6 M30 138 h6 M30 144 h6 M44 126 h6 M44 132 h6 M44 138 h6 M44 144 h6" stroke="#ffd166" stroke-width="2.2"/>`;
+  if (o.bottom === 'skirt') o = { ...o, bottom: 'shorts' }; // older saved looks
+  const isSkirt = o.bottom === 'shorts' || o.bottom === 'plaid';
+  if (isSkirt) {
+    const leg = o.tights === 'tights' ? '#2b2622' : '#efcdb6';
+    s += `<path d="M33 114 L33 150 M47 114 L47 150" stroke="${leg}" stroke-width="6" stroke-linecap="round"/>`;
+    if (o.tights === 'tights') s += `<path d="M30 120 h6 M30 126 h6 M30 132 h6 M30 138 h6 M30 144 h6 M44 120 h6 M44 126 h6 M44 132 h6 M44 138 h6 M44 144 h6" stroke="#fbf8f2" stroke-width="2.4"/>`;
   } else {
-    const c = o.bottom === 'jeans' ? '#2f4a8a' : '#9a6be0';
+    const c = o.bottom === 'jeans' ? '#2f4a8a' : '#8a5a3c';
     s += both(o.bottom === 'jeans' ? 'M25 96 L25.5 151 L38.5 151 L40 112 L41.5 151 L54.5 151 L55 96 Z' : 'M26 96 L28 150 L38 150 L40 110 L42 150 L52 150 L54 96 Z', c);
-    if (o.tights === 'tights') s += `<path d="M28 147 H38 M42 147 H52" stroke="#2fb5a3" stroke-width="4"/><path d="M30 147 h2 M34 147 h2 M44 147 h2 M48 147 h2" stroke="#ffd166" stroke-width="4"/>`;
+    if (o.bottom === 'trousers') s += `<path d="M30.5 100 V147 M34 102 V147 M46 102 V147 M49.5 100 V147" stroke="#6b4329" stroke-width=".8" fill="none"/>`;
+    if (o.tights === 'tights') s += `<path d="M28 147 H38 M42 147 H52" stroke="#2b2622" stroke-width="4"/><path d="M30 147 h2 M34 147 h2 M44 147 h2 M48 147 h2" stroke="#fbf8f2" stroke-width="4"/>`;
   }
   // shoes: right foot and mirrored left foot
   s += shoe(o.shoes) + mirror(shoe(o.shoes));
   // skirt goes over the boot tops and is fully opaque
-  if (o.bottom === 'skirt' && t.hem < 122) { const SK = 'M24 96 L56 96 L64 124 L16 124 Z'; s += `<path d="${SK}" fill="#ff5ea8"/>` + both(SK, '#ff5ea8', 1) + `<path d="M20 116 Q40 112 60 116" stroke="#fffcf6" stroke-width="1.6" stroke-dasharray="3 3" fill="none"/>`; }
+  if (o.bottom === 'shorts' && t.hem < 116) { const SH = 'M24 96 L56 96 L58.5 115 L42 116 L40 107 L38 116 L21.5 115 Z'; // denim shorts
+    s += `<path d="${SH}" fill="#2f4a8a"/>` + both(SH, '#2f4a8a', 1)
+      + `<path d="M21.6 111.5 L38.4 112.5 L38 116 L21.5 115 Z M58.4 111.5 L41.6 112.5 L42 116 L58.5 115 Z" fill="#5f7fb8"/><path d="M21.6 111.5 L38.4 112.5 M58.4 111.5 L41.6 112.5 M24.5 100 H55.5" ${ink(1)}/>`; }
+
+  if (o.bottom === 'plaid' && t.hem < 140) { const SK = 'M24 96 L56 96 L66 140 L14 140 Z'; // plaid midi
+    s += `<path d="${SK}" fill="#8f7a66"/>` + both(SK, '#8f7a66', 1) + `<path d="M21 106 H59 M18.5 118 H61.5 M16 130 H64 M31 96 L27 140 M40 96 V140 M49 96 L53 140" stroke="#5a3a28" stroke-width="1.4" opacity=".55" fill="none"/><path d="M20 112 H60 M17 124 H63 M35.5 96 L33.5 140 M44.5 96 L46.5 140" stroke="#f1e6d2" stroke-width=".9" opacity=".7" fill="none"/><path d="M24.5 100 H55.5" ${ink(1)}/>`; }
+
   // sleeves, body, details
-  if (t.arms) s += `<path d="M16.5 58 Q14.5 76 18 94" stroke="#efcdb6" stroke-width="5.5" stroke-linecap="round" fill="none"/>` + mirror(`<path d="M16.5 58 Q14.5 76 18 94" stroke="#efcdb6" stroke-width="5.5" stroke-linecap="round" fill="none"/>`);
+  if (t.arms) s += `<path d="M20.5 57 Q18.5 75 20.5 94" stroke="#efcdb6" stroke-width="5.5" stroke-linecap="round" fill="none"/>` + mirror(`<path d="M20.5 57 Q18.5 75 20.5 94" stroke="#efcdb6" stroke-width="5.5" stroke-linecap="round" fill="none"/>`);
   s += both(t.sleeve, t.sleeveC || t.c, 1) + mirror(both(t.sleeve, t.sleeveC || t.c, 1));
   if (t.stripes) s += `<path d="${t.stripes}" stroke="#e23b4e" stroke-width="2.2" fill="none"/>` + mirror(`<path d="${t.stripes}" stroke="#e23b4e" stroke-width="2.2" fill="none"/>`);
-  s += `<circle cx="${o.top === 'puffer' ? 13.5 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 100 : 96}" r="3.4" fill="#efcdb6"/>` + mirror(`<circle cx="${o.top === 'puffer' ? 13.5 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 100 : 96}" r="3.4" fill="#efcdb6"/>`);
+  s += `<circle cx="${o.top === 'puffer' ? 13.5 : o.top === 'tshirt' ? 20.5 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 100 : 96}" r="3.4" fill="#efcdb6"/>` + mirror(`<circle cx="${o.top === 'puffer' ? 13.5 : o.top === 'tshirt' ? 20.5 : 18}" cy="${o.top === 'coat' ? 101 : o.top === 'puffer' ? 100 : 96}" r="3.4" fill="#efcdb6"/>`);
   s += both(t.body, t.c, 1);
   if (t.extra) s += `<path d="${t.extra}" ${ink(1)}/>`;
   if (t.print) s += t.print;
@@ -488,9 +513,11 @@ function figure(o) {
   s += both('M28 24 Q28 37 40 37 Q52 37 52 24 Q52 11 40 11 Q28 11 28 24 Z', '#f3d6c2', 1);
   s += `<circle cx="35.5" cy="25" r="1.4" fill="#3b2a22"/><circle cx="44.5" cy="25" r="1.4" fill="#3b2a22"/><rect x="30" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><rect x="45" y="28" width="5" height="3" fill="#c9392b" opacity=".5"/><path d="M38 31 Q40 32.5 42 31" ${ink(1)}/>`;
   // scarf over chin
-  if (o.scarf === 'scarf') s += both('M28 34 Q40 42 52 34 L54 42 Q40 51 26 42 Z', '#ff6b4a') + both('M44 44 L49 68 L42 68 L39 46 Z', '#ff6b4a') + `<path d="M40.5 52 L46.5 51 M41.5 60 L48 59" stroke="#ffd166" stroke-width="2.2"/>` + `<path d="M42 68 v3 M44.5 68 v3 M47 68 v3" ${ink(.9)}/>`;
+  if (o.scarf === 'scarf') s += both('M28 34 Q40 42 52 34 L54 42 Q40 51 26 42 Z', SCARF) + both('M44 44 L49 68 L42 68 L39 46 Z', SCARF) + `<path d="M32 38.5 l1 4 M36 40 l.6 4.4 M40 40.6 v4.6 M44 40 l-.6 4.4 M48 38.5 l-1 4 M41.4 52 L47 51 M42.4 58 L48 57" stroke="#cdb894" stroke-width="1" fill="none"/>` + `<path d="M42 68 v3 M44.5 68 v3 M47 68 v3" ${ink(.9)}/>`;
   // head wear
-  if (o.hat === 'none') s += both('M27 24 Q26 9 40 9 Q54 9 53 24 Q50 15 40 16 Q30 15 27 24 Z', '#5a3a28') + both('M35 6 Q40 -2 45 6 Q40 10 35 6 Z', '#5a3a28');
+  const hair = o.hair || 'bun', HC = '#5a3a28';
+  if (o.hat === 'none' && hair === 'bun') s += both('M27 24 Q26 9 40 9 Q54 9 53 24 Q50 15 40 16 Q30 15 27 24 Z', HC) + both('M35 6 Q40 -2 45 6 Q40 10 35 6 Z', HC);
+  if (o.hat === 'none' && hair === 'short') s += both('M27.5 24 Q25 13 30.5 8.5 Q32 3.5 38 5 Q42.5 1 47.5 4.5 Q54.5 6.5 53.5 14 Q54.5 18.5 52.5 24 Q51.5 18 48 16.5 Q45.5 12.5 41 14.5 Q36 12 32 15.5 Q28.5 18 27.5 24 Z', HC) + `<path d="M34 8 Q36 11 35 14 M42 6 Q44 9 43.5 13 M48.5 9 Q49.5 12 48 15" ${ink(.9)}/>`;
   if (o.hat === 'beanie') s += both('M27 19 Q28 3 40 3 Q52 3 53 19 Z', '#c9392b') + both('M25 16 Q40 12 55 16 L55 22 Q40 18 25 22 Z', '#a52a20') + both('M35 -1 Q40 -8 45 -1 Q46 4 40 5 Q34 4 35 -1 Z', '#c9392b');
   if (o.hat === 'hood') s += `<path d="M28.5 21 Q40 11 51.5 21 Q40 16.5 28.5 21 Z" fill="#3b2a22" opacity=".28"/>`
     + `<ellipse cx="40" cy="25" rx="13.2" ry="14.6" fill="none" stroke="${t.c}" stroke-width="3.4"/><ellipse cx="40" cy="25" rx="13.2" ry="14.6" fill="none" stroke="#3b2a22" stroke-opacity=".25" stroke-width="3.4" stroke-dasharray="1 2.2"/>`
@@ -500,25 +527,30 @@ function figure(o) {
 }
 
 
-const WARMTH = { tshirt: 0, hoodie: 1, vest: 2, jacket: 2, coat: 3, puffer: 4, fur: 5 };
+const WARMTH = { tshirt: 0, hoodie: 1, sweater: 1, raincoat: 2, vest: 2, jacket: 2, coat: 3, puffer: 4, fur: 5 };
 const warmth = o => WARMTH[o.top] + (o.hat !== 'none' ? 1 : 0) + (o.scarf === 'scarf' ? 1 : 0) + (o.tights === 'tights' ? 1 : 0) + (o.shoes === 'sneakers' ? 0 : 1);
 const caption = o => { const W = L().W; return [W.top[1][o.top], o.hat !== 'none' ? W.hat[1][o.hat] : '', o.scarf === 'scarf' ? W.scarf[1].scarf : ''].filter(Boolean).join(' + '); };
 const SAMPLE = [
   { top: 'puffer', hat: 'beanie', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'boots' },
-  { top: 'coat', hat: 'none', scarf: 'scarf', bottom: 'trousers', tights: 'none', shoes: 'sneakers' },
-  { top: 'fur', hat: 'beanie', scarf: 'none', bottom: 'skirt', tights: 'tights', shoes: 'tall' },
+  { top: 'coat', hat: 'none', scarf: 'scarf', bottom: 'trousers', tights: 'none', shoes: 'sneakers', hair: 'short' },
+  { top: 'fur', hat: 'beanie', scarf: 'none', bottom: 'plaid', tights: 'tights', shoes: 'tall' },
   { top: 'hoodie', hat: 'hood', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'sneakers' },
   { top: 'jacket', hat: 'beanie', scarf: 'scarf', bottom: 'trousers', tights: 'tights', shoes: 'boots' },
-  { top: 'hoodie', hat: 'none', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'sneakers' }
+  { top: 'sweater', hat: 'none', scarf: 'none', bottom: 'jeans', tights: 'none', shoes: 'sneakers', hair: 'short' },
+  { top: 'raincoat', hat: 'none', scarf: 'none', bottom: 'trousers', tights: 'none', shoes: 'boots', hair: 'bun' }
 ];
 
 /* ---------- state ---------- */
 const OFFSET = { cold: -4, normal: 0, warm: 5 };
 let kind = store.get('kind', null);
+let sex = store.get('sex', null);
+const HAIR = { f: 'bun', m: 'short' };
+const myHair = () => HAIR[sex] || 'bun';
 let place = store.get('place', { def: true, lat: 55.7558, lon: 37.6173 });
 let wx = { t: -3, f: -8, wind: 4, code: 71, sample: true };
 let mine = store.get('mine', null);
 let draft = mine ? { ...mine } : { top: 'puffer', hat: 'beanie', scarf: 'scarf', bottom: 'jeans', tights: 'none', shoes: 'boots' };
+draft.hair = myHair();
 let msgTouched = store.get('msgTouched', false);
 const cityName = () => place.def ? L().moscow : place.near ? L().near : place.name;
 let learn = store.get('learn', 0), hist = store.get('hist', []);
@@ -791,10 +823,13 @@ function renderKinds() {
   $('eveToggle').hidden = !store.get('kind', null);
   $('mornBox').hidden = !(online() && MORNING_READY); $('mornToggle').textContent = notify ? L().morningOn : L().morningOff;
   $('wGo').disabled = false; $('wGo').style.opacity = 1;
+  $('sexes').innerHTML = ['f', 'm'].map(k => `<button class="opt" data-sex="${k}" aria-pressed="${sex === k}">${esc(L().sexes[k])}</button>`).join('');
 }
+$('sexes').addEventListener('click', e => { const b = e.target.closest('[data-sex]'); if (!b) return; sex = b.dataset.sex; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderKinds(); });
 const openWelcome = () => { renderKinds(); $('welcome').classList.add('on'); };
 $('kinds').addEventListener('click', e => { const b = e.target.closest('.kind'); if (!b) return; kind = b.dataset.kind; if (tg && tg.HapticFeedback) tg.HapticFeedback.selectionChanged(); renderKinds(); });
-$('wGo').addEventListener('click', () => { if (!kind) kind = 'normal'; store.set('kind', kind); syncSettings(); $('welcome').classList.remove('on'); renderWx(); renderPodium(); });
+$('wGo').addEventListener('click', () => { if (!kind) kind = 'normal'; store.set('kind', kind);
+  if (sex) store.set('sex', sex); draft.hair = myHair(); if (mine && mine.hair !== draft.hair) { mine = { ...mine, hair: draft.hair }; store.set('mine', mine); } renderBuilder(); syncSettings(); $('welcome').classList.remove('on'); renderWx(); renderPodium(); });
 $('kindPill').addEventListener('click', openWelcome);
 $('mornToggle').addEventListener('click', () => { notify = !notify; store.set('notify', notify); renderKinds(); syncSettings(); });
 $('eveToggle').addEventListener('click', () => { store.set('eveOff', !store.get('eveOff', false)); renderKinds(); renderEve(); });
@@ -978,6 +1013,7 @@ function applyCloud(c) {
   }
   if (c.lang) { lang = c.lang; set('lang', lang); }
   if (c.kind) { kind = c.kind; set('kind', kind); }
+  if (c.sex) { sex = c.sex; set('sex', sex); draft.hair = myHair(); }
   if (c.place) { place = c.place; set('place', place); }
   if (c.mine) { mine = c.mine; draft = { ...mine }; set('mine', mine); }
   if (typeof c.learn === 'number') { learn = c.learn; set('learn', learn); }
